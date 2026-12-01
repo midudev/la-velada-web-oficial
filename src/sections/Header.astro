@@ -164,13 +164,36 @@ import HeaderNav from '@/components/HeaderNav.astro'
 
     setMenuOpen(false)
 
-    button.addEventListener('click', () => setMenuOpen(button.ariaExpanded !== 'true'), {
+    const isMenuOpen = () => button.ariaExpanded === 'true'
+
+    button.addEventListener('click', () => setMenuOpen(!isMenuOpen()), {
       signal,
     })
     links.forEach((link) => link.addEventListener('click', () => setMenuOpen(false), { signal }))
-    window.addEventListener('keydown', (e) => e.key === 'Escape' && setMenuOpen(false), {
-      signal,
-    })
+
+    // Escape cierra el menú y devuelve el foco al botón, para no dejarlo
+    // dentro de un panel que ya está `inert`.
+    window.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key !== 'Escape' || !isMenuOpen()) return
+        setMenuOpen(false)
+        button.focus()
+      },
+      { signal },
+    )
+
+    // A partir de `md` el menú móvil se oculta con `md:hidden`, pero si se
+    // quedaba abierto el `overflow-hidden` del <html> bloqueaba el scroll
+    // en escritorio. Al cruzar el breakpoint, lo cerramos.
+    const desktop = window.matchMedia('(min-width: 48rem)')
+    desktop.addEventListener(
+      'change',
+      (e) => {
+        if (e.matches && isMenuOpen()) setMenuOpen(false)
+      },
+      { signal },
+    )
   }
 
   document.addEventListener('astro:page-load', () => {
