@@ -1784,8 +1784,8 @@ const defaultTemplate: TierTemplate =
           btn.className = 'tier-pick-option'
           btn.style.background = tier.color
           btn.dataset.pickZone = tier.id
-          btn.innerHTML = `<span>${tier.label}</span>${
-            tier.hint ? `<span class="tier-pick-option-hint">${tier.hint}</span>` : ''
+          btn.innerHTML = `<span>${escapeHtml(tier.label)}</span>${
+            tier.hint ? `<span class="tier-pick-option-hint">${escapeHtml(tier.hint)}</span>` : ''
           }`
           pickOptions.appendChild(btn)
         }
