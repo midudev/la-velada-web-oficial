@@ -8,10 +8,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "start": "astro",
-    "lint": "eslint --ext .astro .",
-    "lint:fix": "eslint --ext .astro --fix .",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "generate:thumbnails": "node scripts/generate-thumbnails.mjs",
-    "generate:favicon": "node scripts/generate-favicon.mjs",
     "generate:character-images": "node scripts/convert-character-images.mjs",
     "upload:r2": "node scripts/upload-to-r2.mjs",
     "db:migrate": "node scripts/migrate.mjs",
@@ -31,14 +32,9 @@
     "tailwindcss": "4.3.5"
   },
   "devDependencies": {
-    "@typescript-eslint/parser": "8.74.0",
-    "aws4fetch": "^1.0.20",
-    "eslint": "10.16.0",
-    "eslint-plugin-astro": "3.2.3",
-    "png-to-ico": "3.0.2",
-    "prettier": "3.10.2",
-    "prettier-plugin-astro": "1.1.2",
-    "prettier-plugin-tailwindcss": "0.8.1",
+    "aws4fetch": "1.0.20",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "sharp": "0.35.6"
   },
   "packageManager": "pnpm@11.8.0+sha512.c1f5e7c4cb241c8f174b743851d82f42b802324afc8b0f116b96adb15aa06664948dde36960a3ba1079ba5b4b29dd0140135b94b5b5f5263592249d68e555f26"

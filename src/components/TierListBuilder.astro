@@ -1739,7 +1739,7 @@ const defaultTemplate: TierTemplate =
       const zone = getDropZone(e.target)
       if (!zone || !dragBoxerId) return
       e.preventDefault()
-      e.dataTransfer && (e.dataTransfer.dropEffect = 'move')
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'move'
       $$<HTMLElement>('[data-drag-over]', root).forEach((el) => {
         if (el !== zone) el.removeAttribute('data-drag-over')
       })
