@@ -1,5 +1,6 @@
 ---
 import CombatHeroVideo from '@/components/combat/CombatHeroVideo.astro'
+import EventLogo from '@/components/EventLogo.astro'
 import type { Boxer, BoxerImageVariants } from '@/consts/boxers'
 import type { BattleVideoSources } from '@/consts/battle-videos'
 
@@ -60,19 +61,11 @@ const { boxer1, boxer2, boxer1Hero, boxer2Hero, video } = Astro.props
 
   <div class="combat-hero-content">
     <div class="relative animate-blurred-fade-in leading-none animate-delay-100">
-      <picture class="block">
-        <source srcset="https://cdn.infolavelada.com/logo/logo.avif" type="image/avif" />
-        <source srcset="https://cdn.infolavelada.com/logo/logo.webp" type="image/webp" />
-        <img
-          src="https://cdn.infolavelada.com/logo/logo.webp"
-          alt="Logo de La Velada del Año VI"
-          class="boxer-default-logo relative block h-auto w-[58vw] max-w-[300px] sm:w-[40vw] md:w-[30vw] lg:w-[23vw]"
-          width="512"
-          height="512"
-          decoding="async"
-          fetchpriority="high"
-        />
-      </picture>
+      <EventLogo
+        class="boxer-default-logo relative block h-auto w-[58vw] max-w-[300px] sm:w-[40vw] md:w-[30vw] lg:w-[23vw]"
+        sizes="(min-width: 1024px) min(23vw, 300px), (min-width: 768px) min(30vw, 300px), (min-width: 640px) min(40vw, 300px), min(58vw, 300px)"
+        fetchpriority="high"
+      />
     </div>
 
     <h1 id="battle-title" class="combat-title font-fantasy">

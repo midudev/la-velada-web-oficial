@@ -29,7 +29,7 @@ const breadcrumbJsonLd = {
 // tarjetas de rendimiento (Open Graph solo admite una por página, así que
 // aquí sirve para el JSON-LD) como para el `image` de cada `MusicGroup`.
 const artistImages = await Promise.all(
-    ARTISTS.map((artist) => getImage({ src: artist.image, format: 'webp' })),
+    ARTISTS.map((artist) => getImage({ src: artist.image, format: 'webp', quality: 'high' })),
 )
 
 const musicEventJsonLd = {
@@ -151,7 +151,9 @@ const musicEventJsonLd = {
                     <Image
                     src={artist.image}
                     alt=""
-                    loading="lazy"
+                    quality="high"
+                    loading={index < 3 ? 'eager' : 'lazy'}
+                    fetchpriority={index === 0 ? 'high' : undefined}
                     decoding="async"
                     transition:name={`artist-hero-${artist.id}`}
                     class="absolute inset-0 size-full object-cover"

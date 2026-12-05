@@ -4,6 +4,8 @@ import Analytics from '@vercel/analytics/astro'
 
 import '@/styles/global.css'
 
+import cinzelBlackUrl from '@/assets/fonts/cinzel-black.woff2?url'
+import cinzelMediumUrl from '@/assets/fonts/cinzel-medium.woff2?url'
 import { fixedTitle } from '@/consts/pageTitles'
 import Header from '@/sections/Header.astro'
 import { serializeJsonLd } from '@/utils/serialize-json-ld'
@@ -40,7 +42,10 @@ const {
 const cleanPathname = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, '')
 const canonicalURL = canonical ?? `${SITE_URL}${cleanPathname}`
 const finalOgUrl = ogUrl ?? canonicalURL
-const finalRobots = robots ?? 'index, follow'
+// `max-image-preview:large` habilita imágenes grandes en Discover y resultados.
+const finalRobots = robots ?? 'index, follow, max-image-preview:large'
+// Solo conocemos las dimensiones de la imagen OG por defecto (1200×630).
+const isDefaultOgImage = ogImage === DEFAULT_OG_IMAGE
 
 // Datos estructurados globales (válidos para todas las páginas).
 // El SportsEvent específico vive en la home para evitar duplicar JSON-LD
@@ -94,30 +99,26 @@ const organizationJsonLd = {
         color: #f4e4c9;
       }
     </style>
-    <title>
-      {title}
-    </title>
+    <title>{title}</title>
+    {/* Casi todas las imágenes viven en el CDN: abrimos la conexión cuanto antes. */}
+    <link rel="preconnect" href="https://cdn.infolavelada.com" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    {/* Mismo origen: sin conexión extra al CDN y la URL con hash coincide con
+        la que emite Vite para el @font-face de global.css. */}
     <link
       rel="preload"
-      href="https://cdn.infolavelada.com/fonts/cinzel-medium.woff2"
+      href={cinzelMediumUrl}
       as="font"
       type="font/woff2"
-      crossorigin="anonymous"
+      crossorigin
       fetchpriority="high"
     />
-    <link
-      rel="preload"
-      href="https://cdn.infolavelada.com/fonts/cinzel-black.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
+    <link rel="preload" href={cinzelBlackUrl} as="font" type="font/woff2" crossorigin />
     {/* El preload del fondo del hero solo aplica a la home (su LCP); las demás
         rutas lo inyectan vía `slot="head"` si lo necesitan. */}
     <meta name="description" content={description} />
@@ -131,8 +132,14 @@ const organizationJsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {
+      isDefaultOgImage && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )
+    }
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="es_MX" />
@@ -148,6 +155,9 @@ const organizationJsonLd = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
+    {/* Antes del JSON-LD global: así los preloads de cada página (p. ej. el LCP
+        de la home) se descubren lo antes posible. */}
+    <slot name="head" />
     <script
       type="application/ld+json"
       is:inline
@@ -158,7 +168,6 @@ const organizationJsonLd = {
       is:inline
       set:html={serializeJsonLd(organizationJsonLd)}
     />
-    <slot name="head" />
     <ClientRouter />
     <Analytics />
     <script>

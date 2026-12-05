@@ -3,6 +3,7 @@ import {
   BOXERS_BY_ID,
   COUNTRY_NAMES,
   getBoxerHeroImages,
+  getBoxerHeroSrcset,
   type Boxer,
   type BoxerImageVariants,
 } from '@/consts/boxers'
@@ -21,6 +22,8 @@ export interface PredictionOption {
   boxer: Boxer
   countryName: string
   heroImages: BoxerImageVariants
+  /** `srcset` con las variantes 320–960px del CDN (ver getBoxerHeroSrcset). */
+  heroSrcset: BoxerImageVariants
   percentage: number
   votes: number
   side: PredictionSide
@@ -91,6 +94,7 @@ export function createPredictionBattles(predictions: PredictionVotesInput[] = []
         boxer,
         countryName: COUNTRY_NAMES[boxer.country] ?? boxer.country,
         heroImages: getBoxerHeroImages(boxer),
+        heroSrcset: getBoxerHeroSrcset(boxer),
         percentage: totalVotes > 0 ? (votes / totalVotes) * 100 : 0,
         votes,
         side,

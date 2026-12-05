@@ -10,9 +10,11 @@ import type { PredictionBattle } from '@/consts/predictions'
 interface Props {
   prediction: PredictionBattle
   index?: number
+  /** Primer combate visible: sus fotos están en el viewport inicial (LCP). */
+  eager?: boolean
 }
 
-const { prediction, index = 0 } = Astro.props
+const { prediction, index = 0, eager = false } = Astro.props
 // Entrada escalonada (mismo patrón que /combates).
 const animationDelay = `${index * 60}ms`
 const { battle, options } = prediction
@@ -57,12 +59,14 @@ const decisionLabel = result ? getDecisionLabel(result) : null
         option={optionA}
         leaderBoxerId={leaderBoxerId}
         winnerBoxerId={result?.winnerId}
+        eager={eager}
       />
       <PredictionOption
         battleId={battle.id}
         option={optionB}
         leaderBoxerId={leaderBoxerId}
         winnerBoxerId={result?.winnerId}
+        eager={eager}
       />
 
       <span aria-hidden="true" class="tow-seam"></span>

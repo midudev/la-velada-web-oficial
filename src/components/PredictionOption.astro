@@ -12,12 +12,15 @@ interface Props {
   option: PredictionOption
   leaderBoxerId?: string
   winnerBoxerId?: string
+  eager?: boolean
 }
 
-const { battleId, option, leaderBoxerId, winnerBoxerId } = Astro.props
+const { battleId, option, leaderBoxerId, winnerBoxerId, eager = false } = Astro.props
 const isLeader = Boolean(leaderBoxerId) && leaderBoxerId === option.boxer.id
 const isWinner = Boolean(winnerBoxerId) && winnerBoxerId === option.boxer.id
 const winnerWord = isWinner ? getWinnerWord(option.boxer.gender) : null
+// Cada lado ocupa la mitad del combate (como mucho ~640px dentro de max-w-7xl).
+const imageSizes = '(min-width: 1280px) 640px, 50vw'
 const ariaLabel = [
   `${option.boxer.name}: ${formatPredictionPercent(option.percentage)} (${formatPredictionSupport(option.votes)})`,
   winnerWord ? `${winnerWord} oficial del combate.` : '',
@@ -42,12 +45,15 @@ const ariaLabel = [
   style={`--vote-share: ${option.percentage.toFixed(2)}%; --vote-color: ${option.color};`}
 >
   <picture class="tow-pic">
-    <source type="image/avif" srcset={option.heroImages.avif} />
-    <source type="image/webp" srcset={option.heroImages.webp} />
+    <source type="image/avif" srcset={option.heroSrcset.avif} sizes={imageSizes} />
+    <source type="image/webp" srcset={option.heroSrcset.webp} sizes={imageSizes} />
     <img
       src={option.heroImages.webp}
+      srcset={option.heroSrcset.webp}
+      sizes={imageSizes}
       alt={`Recorte de ${option.boxer.name}`}
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
       decoding="async"
       width="320"
       height="420"

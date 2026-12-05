@@ -17,13 +17,11 @@ import { serializeJsonLd } from '@/utils/serialize-json-ld'
 
 export const prerender = true
 
-// Cada artista es accesible tanto por su id de Spotify (compatibilidad con
-// enlaces existentes) como por un slug legible (p. ej. "anuel-aa").
+// Solo el slug legible (p. ej. "anuel-aa"). Las URLs antiguas por id de
+// Spotify redirigen con 301 al slug (ver `redirects` en astro.config.mjs) en
+// vez de duplicar la página.
 export const getStaticPaths = (() => {
-  return ARTISTS.flatMap((artist) => [
-    { params: { id: artist.id }, props: { artistId: artist.id } },
-    { params: { id: artist.slug }, props: { artistId: artist.slug } },
-  ])
+  return ARTISTS.map((artist) => ({ params: { id: artist.slug }, props: { artistId: artist.slug } }))
 }) satisfies GetStaticPaths
 
 interface Props {
@@ -54,7 +52,7 @@ const description = isGroup
   ? `Conoce a ${artist.name}, parte del cartel musical de La Velada del Año VI, el evento de boxeo de Ibai Llanos en Sevilla el 25 de julio de 2026.`
   : `Conoce a ${artist.name}, artista confirmado en el cartel musical de La Velada del Año VI, el evento de boxeo de Ibai Llanos en Sevilla el 25 de julio de 2026.`
 
-const ogImageAsset = await getImage({ src: artist.image, format: 'webp' })
+const ogImageAsset = await getImage({ src: artist.image, format: 'webp', quality: 'high' })
 const ogImage = `${SITE_URL}${ogImageAsset.src}`
 const ogImageAlt = `${artist.name}, artista de La Velada del Año VI`
 
@@ -170,6 +168,7 @@ const breadcrumbJsonLd = {
               src={artist.image}
               alt={`Foto de ${artist.name}`}
               class="h-full w-full object-cover"
+              quality="high"
               loading="eager"
               fetchpriority="high"
               decoding="async"

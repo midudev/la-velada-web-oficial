@@ -1,0 +1,47 @@
+---
+import logo360Avif from '@/assets/logo/logo-360.avif?url'
+import logo360Webp from '@/assets/logo/logo-360.webp?url'
+import logo720Avif from '@/assets/logo/logo-720.avif?url'
+import logo720Webp from '@/assets/logo/logo-720.webp?url'
+import logo1080Avif from '@/assets/logo/logo-1080.avif?url'
+import logo1080Webp from '@/assets/logo/logo-1080.webp?url'
+
+/**
+ * Logo del evento en tamaños de pantalla. El original del CDN mide 4000×4000
+ * (avif 168 KB / webp 739 KB) y aquí nunca se pinta a más de ~360px CSS, así
+ * que servimos variantes de 360/720/1080px desde /_astro (hash + caché
+ * inmutable). Generadas con sharp desde https://cdn.infolavelada.com/logo/logo.webp.
+ */
+interface Props {
+  [attr: `data-${string}`]: unknown
+  class?: string
+  /** `sizes` del srcset: debe reflejar el ancho CSS real del logo. */
+  sizes: string
+  loading?: 'eager' | 'lazy'
+  fetchpriority?: 'high' | 'low' | 'auto'
+}
+
+// `attrs` recoge el `data-astro-cid-*` del padre: así sus estilos scoped
+// (p. ej. `.boxer-default-logo` en BoxerSelector) siguen aplicando al <img>.
+const { class: className, sizes, loading, fetchpriority, ...attrs } = Astro.props
+
+const avifSrcset = `${logo360Avif} 360w, ${logo720Avif} 720w, ${logo1080Avif} 1080w`
+const webpSrcset = `${logo360Webp} 360w, ${logo720Webp} 720w, ${logo1080Webp} 1080w`
+---
+
+<picture class="block">
+  <source type="image/avif" srcset={avifSrcset} sizes={sizes} />
+  <img
+    src={logo720Webp}
+    srcset={webpSrcset}
+    sizes={sizes}
+    alt="Logo de La Velada del Año VI"
+    class={className}
+    width="512"
+    height="512"
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+    {...attrs}
+  />
+</picture>

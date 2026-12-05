@@ -1,4 +1,10 @@
 ---
+import poster640Avif from '@/assets/live/poster-640.avif?url'
+import poster640Webp from '@/assets/live/poster-640.webp?url'
+import poster960Avif from '@/assets/live/poster-960.avif?url'
+import poster960Webp from '@/assets/live/poster-960.webp?url'
+import poster1280Avif from '@/assets/live/poster-1280.avif?url'
+import poster1280Webp from '@/assets/live/poster-1280.webp?url'
 import PlayIcon from '@/assets/svg/play.svg'
 
 /** ID del directo de YouTube (https://www.youtube.com/live/IskkmNPJdUk). */
@@ -10,8 +16,13 @@ embedSrc.searchParams.set('mute', '1')
 embedSrc.searchParams.set('playsinline', '1')
 embedSrc.searchParams.set('rel', '0')
 
-const posterJpg = `https://i.ytimg.com/vi/${LIVE_VIDEO_ID}/maxresdefault.jpg`
-const posterFallback = `https://i.ytimg.com/vi/${LIVE_VIDEO_ID}/hqdefault.jpg`
+// Póster del directo (maxresdefault de YouTube) autoalojado en AVIF/WebP: en
+// escritorio es el LCP de la home y el JPEG original pesaba 264 KB desde
+// i.ytimg.com (otro origen). 1280px AVIF: ~84 KB, mismo origen y caché inmutable.
+const posterAvifSrcset = `${poster640Avif} 640w, ${poster960Avif} 960w, ${poster1280Avif} 1280w`
+const posterWebpSrcset = `${poster640Webp} 640w, ${poster960Webp} 960w, ${poster1280Webp} 1280w`
+// Ancho real del contenedor (max-w-5xl / lg:max-w-6xl menos el padding lateral).
+const posterSizes = '(min-width: 1024px) min(calc(100vw - 3rem), 1104px), (min-width: 640px) min(calc(100vw - 3rem), 976px), calc(100vw - 2rem)'
 ---
 
 <section
@@ -39,17 +50,21 @@ const posterFallback = `https://i.ytimg.com/vi/${LIVE_VIDEO_ID}/hqdefault.jpg`
         class="group absolute inset-0 flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         aria-label="Reproducir el directo de La Velada del Año VI en YouTube"
       >
-        <img
-          src={posterJpg}
-          data-img-fallback={posterFallback}
-          alt=""
-          role="presentation"
-          width="1280"
-          height="720"
-          class="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-300 group-hover:opacity-90 group-hover:saturate-110"
-          decoding="async"
-          fetchpriority="low"
-        />
+        <picture>
+          <source type="image/avif" srcset={posterAvifSrcset} sizes={posterSizes} />
+          <img
+            src={poster1280Webp}
+            srcset={posterWebpSrcset}
+            sizes={posterSizes}
+            alt=""
+            role="presentation"
+            width="1280"
+            height="720"
+            class="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-300 group-hover:opacity-90 group-hover:saturate-110"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
         <span
           class="relative z-10 inline-flex size-16 items-center justify-center rounded-full border border-white/25 bg-black/55 text-theme-cream shadow-[0_10px_40px_rgba(0,0,0,0.55)] backdrop-blur-sm transition duration-300 group-hover:scale-105 group-hover:border-theme-gold/50 group-hover:bg-theme-midnight/80 sm:size-20"
           aria-hidden="true"

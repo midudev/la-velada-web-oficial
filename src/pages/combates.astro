@@ -6,7 +6,13 @@ import CombatCard from '@/components/CombatCard.astro'
 import SectionDivider from '@/components/SectionDivider.astro'
 import { battles } from '@/consts/battles'
 import { getBattleResult } from '@/consts/battle-results'
-import { BOXERS_BY_ID, COUNTRY_NAMES, getBoxerHeroImages, type Boxer } from '@/consts/boxers'
+import {
+  BOXERS_BY_ID,
+  COUNTRY_NAMES,
+  getBoxerHeroImages,
+  getBoxerHeroSrcset,
+  type Boxer,
+} from '@/consts/boxers'
 import { serializeJsonLd } from '@/utils/serialize-json-ld'
 
 const SITE_URL = 'https://www.infolavelada.com'
@@ -27,6 +33,7 @@ const toCard = (boxer: Boxer) => ({
   country: boxer.country,
   countryName: COUNTRY_NAMES[boxer.country] ?? boxer.country,
   heroImages: getBoxerHeroImages(boxer),
+  heroSrcset: getBoxerHeroSrcset(boxer),
 })
 
 // La cartelera va del Main Event al primer combate: es el orden inverso de

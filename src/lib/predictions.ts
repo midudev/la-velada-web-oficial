@@ -85,9 +85,7 @@ export function loadBuildTimePredictions(): Promise<CombatPrediction[]> {
   if (!buildTimePredictionsPromise) {
     buildTimePredictionsPromise = (async () => {
       if (!import.meta.env.TURSO_DATABASE_URL) {
-        console.warn(
-          'TURSO_DATABASE_URL no definida: se generan pronósticos sin totales de votos.',
-        )
+        console.warn('TURSO_DATABASE_URL no definida: se generan pronósticos sin totales de votos.')
         return [] as CombatPrediction[]
       }
 

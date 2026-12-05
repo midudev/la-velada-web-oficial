@@ -11,6 +11,8 @@ interface CardBoxer {
   country: string
   countryName: string
   heroImages: BoxerImageVariants
+  /** `srcset` con las variantes 320–960px del CDN (ver getBoxerHeroSrcset). */
+  heroSrcset: BoxerImageVariants
 }
 
 interface Props {
@@ -40,6 +42,9 @@ const {
 } = Astro.props
 
 const { loading = 'lazy', decoding = 'async', fetchpriority = 'auto' } = imageLoadingStrategy || {}
+// Cada recorte ocupa media tarjeta: grid de 1 columna (<900px) o 2 columnas
+// dentro de max-w-7xl (≥900px).
+const imageSizes = '(min-width: 1280px) 320px, (min-width: 900px) 25vw, 50vw'
 
 const boxers: Array<CardBoxer & { side: 'a' | 'b' }> = [
   { ...a, side: 'a' },
@@ -83,10 +88,12 @@ const ariaLabel = winner
         >
           <span aria-hidden="true" class="boxer-spot" />
           <picture class="boxer-pic" transition:name={`boxer-hero-${boxer.id}`}>
-            <source type="image/avif" srcset={boxer.heroImages.avif} />
-            <source type="image/webp" srcset={boxer.heroImages.webp} />
+            <source type="image/avif" srcset={boxer.heroSrcset.avif} sizes={imageSizes} />
+            <source type="image/webp" srcset={boxer.heroSrcset.webp} sizes={imageSizes} />
             <img
               src={boxer.heroImages.webp}
+              srcset={boxer.heroSrcset.webp}
+              sizes={imageSizes}
               alt={`Recorte fotográfico de ${boxer.name}`}
               loading={loading}
               decoding={decoding}
