@@ -61,9 +61,7 @@ function offsetIn(timeZone: string): string {
 }
 
 function dayIn(timeZone: string): number {
-  return Number(
-    new Intl.DateTimeFormat('en-US', { timeZone, day: 'numeric' }).format(EVENT_DATE),
-  )
+  return Number(new Intl.DateTimeFormat('en-US', { timeZone, day: 'numeric' }).format(EVENT_DATE))
 }
 
 const hostDay = dayIn(EVENT_TIME_ZONE)
@@ -138,7 +136,8 @@ const hostOffset = offsetIn(host.timeZone)
           <path
             fill-rule="evenodd"
             d="M6.75 2.25A.75.75 0 017.5 3v1.5h9V3A.75.75 0 0118 3v1.5h.75a3 3 0 013 3v11.25a3 3 0 01-3 3H5.25a3 3 0 01-3-3V7.5a3 3 0 013-3H6V3a.75.75 0 01.75-.75zm13.5 9a1.5 1.5 0 00-1.5-1.5H5.25a1.5 1.5 0 00-1.5 1.5v7.5a1.5 1.5 0 001.5 1.5h13.5a1.5 1.5 0 001.5-1.5v-7.5z"
-            clip-rule="evenodd"></path>
+            clip-rule="evenodd"
+          ></path>
         </svg>
         <span data-countdown-text></span>
       </p>
@@ -160,7 +159,8 @@ const hostOffset = offsetIn(host.timeZone)
           <path
             fill-rule="evenodd"
             d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 6a.75.75 0 00-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 000-1.5h-3.75V6z"
-            clip-rule="evenodd"></path>
+            clip-rule="evenodd"
+          ></path>
         </svg>
         Tu hora local: <strong class="text-theme-gold" data-user-time></strong>
       </p>
@@ -175,9 +175,7 @@ const hostOffset = offsetIn(host.timeZone)
         class="relative flex items-center gap-4 rounded-lg border border-theme-gold/50 bg-theme-gold/[0.06] px-4 py-4 pr-20 shadow-[0_8px_32px_rgba(0,0,0,0.35)] sm:gap-6 sm:px-6 sm:pr-24"
       >
         <div class="flex w-14 shrink-0 flex-col items-center sm:w-16">
-          <span
-            class="font-cinzel text-2xl font-bold tracking-wider text-theme-cream tabular-nums sm:text-3xl"
-          >
+          <span class="font-cinzel text-2xl font-bold tracking-wider text-theme-cream tabular-nums sm:text-3xl">
             {hostTime}
           </span>
           <span class="font-cinzel text-[0.5rem] tracking-[0.1em] text-white/55 uppercase">
@@ -192,63 +190,55 @@ const hostOffset = offsetIn(host.timeZone)
 
         <div class="flex items-center gap-2.5">
           <CountryFlag country={host.code} size={26} decorative class="h-6 w-6 rounded-sm" />
-          <span
-            class="font-cinzel text-sm font-bold tracking-[0.12em] text-theme-cream uppercase"
-          >
+          <span class="font-cinzel text-sm font-bold tracking-[0.12em] text-theme-cream uppercase">
             {host.name}
           </span>
-          <span
-            class="ml-1 rounded-full border border-theme-gold/50 bg-theme-midnight px-2 py-[0.1rem] font-cinzel text-[0.5rem] font-bold tracking-[0.2em] text-theme-gold/90 uppercase"
-          >
+          <span class="ml-1 rounded-full border border-theme-gold/50 bg-theme-midnight px-2 py-[0.1rem] font-cinzel text-[0.5rem] font-bold tracking-[0.2em] text-theme-gold/90 uppercase">
             Sede
           </span>
         </div>
       </div>
 
       {/* Resto de países, agrupados por hora local */}
-      {
-        groups.map(({ time, offset, sameDay, countries }, i) => (
-          <div
-            data-schedule-row
-            data-time={time}
-            style={`--row-index:${i + 1}`}
-            class="relative flex items-center gap-4 rounded-lg border border-theme-gold/20 bg-theme-navy/50 px-4 py-4 pr-20 transition-colors duration-300 hover:border-theme-gold/40 sm:gap-6 sm:px-6 sm:pr-24"
-          >
-            <div class="flex w-14 shrink-0 flex-col items-center sm:w-16">
-              <span class="font-cinzel text-2xl font-bold tracking-wider text-theme-cream tabular-nums sm:text-3xl">
-                {time}
-              </span>
-              <span class="font-cinzel text-[0.5rem] tracking-[0.1em] text-white/55 uppercase">
-                {offset}
-                {!sameDay && ' · 26'}
-              </span>
-            </div>
-
-            <div class="tl-node relative flex w-3 shrink-0 items-center justify-center self-stretch">
-              <span class="tl-line absolute left-1/2 w-px -translate-x-1/2 bg-linear-to-b from-theme-gold/20 via-theme-gold/30 to-theme-gold/20" />
-              <span class="tl-dot relative size-2 rounded-full bg-theme-gold/70 ring-2 ring-theme-midnight" />
-            </div>
-
-            <ul class="flex flex-wrap items-center gap-x-4 gap-y-2" role="list">
-              {countries.map(({ code, name }) => (
-                <li class="flex items-center gap-2">
-                  <CountryFlag country={code} size={20} decorative class="h-5 w-5 rounded-sm" />
-                  <span class="font-cinzel text-[0.7rem] font-medium tracking-[0.06em] text-white/70 uppercase">
-                    {name}
-                  </span>
-                </li>
-              ))}
-            </ul>
+      {groups.map(({ time, offset, sameDay, countries }, i) => (
+        <div
+          data-schedule-row
+          data-time={time}
+          style={`--row-index:${i + 1}`}
+          class="relative flex items-center gap-4 rounded-lg border border-theme-gold/20 bg-theme-navy/50 px-4 py-4 pr-20 transition-colors duration-300 hover:border-theme-gold/40 sm:gap-6 sm:px-6 sm:pr-24"
+        >
+          <div class="flex w-14 shrink-0 flex-col items-center sm:w-16">
+            <span class="font-cinzel text-2xl font-bold tracking-wider text-theme-cream tabular-nums sm:text-3xl">
+              {time}
+            </span>
+            <span class="font-cinzel text-[0.5rem] tracking-[0.1em] text-white/55 uppercase">
+              {offset}
+              {!sameDay && ' · 26'}
+            </span>
           </div>
-        ))
-      }
+
+          <div class="tl-node relative flex w-3 shrink-0 items-center justify-center self-stretch">
+            <span class="tl-line absolute left-1/2 w-px -translate-x-1/2 bg-linear-to-b from-theme-gold/20 via-theme-gold/30 to-theme-gold/20" />
+            <span class="tl-dot relative size-2 rounded-full bg-theme-gold/70 ring-2 ring-theme-midnight" />
+          </div>
+
+          <ul class="flex flex-wrap items-center gap-x-4 gap-y-2" role="list">
+            {countries.map(({ code, name }) => (
+              <li class="flex items-center gap-2">
+                <CountryFlag country={code} size={20} decorative class="h-5 w-5 rounded-sm" />
+                <span class="font-cinzel text-[0.7rem] font-medium tracking-[0.06em] text-white/70 uppercase">
+                  {name}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
 
-    <p
-      class="mt-8 max-w-xl text-center font-cinzel text-[0.65rem] leading-[1.8] tracking-[0.08em] text-white/55 uppercase"
-    >
-      Las horas son orientativas y pueden variar según la organización. La
-      retransmisión es gratuita en el canal de Ibai en Twitch.
+    <p class="mt-8 max-w-xl text-center font-cinzel text-[0.65rem] leading-[1.8] tracking-[0.08em] text-white/55 uppercase">
+      Las horas son orientativas y pueden variar según la organización. La retransmisión es gratuita
+      en el canal de Ibai en Twitch.
     </p>
   </div>
 </section>

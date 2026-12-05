@@ -64,10 +64,7 @@ function createVotesByBattle(predictions: PredictionVotesInput[]) {
     votesByBattle.set(
       combatPrediction.combat_id,
       new Map(
-        combatPrediction.predictions.map((prediction) => [
-          prediction.fighter_id,
-          prediction.votes,
-        ]),
+        combatPrediction.predictions.map((prediction) => [prediction.fighter_id, prediction.votes]),
       ),
     )
   })

@@ -89,8 +89,7 @@ function getRecentEntries(entries) {
  */
 export async function getRecentPodcastEpisodes() {
   const cachedSnapshot = await readSnapshot()
-  const cacheIsFresh =
-    cachedSnapshot && Date.now() - cachedSnapshot.fetchedAt < FEED_CACHE_TTL_MS
+  const cacheIsFresh = cachedSnapshot && Date.now() - cachedSnapshot.fetchedAt < FEED_CACHE_TTL_MS
 
   if (cacheIsFresh) return getRecentEntries(cachedSnapshot.entries)
 

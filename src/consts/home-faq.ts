@@ -33,13 +33,11 @@ const mainEventBattle: HomeFaqBattleItem = {
 export const HOME_FAQS = [
   {
     question: '¿Cuándo es La Velada del Año VI?',
-    answer:
-      `La Velada del Año VI se celebra el sábado 25 de julio de 2026 a partir de las ${EVENT_HOUR}h (horario de España peninsular).`,
+    answer: `La Velada del Año VI se celebra el sábado 25 de julio de 2026 a partir de las ${EVENT_HOUR}h (horario de España peninsular).`,
   },
   {
     question: '¿Dónde se puede ver online?',
-    answer:
-      'En directo y de forma gratuita en los canales oficiales de Ibai Llanos, en:',
+    answer: 'En directo y de forma gratuita en los canales oficiales de Ibai Llanos, en:',
     channels: [
       {
         platform: 'Twitch',

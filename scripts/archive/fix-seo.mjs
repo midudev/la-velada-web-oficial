@@ -11,9 +11,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 
 const root = process.cwd()
-const years = process.argv.slice(2).length
-  ? process.argv.slice(2)
-  : ['2024', '2025']
+const years = process.argv.slice(2).length ? process.argv.slice(2) : ['2024', '2025']
 
 /** @param {string} year */
 function stripArchiveTrailingSlash(input, year) {
@@ -27,10 +25,7 @@ function stripArchiveTrailingSlash(input, year) {
 /** @param {string} input @param {string} year */
 function stripPrefixedHrefTrailingSlash(input, year) {
   // href="/2024/foo/" or href='/2024/' → without trailing slash (keep asset paths)
-  const re = new RegExp(
-    `(href=["']/${year}(?:/[^"'#?]*?)?)/(["'#?])`,
-    'g',
-  )
+  const re = new RegExp(`(href=["']/${year}(?:/[^"'#?]*?)?)/(["'#?])`, 'g')
   return input.replace(re, (_, pathPart, end) => {
     if (/\.[a-zA-Z0-9]+$/.test(pathPart)) return `${pathPart}/${end}`
     return `${pathPart}${end}`

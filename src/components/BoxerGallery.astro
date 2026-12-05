@@ -11,87 +11,81 @@ const { boxerId, boxerName } = Astro.props
 const images = getBoxerGallery(boxerId, boxerName)
 ---
 
-{
-  images.length > 0 && (
-    <section
-      data-boxer-gallery
-      class="boxer-gallery mt-10 w-full animate-fade-in-up animate-delay-500"
-    >
-      <SectionDivider size="sm" class="w-full" />
+{images.length > 0 && (
+  <section
+    data-boxer-gallery
+    class="boxer-gallery mt-10 w-full animate-fade-in-up animate-delay-500"
+  >
+    <SectionDivider size="sm" class="w-full" />
 
-      <p class="mt-5 font-cinzel text-[0.55rem] font-black tracking-[0.26em] text-theme-gold/80 sm:text-[0.65rem]">
-        GALERÍA
-      </p>
+    <p class="mt-5 font-cinzel text-[0.55rem] font-black tracking-[0.26em] text-theme-gold/80 sm:text-[0.65rem]">
+      GALERÍA
+    </p>
 
-      <ul class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
-        {images.map((image, i) => (
-          <li>
-            <button
-              type="button"
-              data-gallery-item
-              data-index={i}
-              data-md-avif={image.md.avif}
-              data-md-webp={image.md.webp}
-              data-alt={image.alt}
-              aria-label={`Ampliar ${image.alt}`}
-              class="group relative block aspect-[3/4] w-full overflow-hidden rounded-lg ring-1 ring-theme-cream/10 transition duration-300 hover:ring-theme-gold/50 focus-visible:ring-2 focus-visible:ring-theme-gold focus-visible:outline-none"
-            >
-              <picture>
-                <source type="image/avif" srcset={image.sm.avif} />
-                <source type="image/webp" srcset={image.sm.webp} />
-                <img
-                  src={image.sm.webp}
-                  alt={image.alt}
-                  loading="lazy"
-                  decoding="async"
-                  width="300"
-                  height="400"
-                  class="size-full object-cover transition duration-300 group-hover:scale-105"
-                />
-              </picture>
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      <dialog
-        data-gallery-dialog
-        class="boxer-gallery-dialog"
-        aria-label="Galería de fotos ampliada"
-      >
-        <div data-gallery-backdrop class="boxer-gallery-dialog-inner">
+    <ul class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+      {images.map((image, i) => (
+        <li>
           <button
             type="button"
-            data-gallery-close
-            class="boxer-gallery-btn boxer-gallery-close"
-            aria-label="Cerrar galería"
+            data-gallery-item
+            data-index={i}
+            data-md-avif={image.md.avif}
+            data-md-webp={image.md.webp}
+            data-alt={image.alt}
+            aria-label={`Ampliar ${image.alt}`}
+            class="group relative block aspect-[3/4] w-full overflow-hidden rounded-lg ring-1 ring-theme-cream/10 transition duration-300 hover:ring-theme-gold/50 focus-visible:ring-2 focus-visible:ring-theme-gold focus-visible:outline-none"
           >
-            ✕
+            <picture>
+              <source type="image/avif" srcset={image.sm.avif} />
+              <source type="image/webp" srcset={image.sm.webp} />
+              <img
+                src={image.sm.webp}
+                alt={image.alt}
+                loading="lazy"
+                decoding="async"
+                width="300"
+                height="400"
+                class="size-full object-cover transition duration-300 group-hover:scale-105"
+              />
+            </picture>
           </button>
-          <button
-            type="button"
-            data-gallery-prev
-            class="z-10 boxer-gallery-btn boxer-gallery-nav boxer-gallery-prev"
-            aria-label="Foto anterior"
-          >
-            ‹
-          </button>
-          <img data-gallery-dialog-img class="boxer-gallery-dialog-img" alt="" decoding="async" />
-          <button
-            type="button"
-            data-gallery-next
-            class="boxer-gallery-btn boxer-gallery-nav boxer-gallery-next"
-            aria-label="Foto siguiente"
-          >
-            ›
-          </button>
-          <span data-gallery-counter class="boxer-gallery-counter" aria-hidden="true" />
-          <span data-gallery-announcement class="sr-only" aria-live="polite" aria-atomic="true" />
-        </div>
-      </dialog>
-    </section>
-  )
-}
+        </li>
+      ))}
+    </ul>
+
+    <dialog data-gallery-dialog class="boxer-gallery-dialog" aria-label="Galería de fotos ampliada">
+      <div data-gallery-backdrop class="boxer-gallery-dialog-inner">
+        <button
+          type="button"
+          data-gallery-close
+          class="boxer-gallery-btn boxer-gallery-close"
+          aria-label="Cerrar galería"
+        >
+          ✕
+        </button>
+        <button
+          type="button"
+          data-gallery-prev
+          class="boxer-gallery-btn boxer-gallery-nav boxer-gallery-prev z-10"
+          aria-label="Foto anterior"
+        >
+          ‹
+        </button>
+        <img data-gallery-dialog-img class="boxer-gallery-dialog-img" alt="" decoding="async" />
+        <button
+          type="button"
+          data-gallery-next
+          class="boxer-gallery-btn boxer-gallery-nav boxer-gallery-next"
+          aria-label="Foto siguiente"
+        >
+          ›
+        </button>
+        <span data-gallery-counter class="boxer-gallery-counter" aria-hidden="true" />
+        <span data-gallery-announcement class="sr-only" aria-live="polite" aria-atomic="true" />
+      </div>
+    </dialog>
+  </section>
+)}
 
 <script>
   function initBoxerGallery() {
@@ -135,7 +129,8 @@ const images = getBoxerGallery(boxerId, boxerName)
       // Imagen en caché: `load` puede no dispararse, así que revelamos ya.
       if (dialogImg.complete && dialogImg.naturalWidth) reveal()
       if (counter) counter.textContent = `${current + 1} / ${items.length}`
-      if (announcement) announcement.textContent = `Foto ${current + 1} de ${items.length}: ${altText}`
+      if (announcement)
+        announcement.textContent = `Foto ${current + 1} de ${items.length}: ${altText}`
     }
 
     // FLIP: la miniatura clicada crece hasta la posición de la imagen ampliada.

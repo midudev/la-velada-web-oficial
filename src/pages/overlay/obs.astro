@@ -123,125 +123,121 @@ const cards = selected.map((battle) => {
   <body>
     <div class:list={['ov-root', `ov-pos-${posicion}`]}>
       <div class="ov-stage" data-rotacion={rotacionSeg} style={`--ov-scale:${escala}`}>
-        {
-          cards.map((card, index) => (
-            <article
-              class:list={['ov-card', { 'is-active': index === 0 }]}
-              data-live-prediction
-              data-battle-id={card.id}
-              data-has-votes={String(card.hasVotes)}
-            >
-              <div class="ov-top">
-                <span class="ov-combate">Combate {String(card.number).padStart(2, '0')}</span>
-                <span class="ov-total">{formatPredictionVotes(card.totalVotes)} votos</span>
-              </div>
+        {cards.map((card, index) => (
+          <article
+            class:list={['ov-card', { 'is-active': index === 0 }]}
+            data-live-prediction
+            data-battle-id={card.id}
+            data-has-votes={String(card.hasVotes)}
+          >
+            <div class="ov-top">
+              <span class="ov-combate">Combate {String(card.number).padStart(2, '0')}</span>
+              <span class="ov-total">{formatPredictionVotes(card.totalVotes)} votos</span>
+            </div>
 
-              <div class:list={['ov-body', { 'no-avatar': !showAvatar }]}>
-                <div
-                  class:list={['ov-side', 'ov-a', { 'is-leader': card.a.isLeader }]}
-                  data-live-side={card.a.id}
-                >
-                  {showAvatar && (
-                    <span class="ov-avatarwrap">
-                      <picture class="ov-avatar">
-                        <source type="image/avif" srcset={card.a.avatarAvif} />
-                        <source type="image/webp" srcset={card.a.avatarWebp} />
-                        <img src={card.a.avatarWebp} alt={card.a.name} width="160" height="160" />
-                      </picture>
-                      <img
-                        class="ov-flag"
-                        src={`https://cdn.infolavelada.com/flags/${card.a.country}.svg`}
-                        alt={card.a.countryName}
-                        width="22"
-                        height="22"
-                      />
-                    </span>
-                  )}
-                  <div class="ov-meta">
-                    {!showAvatar && (
-                      <img
-                        class="ov-flag-chip"
-                        src={`https://cdn.infolavelada.com/flags/${card.a.country}.svg`}
-                        alt={card.a.countryName}
-                        width="22"
-                        height="22"
-                      />
-                    )}
-                    <span class="ov-name">{card.a.name}</span>
-                  </div>
-                  <span class="ov-pct ov-pct-a">
-                    {card.hasVotes ? formatPredictionPercent(card.a.percentage) : '—'}
-                  </span>
-                </div>
-
-                <div class="ov-vs" aria-hidden="true">
-                  <svg class="ov-logo" fill="none" viewBox="0 0 206 224">
-                    <path
-                      d="m206 0-29 13-18 10c-12 9-23 21-32 35l-14 25-10-15-10 14-14-24a111 111 0 0 0-50-45L0 0l74 112L0 224l29-13 18-10c12-9 23-21 32-35l14-25 10 15 10-15 14 25a111 111 0 0 0 50 45l29 13-74-112zm-73 62a103 103 0 0 1 47-42l7-4-59 90-11-17zM19 16l7 4c6 2 12 5 17 9q18 12 30 33l16 27-11 17zm84 128-6-9 6-10 6 10zm84 64-7-4h-1l-16-9q-18-12-30-33l-16-27-11-19-3-5-2 5-12 19-16 27a103 103 0 0 1-47 42l-7 3 62-92 17-26 5-9 6 9 17 26z"
-                      style="fill:currentColor"
+            <div class:list={['ov-body', { 'no-avatar': !showAvatar }]}>
+              <div
+                class:list={['ov-side', 'ov-a', { 'is-leader': card.a.isLeader }]}
+                data-live-side={card.a.id}
+              >
+                {showAvatar && (
+                  <span class="ov-avatarwrap">
+                    <picture class="ov-avatar">
+                      <source type="image/avif" srcset={card.a.avatarAvif} />
+                      <source type="image/webp" srcset={card.a.avatarWebp} />
+                      <img src={card.a.avatarWebp} alt={card.a.name} width="160" height="160" />
+                    </picture>
+                    <img
+                      class="ov-flag"
+                      src={`https://cdn.infolavelada.com/flags/${card.a.country}.svg`}
+                      alt={card.a.countryName}
+                      width="22"
+                      height="22"
                     />
-                  </svg>
-                </div>
-
-                <div
-                  class:list={['ov-side', 'ov-b', { 'is-leader': card.b.isLeader }]}
-                  data-live-side={card.b.id}
-                >
-                  {showAvatar && (
-                    <span class="ov-avatarwrap">
-                      <picture class="ov-avatar">
-                        <source type="image/avif" srcset={card.b.avatarAvif} />
-                        <source type="image/webp" srcset={card.b.avatarWebp} />
-                        <img src={card.b.avatarWebp} alt={card.b.name} width="160" height="160" />
-                      </picture>
-                      <img
-                        class="ov-flag"
-                        src={`https://cdn.infolavelada.com/flags/${card.b.country}.svg`}
-                        alt={card.b.countryName}
-                        width="22"
-                        height="22"
-                      />
-                    </span>
-                  )}
-                  <div class="ov-meta">
-                    {!showAvatar && (
-                      <img
-                        class="ov-flag-chip"
-                        src={`https://cdn.infolavelada.com/flags/${card.b.country}.svg`}
-                        alt={card.b.countryName}
-                        width="22"
-                        height="22"
-                      />
-                    )}
-                    <span class="ov-name">{card.b.name}</span>
-                  </div>
-                  <span class="ov-pct ov-pct-b">
-                    {card.hasVotes ? formatPredictionPercent(card.b.percentage) : '—'}
                   </span>
+                )}
+                <div class="ov-meta">
+                  {!showAvatar && (
+                    <img
+                      class="ov-flag-chip"
+                      src={`https://cdn.infolavelada.com/flags/${card.a.country}.svg`}
+                      alt={card.a.countryName}
+                      width="22"
+                      height="22"
+                    />
+                  )}
+                  <span class="ov-name">{card.a.name}</span>
                 </div>
+                <span class="ov-pct ov-pct-a">
+                  {card.hasVotes ? formatPredictionPercent(card.a.percentage) : '—'}
+                </span>
               </div>
 
-              <div class="ov-track" aria-hidden="true">
-                <span
-                  class="ov-fill ov-fill-a"
-                  style={`width: ${card.hasVotes ? card.a.percentage : 0}%`}
-                />
-                <span
-                  class="ov-fill ov-fill-b"
-                  style={`width: ${card.hasVotes ? card.b.percentage : 0}%`}
-                />
+              <div class="ov-vs" aria-hidden="true">
+                <svg class="ov-logo" fill="none" viewBox="0 0 206 224">
+                  <path
+                    d="m206 0-29 13-18 10c-12 9-23 21-32 35l-14 25-10-15-10 14-14-24a111 111 0 0 0-50-45L0 0l74 112L0 224l29-13 18-10c12-9 23-21 32-35l14-25 10 15 10-15 14 25a111 111 0 0 0 50 45l29 13-74-112zm-73 62a103 103 0 0 1 47-42l7-4-59 90-11-17zM19 16l7 4c6 2 12 5 17 9q18 12 30 33l16 27-11 17zm84 128-6-9 6-10 6 10zm84 64-7-4h-1l-16-9q-18-12-30-33l-16-27-11-19-3-5-2 5-12 19-16 27a103 103 0 0 1-47 42l-7 3 62-92 17-26 5-9 6 9 17 26z"
+                    style="fill:currentColor"
+                  />
+                </svg>
               </div>
-            </article>
-          ))
-        }
+
+              <div
+                class:list={['ov-side', 'ov-b', { 'is-leader': card.b.isLeader }]}
+                data-live-side={card.b.id}
+              >
+                {showAvatar && (
+                  <span class="ov-avatarwrap">
+                    <picture class="ov-avatar">
+                      <source type="image/avif" srcset={card.b.avatarAvif} />
+                      <source type="image/webp" srcset={card.b.avatarWebp} />
+                      <img src={card.b.avatarWebp} alt={card.b.name} width="160" height="160" />
+                    </picture>
+                    <img
+                      class="ov-flag"
+                      src={`https://cdn.infolavelada.com/flags/${card.b.country}.svg`}
+                      alt={card.b.countryName}
+                      width="22"
+                      height="22"
+                    />
+                  </span>
+                )}
+                <div class="ov-meta">
+                  {!showAvatar && (
+                    <img
+                      class="ov-flag-chip"
+                      src={`https://cdn.infolavelada.com/flags/${card.b.country}.svg`}
+                      alt={card.b.countryName}
+                      width="22"
+                      height="22"
+                    />
+                  )}
+                  <span class="ov-name">{card.b.name}</span>
+                </div>
+                <span class="ov-pct ov-pct-b">
+                  {card.hasVotes ? formatPredictionPercent(card.b.percentage) : '—'}
+                </span>
+              </div>
+            </div>
+
+            <div class="ov-track" aria-hidden="true">
+              <span
+                class="ov-fill ov-fill-a"
+                style={`width: ${card.hasVotes ? card.a.percentage : 0}%`}
+              />
+              <span
+                class="ov-fill ov-fill-b"
+                style={`width: ${card.hasVotes ? card.b.percentage : 0}%`}
+              />
+            </div>
+          </article>
+        ))}
       </div>
     </div>
 
-    {
-      /* Inline a propósito: el script se emite tal cual en el HTML y se ejecuta
+    {/* Inline a propósito: el script se emite tal cual en el HTML y se ejecuta
         UNA sola vez por carga. Así evitamos que el bundling/HMR de Astro lo
-        re-evalúe y acumule temporizadores. */
-    }
+        re-evalúe y acumule temporizadores. */}
     <script is:inline>
       ;(function () {
         var stage = document.querySelector('.ov-stage')

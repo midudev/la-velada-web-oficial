@@ -7,10 +7,7 @@
  * @param context
  * @returns  HTMLElement
  */
-export const $ = <T extends Element>(
-  selector: string,
-  context: Document | Element = document,
-) => {
+export const $ = <T extends Element>(selector: string, context: Document | Element = document) => {
   const element = context.querySelector<T>(selector)
   return element
 }
@@ -23,10 +20,7 @@ export const $ = <T extends Element>(
  * @param context
  * @returns  NodeList
  */
-export const $$ = <T extends Element>(
-  selector: string,
-  context: Document | Element = document,
-) => {
+export const $$ = <T extends Element>(selector: string, context: Document | Element = document) => {
   const elements = context.querySelectorAll<T>(selector)
   return elements
 }

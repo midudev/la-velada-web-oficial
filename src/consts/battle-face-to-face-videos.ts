@@ -1,4 +1,6 @@
-export type BattleFaceToFaceVideoUrl = `https://www.youtube.com/watch?${string}` | `https://youtu.be/${string}`
+export type BattleFaceToFaceVideoUrl =
+  | `https://www.youtube.com/watch?${string}`
+  | `https://youtu.be/${string}`
 
 export const battleFaceToFaceVideoUrlsById: Partial<Record<string, BattleFaceToFaceVideoUrl>> = {
   'edu-aguirre-vs-gaston-edul': 'https://youtu.be/N1DN0w48Dzk?si=kiMPlwGFnpFcCa7I',

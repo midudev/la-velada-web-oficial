@@ -25,8 +25,7 @@ const predictionsByBattle = new Map(
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-80 bg-[radial-gradient(ellipse_at_top,_var(--color-theme-gold)_0%,_transparent_70%)] opacity-15"
-  >
-  </div>
+  ></div>
 
   <div class="mx-auto flex max-w-5xl flex-col items-center">
     <SectionHeader
@@ -38,26 +37,24 @@ const predictionsByBattle = new Map(
     />
 
     <ul class="grid w-full list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 sm:gap-5" role="list">
-      {
-        featuredBattles.map((battle) => {
-          const prediction = predictionsByBattle.get(battle.id)
+      {featuredBattles.map((battle) => {
+        const prediction = predictionsByBattle.get(battle.id)
 
-          return (
-            <li>
-              <LivePrediction
-                battleId={battle.id}
-                boxerA={{ id: battle.boxerIds[0], name: BOXERS_BY_ID[battle.boxerIds[0]].name }}
-                boxerB={{ id: battle.boxerIds[1], name: BOXERS_BY_ID[battle.boxerIds[1]].name }}
-                sides={prediction?.predictions}
-                totalVotes={prediction?.total_votes ?? 0}
-              />
-            </li>
-          )
-        })
-      }
+        return (
+          <li>
+            <LivePrediction
+              battleId={battle.id}
+              boxerA={{ id: battle.boxerIds[0], name: BOXERS_BY_ID[battle.boxerIds[0]].name }}
+              boxerB={{ id: battle.boxerIds[1], name: BOXERS_BY_ID[battle.boxerIds[1]].name }}
+              sides={prediction?.predictions}
+              totalVotes={prediction?.total_votes ?? 0}
+            />
+          </li>
+        )
+      })}
     </ul>
 
-    <a href="/pronosticos" class="home-predictions-cta font-cinzel mt-10 sm:mt-12">
+    <a href="/pronosticos" class="home-predictions-cta mt-10 font-cinzel sm:mt-12">
       <span>Ver todos los pronósticos</span>
       <ArrowRightIcon class="home-predictions-cta-arrow" aria-hidden="true" />
     </a>

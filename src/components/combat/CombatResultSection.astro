@@ -1,11 +1,7 @@
 ---
 import CombatJudgeVotes from '@/components/combat/CombatJudgeVotes.astro'
 import SectionDivider from '@/components/SectionDivider.astro'
-import {
-  getDecisionLabel,
-  getWinnerWord,
-  type BattleResult,
-} from '@/consts/battle-results'
+import { getDecisionLabel, getWinnerWord, type BattleResult } from '@/consts/battle-results'
 import type { Boxer } from '@/consts/boxers'
 
 interface Props {
@@ -36,7 +32,9 @@ const score = `${result.votes[0]}-${result.votes[1]}`
       <p class="result-eyebrow font-cinzel">{winnerWord}</p>
       <p class="result-winner font-cinzel">{winner.name}</p>
       <p class="result-decision font-cinzel">{decision}</p>
-      <p class="result-score font-cinzel" aria-hidden="true">{score}</p>
+      <p class="result-score font-cinzel" aria-hidden="true">
+        {score}
+      </p>
 
       <CombatJudgeVotes
         result={result}

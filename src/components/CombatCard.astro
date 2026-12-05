@@ -51,13 +51,7 @@ const boxers: Array<CardBoxer & { side: 'a' | 'b' }> = [
   { ...b, side: 'b' },
 ]
 
-const winner = result
-  ? result.winnerId === a.id
-    ? a
-    : result.winnerId === b.id
-      ? b
-      : null
-  : null
+const winner = result ? (result.winnerId === a.id ? a : result.winnerId === b.id ? b : null) : null
 const loser = result && winner ? (winner.id === a.id ? b : a) : null
 
 const title = `Combate ${number}: ${a.name} (${a.countryName}) VS ${b.name} (${b.countryName})`
@@ -81,70 +75,64 @@ const ariaLabel = winner
     <span aria-hidden="true" class="combat-corner bl"></span>
     <span aria-hidden="true" class="combat-corner br"></span>
 
-    {
-      boxers.map((boxer) => (
-        <div
-          class:list={['boxer', boxer.side, { 'is-winner': winner?.id === boxer.id }]}
-        >
-          <span aria-hidden="true" class="boxer-spot" />
-          <picture class="boxer-pic" transition:name={`boxer-hero-${boxer.id}`}>
-            <source type="image/avif" srcset={boxer.heroSrcset.avif} sizes={imageSizes} />
-            <source type="image/webp" srcset={boxer.heroSrcset.webp} sizes={imageSizes} />
-            <img
-              src={boxer.heroImages.webp}
-              srcset={boxer.heroSrcset.webp}
-              sizes={imageSizes}
-              alt={`Recorte fotográfico de ${boxer.name}`}
-              loading={loading}
-              decoding={decoding}
-              fetchpriority={fetchpriority}
-              width="1066"
-              height="1600"
-              class="boxer-img"
-            />
-          </picture>
-          <span aria-hidden="true" class="boxer-veil" />
-          <div class="boxer-caption">
-            {winner?.id === boxer.id && (
-              <span class="boxer-winner-badge" aria-hidden="true">
-                <span class="boxer-winner-star">★</span>
-                <span class="boxer-winner-label">
-                  {boxer.gender === 'f' ? 'Ganadora' : 'Ganador'}
-                </span>
+    {boxers.map((boxer) => (
+      <div class:list={['boxer', boxer.side, { 'is-winner': winner?.id === boxer.id }]}>
+        <span aria-hidden="true" class="boxer-spot" />
+        <picture class="boxer-pic" transition:name={`boxer-hero-${boxer.id}`}>
+          <source type="image/avif" srcset={boxer.heroSrcset.avif} sizes={imageSizes} />
+          <source type="image/webp" srcset={boxer.heroSrcset.webp} sizes={imageSizes} />
+          <img
+            src={boxer.heroImages.webp}
+            srcset={boxer.heroSrcset.webp}
+            sizes={imageSizes}
+            alt={`Recorte fotográfico de ${boxer.name}`}
+            loading={loading}
+            decoding={decoding}
+            fetchpriority={fetchpriority}
+            width="1066"
+            height="1600"
+            class="boxer-img"
+          />
+        </picture>
+        <span aria-hidden="true" class="boxer-veil" />
+        <div class="boxer-caption">
+          {winner?.id === boxer.id && (
+            <span class="boxer-winner-badge" aria-hidden="true">
+              <span class="boxer-winner-star">★</span>
+              <span class="boxer-winner-label">
+                {boxer.gender === 'f' ? 'Ganadora' : 'Ganador'}
               </span>
-            )}
-            <h3 class="boxer-name">{boxer.name}</h3>
-            <p class="boxer-country">
-              <CountryFlag country={boxer.country} size={14} decorative class="boxer-flag" />
-              <span>{boxer.countryName}</span>
-            </p>
-          </div>
+            </span>
+          )}
+          <h3 class="boxer-name">{boxer.name}</h3>
+          <p class="boxer-country">
+            <CountryFlag country={boxer.country} size={14} decorative class="boxer-flag" />
+            <span>{boxer.countryName}</span>
+          </p>
         </div>
-      ))
-    }
+      </div>
+    ))}
 
     <span class="vs-medal">
       <span>VS</span>
     </span>
   </div>
 
-  {
-    result && winner && loser ? (
-      <CombatResultStrip
-        result={result}
-        winnerName={winner.name}
-        winnerGender={winner.gender}
-        loserId={loser.id}
-        loserName={loser.name}
-        leftBoxerId={a.id}
-      />
-    ) : (
-      <span class="combat-footer">
-        <span class="combat-number">Combate {String(number).padStart(2, '0')}</span>
-        <span class="combat-cta">Ir al cara a cara</span>
-      </span>
-    )
-  }
+  {result && winner && loser ? (
+    <CombatResultStrip
+      result={result}
+      winnerName={winner.name}
+      winnerGender={winner.gender}
+      loserId={loser.id}
+      loserName={loser.name}
+      leftBoxerId={a.id}
+    />
+  ) : (
+    <span class="combat-footer">
+      <span class="combat-number">Combate {String(number).padStart(2, '0')}</span>
+      <span class="combat-cta">Ir al cara a cara</span>
+    </span>
+  )}
 </article>
 
 <style>

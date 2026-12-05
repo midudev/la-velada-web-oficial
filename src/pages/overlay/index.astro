@@ -46,13 +46,18 @@ const combatOptions = [...battles]
             <span class="ovc-label">¿Qué combates mostrar?</span>
             <select id="ovc-combate" class="ovc-select">
               <option value="todos">Todos los combates (rotando)</option>
-              {combatOptions.map((opt) => <option value={opt.value}>{opt.label}</option>)}
+              {combatOptions.map((opt) => (
+                <option value={opt.value}>{opt.label}</option>
+              ))}
             </select>
           </label>
 
           <label class="ovc-field" id="ovc-rotacion-field">
             <span class="ovc-label">
-              Rotar cada <span class="ovc-value" id="ovc-rotacion-val">8s</span>
+              Rotar cada{' '}
+              <span class="ovc-value" id="ovc-rotacion-val">
+                8s
+              </span>
             </span>
             <input
               id="ovc-rotacion"
@@ -86,7 +91,10 @@ const combatOptions = [...battles]
 
           <label class="ovc-field">
             <span class="ovc-label">
-              Tamaño <span class="ovc-value" id="ovc-escala-val">100%</span>
+              Tamaño{' '}
+              <span class="ovc-value" id="ovc-escala-val">
+                100%
+              </span>
             </span>
             <input
               id="ovc-escala"
@@ -101,7 +109,9 @@ const combatOptions = [...battles]
 
           <label class="ovc-toggle">
             <input id="ovc-avatar" type="checkbox" checked />
-            <span class="ovc-toggle-track"><span class="ovc-toggle-thumb"></span></span>
+            <span class="ovc-toggle-track">
+              <span class="ovc-toggle-thumb"></span>
+            </span>
             <span class="ovc-toggle-text">Mostrar avatar de los combatientes</span>
           </label>
         </form>
@@ -118,13 +128,18 @@ const combatOptions = [...battles]
               id="ovc-preview"
               title="Vista previa del overlay"
               src="/overlay/obs?combate=todos&rotacion=8&avatar=si&posicion=inferior&escala=1"
-              loading="lazy"></iframe>
+              loading="lazy"
+            ></iframe>
           </div>
 
-          <label class="ovc-label ovc-url-label" for="ovc-url">URL para OBS</label>
+          <label class="ovc-label ovc-url-label" for="ovc-url">
+            URL para OBS
+          </label>
           <div class="ovc-url-row">
             <input id="ovc-url" class="ovc-url" type="text" readonly value="" />
-            <button type="button" id="ovc-copy" class="ovc-btn ovc-btn-copy">Copiar</button>
+            <button type="button" id="ovc-copy" class="ovc-btn ovc-btn-copy">
+              Copiar
+            </button>
           </div>
           <div class="ovc-url-actions">
             <a id="ovc-open" class="ovc-link" href="/overlay/obs" target="_blank" rel="noopener">
@@ -138,12 +153,16 @@ const combatOptions = [...battles]
       <div class="ovc-panel ovc-steps">
         <h2 class="ovc-panel-title">Cómo añadirlo en OBS</h2>
         <ol class="ovc-steps-list">
-          <li>Personaliza el overlay arriba y pulsa <strong>Copiar</strong>.</li>
+          <li>
+            Personaliza el overlay arriba y pulsa <strong>Copiar</strong>.
+          </li>
           <li>
             En OBS, en <strong>Fuentes</strong>, pulsa <strong>+</strong> y elige
             <strong>Navegador</strong> (Browser).
           </li>
-          <li>Pega la URL copiada en el campo <strong>URL</strong>.</li>
+          <li>
+            Pega la URL copiada en el campo <strong>URL</strong>.
+          </li>
           <li>
             Ancho <strong>1920</strong> y alto <strong>1080</strong> (o el de tu escena). El fondo
             es transparente.
@@ -173,8 +192,8 @@ const combatOptions = [...battles]
 
   if (form && combate && rotacion && escala && avatar && urlField && preview) {
     const getPosicion = () =>
-      (document.querySelector('input[name="posicion"]:checked') as HTMLInputElement | null)?.value ??
-      'inferior'
+      (document.querySelector('input[name="posicion"]:checked') as HTMLInputElement | null)
+        ?.value ?? 'inferior'
 
     const buildUrl = () => {
       const isTodos = combate.value === 'todos'
@@ -477,7 +496,11 @@ const combatOptions = [...battles]
       background 220ms ease;
   }
   .ovc-toggle input:checked + .ovc-toggle-track {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--color-theme-gold) 92%, white), var(--color-theme-gold));
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-theme-gold) 92%, white),
+      var(--color-theme-gold)
+    );
   }
   .ovc-toggle input:checked + .ovc-toggle-track .ovc-toggle-thumb {
     transform: translateX(1.35rem);
@@ -561,7 +584,11 @@ const combatOptions = [...battles]
     padding: 0.7rem 1.2rem;
     border-radius: 0.55rem;
     border: 1px solid var(--color-theme-gold);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--color-theme-gold) 92%, white), var(--color-theme-gold));
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-theme-gold) 92%, white),
+      var(--color-theme-gold)
+    );
     color: #05080f;
     font-family: inherit;
     font-weight: 900;

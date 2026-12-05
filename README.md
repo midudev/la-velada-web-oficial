@@ -60,20 +60,21 @@ La Velada VI es una competición de boxeo que enfrenta a streamers, creadores de
 
 <details>
 	<summary>Pequeño script de automatización</summary>
-	
+
 - En Linux/MacOS:
-	```sh
-	# .bashrc | .zshrc | cualquier archivo de configuración
-	# pequeño script para cambiar de version al entrar al directorio
-	cd() {
+
+  ```sh
+  # .bashrc | .zshrc | cualquier archivo de configuración
+  # pequeño script para cambiar de version al entrar al directorio
+  cd() {
   builtin cd "$@"
-		if [[ -f .nvmrc ]]; then
-			nvm use > /dev/null
-			# Si quieres que te diga la versión
-			nvm use
-		fi
-	}
-	```
+  	if [[ -f .nvmrc ]]; then
+  		nvm use > /dev/null
+  		# Si quieres que te diga la versión
+  		nvm use
+  	fi
+  }
+  ```
 
 - En Windows:
 
@@ -93,13 +94,13 @@ La Velada VI es una competición de boxeo que enfrenta a streamers, creadores de
 
   </details>
 
-	- PNPM (es nuestra recomendación por su eficiencia y rapidez)
+  - PNPM (es nuestra recomendación por su eficiencia y rapidez)
 
   ```sh
   npm install -g pnpm
   ```
 
-	- o NPM
+  - o NPM
 
   ```sh
   npm install npm@latest -g

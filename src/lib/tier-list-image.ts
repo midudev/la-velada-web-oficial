@@ -50,11 +50,7 @@ const imageCache = new Map<string, HTMLImageElement>()
 
 /** Candidatos same-origin primero (canvas + CORS fiable); CDN como respaldo. */
 function portraitSources(boxer: TierListImageBoxer): string[] {
-  return [
-    `/character-select/${boxer.id}.png`,
-    `/character-select/${boxer.id}.webp`,
-    boxer.imageUrl,
-  ]
+  return [`/character-select/${boxer.id}.png`, `/character-select/${boxer.id}.webp`, boxer.imageUrl]
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -167,7 +163,11 @@ function drawText(
 }
 
 /** Parte un texto en hasta 2 líneas sin partir a mitad de palabra si se puede. */
-function splitTwoLines(text: string, ctx: CanvasRenderingContext2D, maxWidth: number): [string, string?] {
+function splitTwoLines(
+  text: string,
+  ctx: CanvasRenderingContext2D,
+  maxWidth: number,
+): [string, string?] {
   if (ctx.measureText(text).width <= maxWidth) return [text]
 
   const words = text.split(/\s+/).filter(Boolean)
@@ -505,12 +505,18 @@ export async function buildTierListCanvas(input: TierListImageInput): Promise<HT
         ctx.fillStyle = COLORS.navy
         ctx.fillRect(px, py, portraitSize, portraitSize)
         const name = boxersById[id]?.name ?? id
-        drawText(ctx, name.slice(0, 2).toUpperCase(), px + portraitSize / 2, py + portraitSize / 2, {
-          font: `800 ${Math.round(portraitSize * 0.28)}px Cinzel, Georgia, serif`,
-          color: COLORS.cream,
-          align: 'center',
-          baseline: 'middle',
-        })
+        drawText(
+          ctx,
+          name.slice(0, 2).toUpperCase(),
+          px + portraitSize / 2,
+          py + portraitSize / 2,
+          {
+            font: `800 ${Math.round(portraitSize * 0.28)}px Cinzel, Georgia, serif`,
+            color: COLORS.cream,
+            align: 'center',
+            baseline: 'middle',
+          },
+        )
       }
       ctx.restore()
 

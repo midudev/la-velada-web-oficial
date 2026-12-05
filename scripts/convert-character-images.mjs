@@ -34,7 +34,10 @@ const VARIANT_WIDTHS = {
 async function emit(inputPath, outputPath, { format, quality, width }) {
   let pipeline = sharp(inputPath)
   if (width) pipeline = pipeline.resize({ width })
-  pipeline = format === 'avif' ? pipeline.avif({ quality, effort: 6 }) : pipeline.webp({ quality, effort: 6 })
+  pipeline =
+    format === 'avif'
+      ? pipeline.avif({ quality, effort: 6 })
+      : pipeline.webp({ quality, effort: 6 })
   await pipeline.toFile(outputPath)
   return (await fs.stat(outputPath)).size
 }

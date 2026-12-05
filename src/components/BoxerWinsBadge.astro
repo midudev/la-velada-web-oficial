@@ -45,53 +45,39 @@ const ariaLabel = boxerName
   role="img"
   aria-label={ariaLabel}
 >
-  {
-    sortedWins.map((year, index) => (
-      <span class="win-pill" style={`--win-delay: ${index * 70}ms`}>
-        <svg
-          class="win-icon"
-          viewBox="0 0 36 22"
-          aria-hidden="true"
-          focusable="false"
-        >
-          {/* Correa izquierda */}
-          <path
-            d="M0.5 8 H12 V14 H0.5 Z"
-            fill="#1a1024"
-            stroke="currentColor"
-            stroke-width="0.5"
-            opacity="0.9"
-          />
-          {/* Correa derecha */}
-          <path
-            d="M24 8 H35.5 V14 H24 Z"
-            fill="#1a1024"
-            stroke="currentColor"
-            stroke-width="0.5"
-            opacity="0.9"
-          />
-          {/* Placa central del cinturón */}
-          <circle cx="18" cy="11" r="8" fill="currentColor" />
-          <circle
-            cx="18"
-            cy="11"
-            r="6.4"
-            fill="none"
-            stroke="#1a1024"
-            stroke-width="0.5"
-          />
-          {/* Estrella del campeón */}
-          <path
-            d="M18 6.7 L19.2 9.5 L22.1 9.8 L19.8 11.8 L20.6 14.8 L18 13.2 L15.4 14.8 L16.2 11.8 L13.9 9.8 L16.8 9.5 Z"
-            fill="#1a1024"
-          />
-        </svg>
-        <span class="win-year">
-          <span class="win-year-value">{year}</span>
-        </span>
+  {sortedWins.map((year, index) => (
+    <span class="win-pill" style={`--win-delay: ${index * 70}ms`}>
+      <svg class="win-icon" viewBox="0 0 36 22" aria-hidden="true" focusable="false">
+        {/* Correa izquierda */}
+        <path
+          d="M0.5 8 H12 V14 H0.5 Z"
+          fill="#1a1024"
+          stroke="currentColor"
+          stroke-width="0.5"
+          opacity="0.9"
+        />
+        {/* Correa derecha */}
+        <path
+          d="M24 8 H35.5 V14 H24 Z"
+          fill="#1a1024"
+          stroke="currentColor"
+          stroke-width="0.5"
+          opacity="0.9"
+        />
+        {/* Placa central del cinturón */}
+        <circle cx="18" cy="11" r="8" fill="currentColor" />
+        <circle cx="18" cy="11" r="6.4" fill="none" stroke="#1a1024" stroke-width="0.5" />
+        {/* Estrella del campeón */}
+        <path
+          d="M18 6.7 L19.2 9.5 L22.1 9.8 L19.8 11.8 L20.6 14.8 L18 13.2 L15.4 14.8 L16.2 11.8 L13.9 9.8 L16.8 9.5 Z"
+          fill="#1a1024"
+        />
+      </svg>
+      <span class="win-year">
+        <span class="win-year-value">{year}</span>
       </span>
-    ))
-  }
+    </span>
+  ))}
 </div>
 
 <style>

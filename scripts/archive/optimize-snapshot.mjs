@@ -88,12 +88,16 @@ for (const file of await listFiles(base)) {
     const h = meta.height || 0
     let pipe = sharp(file, { failOn: 'none' })
     if (Math.max(w, h) > max) {
-      pipe = w >= h ? pipe.resize({ width: max, withoutEnlargement: true }) : pipe.resize({ height: max, withoutEnlargement: true })
+      pipe =
+        w >= h
+          ? pipe.resize({ width: max, withoutEnlargement: true })
+          : pipe.resize({ height: max, withoutEnlargement: true })
     }
     let buf
     if (ext === '.avif') buf = await pipe.avif({ quality: Math.min(q, 55) }).toBuffer()
     else if (ext === '.png') buf = await pipe.png({ compressionLevel: 9 }).toBuffer()
-    else if (ext === '.jpg' || ext === '.jpeg') buf = await pipe.jpeg({ quality: q, mozjpeg: true }).toBuffer()
+    else if (ext === '.jpg' || ext === '.jpeg')
+      buf = await pipe.jpeg({ quality: q, mozjpeg: true }).toBuffer()
     else buf = await pipe.webp({ quality: q, effort: 6 }).toBuffer()
     if (buf.length < before * 0.98) {
       await fs.writeFile(file, buf)
@@ -120,7 +124,13 @@ for (const file of htmlFiles) {
     return ''
   })
   // strip prior archive bundles and fragment links
-  html = html.replace(new RegExp(`<link\\s+rel="stylesheet"\\s+href="/${year}/_astro/(?:s\\.[a-f0-9]+|archive[^"]*)\\.css">`, 'g'), '')
+  html = html.replace(
+    new RegExp(
+      `<link\\s+rel="stylesheet"\\s+href="/${year}/_astro/(?:s\\.[a-f0-9]+|archive[^"]*)\\.css">`,
+      'g',
+    ),
+    '',
+  )
   if (links.length) {
     // placeholder replaced after bundle name known
     html = html.replace('</head>', `%%ARCHIVE_CSS%%</head>`)

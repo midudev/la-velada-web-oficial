@@ -4,12 +4,7 @@ import CombatResultStrip from '@/components/combat/CombatResultStrip.astro'
 import SectionHeader from '@/components/SectionHeader.astro'
 import { battles } from '@/consts/battles'
 import { getBattleResult } from '@/consts/battle-results'
-import {
-  BOXERS_BY_ID,
-  getBoxerHeroImages,
-  getBoxerHeroSrcset,
-  type Boxer,
-} from '@/consts/boxers'
+import { BOXERS_BY_ID, getBoxerHeroImages, getBoxerHeroSrcset, type Boxer } from '@/consts/boxers'
 
 const total = battles.length
 
@@ -62,13 +57,11 @@ const combatRows = battles.map((battle) => {
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-96 bg-[radial-gradient(ellipse_at_top,_var(--color-theme-gold)_0%,_transparent_68%)] opacity-15"
-  >
-  </div>
+  ></div>
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-72 bg-[radial-gradient(ellipse_at_bottom,_var(--color-theme-navy)_0%,_transparent_70%)] opacity-55"
-  >
-  </div>
+  ></div>
 
   <div class="relative mx-auto flex max-w-6xl flex-col items-center">
     <SectionHeader
@@ -80,119 +73,117 @@ const combatRows = battles.map((battle) => {
     />
 
     <ol class="combats-grid w-full list-none p-0" role="list">
-      {
-        combatRows.map((combat, index) => {
-          const winner =
-            combat.winnerId === combat.a.id
-              ? combat.a
-              : combat.winnerId === combat.b.id
-                ? combat.b
-                : null
-          const loser =
-            combat.loserId === combat.a.id
-              ? combat.a
-              : combat.loserId === combat.b.id
-                ? combat.b
-                : null
-          const ariaResult =
-            winner && combat.result
-              ? `. ${winner.gender === 'f' ? 'Ganadora' : 'Ganador'}: ${winner.name}, ${combat.result.votes[0]}-${combat.result.votes[1]}`
-              : ''
+      {combatRows.map((combat, index) => {
+        const winner =
+          combat.winnerId === combat.a.id
+            ? combat.a
+            : combat.winnerId === combat.b.id
+              ? combat.b
+              : null
+        const loser =
+          combat.loserId === combat.a.id
+            ? combat.a
+            : combat.loserId === combat.b.id
+              ? combat.b
+              : null
+        const ariaResult =
+          winner && combat.result
+            ? `. ${winner.gender === 'f' ? 'Ganadora' : 'Ganador'}: ${winner.name}, ${combat.result.votes[0]}-${combat.result.votes[1]}`
+            : ''
 
-          return (
-            <li
-              class:list={[
-                'combats-item animate-fade-in-up',
-                { 'is-main': combat.isMainEvent, 'is-co': combat.isCoMain },
-              ]}
-              style={`animation-delay:${index * 35}ms`}
+        return (
+          <li
+            class:list={[
+              'combats-item animate-fade-in-up',
+              { 'is-main': combat.isMainEvent, 'is-co': combat.isCoMain },
+            ]}
+            style={`animation-delay:${index * 35}ms`}
+          >
+            <a
+              href={combat.url}
+              class="combats-card"
+              aria-label={`Combate ${combat.number}: ${combat.title}${ariaResult}`}
             >
-              <a
-                href={combat.url}
-                class="combats-card"
-                aria-label={`Combate ${combat.number}: ${combat.title}${ariaResult}`}
-              >
-                <span class="combats-num" aria-hidden="true">
-                  {String(combat.number).padStart(2, '0')}
-                </span>
+              <span class="combats-num" aria-hidden="true">
+                {String(combat.number).padStart(2, '0')}
+              </span>
 
-                <div class="combats-stage">
-                  <span aria-hidden="true" class="combats-corner tl" />
-                  <span aria-hidden="true" class="combats-corner tr" />
-                  <span aria-hidden="true" class="combats-corner bl" />
-                  <span aria-hidden="true" class="combats-corner br" />
+              <div class="combats-stage">
+                <span aria-hidden="true" class="combats-corner tl" />
+                <span aria-hidden="true" class="combats-corner tr" />
+                <span aria-hidden="true" class="combats-corner bl" />
+                <span aria-hidden="true" class="combats-corner br" />
 
-                  {[
-                    { fighter: combat.a, side: 'a' as const },
-                    { fighter: combat.b, side: 'b' as const },
-                  ].map(({ fighter, side }) => (
-                    <div
-                      class:list={[
-                        'combats-fighter',
-                        side,
-                        { 'is-winner': combat.winnerId === fighter.id },
-                      ]}
-                    >
-                      <span aria-hidden="true" class="combats-spot" />
-                      <picture class="combats-pic">
-                        <source
-                          type="image/avif"
-                          srcset={fighter.srcset.avif}
-                          sizes={combat.imageSizes}
-                        />
-                        <source
-                          type="image/webp"
-                          srcset={fighter.srcset.webp}
-                          sizes={combat.imageSizes}
-                        />
-                        <img
-                          src={fighter.hero.webp}
-                          alt=""
-                          width="640"
-                          height="960"
-                          loading="lazy"
-                          decoding="async"
-                          class="combats-img"
-                        />
-                      </picture>
-                      <span aria-hidden="true" class="combats-veil" />
-                      <div class="combats-caption">
-                        {combat.winnerId === fighter.id && (
-                          <span class="combats-winner-badge" aria-hidden="true">
-                            <span class="combats-winner-star">★</span>
-                            <span class="combats-winner-label">
-                              {fighter.gender === 'f' ? 'Ganadora' : 'Ganador'}
-                            </span>
+                {[
+                  { fighter: combat.a, side: 'a' as const },
+                  { fighter: combat.b, side: 'b' as const },
+                ].map(({ fighter, side }) => (
+                  <div
+                    class:list={[
+                      'combats-fighter',
+                      side,
+                      { 'is-winner': combat.winnerId === fighter.id },
+                    ]}
+                  >
+                    <span aria-hidden="true" class="combats-spot" />
+                    <picture class="combats-pic">
+                      <source
+                        type="image/avif"
+                        srcset={fighter.srcset.avif}
+                        sizes={combat.imageSizes}
+                      />
+                      <source
+                        type="image/webp"
+                        srcset={fighter.srcset.webp}
+                        sizes={combat.imageSizes}
+                      />
+                      <img
+                        src={fighter.hero.webp}
+                        alt=""
+                        width="640"
+                        height="960"
+                        loading="lazy"
+                        decoding="async"
+                        class="combats-img"
+                      />
+                    </picture>
+                    <span aria-hidden="true" class="combats-veil" />
+                    <div class="combats-caption">
+                      {combat.winnerId === fighter.id && (
+                        <span class="combats-winner-badge" aria-hidden="true">
+                          <span class="combats-winner-star">★</span>
+                          <span class="combats-winner-label">
+                            {fighter.gender === 'f' ? 'Ganadora' : 'Ganador'}
                           </span>
-                        )}
-                        <span class="combats-name">{fighter.name}</span>
-                      </div>
+                        </span>
+                      )}
+                      <span class="combats-name">{fighter.name}</span>
                     </div>
-                  ))}
+                  </div>
+                ))}
 
-                  <span class="combats-vs" aria-hidden="true">
-                    <span>VS</span>
-                  </span>
-                </div>
+                <span class="combats-vs" aria-hidden="true">
+                  <span>VS</span>
+                </span>
+              </div>
 
-                {combat.result && winner && loser && (
-                  <CombatResultStrip
-                    result={combat.result}
-                    winnerName={winner.name}
-                    winnerGender={winner.gender}
-                    loserId={loser.id}
-                    loserName={loser.name}
-                    leftBoxerId={combat.a.id}
-                  />
-                )}
-              </a>
-            </li>
-          )
-        })
-      }
+              {combat.result && winner && loser && (
+                <CombatResultStrip
+                  result={combat.result}
+                  winnerName={winner.name}
+                  winnerGender={winner.gender}
+                  loserId={loser.id}
+                  loserName={loser.name}
+                  leftBoxerId={combat.a.id}
+                />
+              )}
+            </a>
+          </li>
+        )
+      })}
     </ol>
 
-    <a href="/combates" class="combats-all font-cinzel mt-10 sm:mt-12">
+    <a href="/combates" class="combats-all mt-10 font-cinzel sm:mt-12">
       <span>Ver cartelera completa</span>
       <ArrowRightIcon class="combats-all-arrow" aria-hidden="true" />
     </a>
@@ -528,41 +519,20 @@ const combatRows = battles.map((battle) => {
     transform: scale(1.04);
   }
 
-
   .combats-veil {
     position: absolute;
     inset: 0;
     z-index: 3;
     background:
-      linear-gradient(
-        180deg,
-        transparent 38%,
-        rgba(5, 8, 15, 0.45) 68%,
-        rgba(5, 8, 15, 0.94) 100%
-      ),
-      linear-gradient(
-        90deg,
-        transparent 0%,
-        transparent 72%,
-        rgba(5, 8, 15, 0.35) 100%
-      );
+      linear-gradient(180deg, transparent 38%, rgba(5, 8, 15, 0.45) 68%, rgba(5, 8, 15, 0.94) 100%),
+      linear-gradient(90deg, transparent 0%, transparent 72%, rgba(5, 8, 15, 0.35) 100%);
     pointer-events: none;
   }
 
   .combats-fighter.b .combats-veil {
     background:
-      linear-gradient(
-        180deg,
-        transparent 38%,
-        rgba(5, 8, 15, 0.45) 68%,
-        rgba(5, 8, 15, 0.94) 100%
-      ),
-      linear-gradient(
-        270deg,
-        transparent 0%,
-        transparent 72%,
-        rgba(5, 8, 15, 0.35) 100%
-      );
+      linear-gradient(180deg, transparent 38%, rgba(5, 8, 15, 0.45) 68%, rgba(5, 8, 15, 0.94) 100%),
+      linear-gradient(270deg, transparent 0%, transparent 72%, rgba(5, 8, 15, 0.35) 100%);
   }
 
   .combats-caption {

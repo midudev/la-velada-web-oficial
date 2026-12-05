@@ -1,10 +1,6 @@
 ---
 import PredictionOption from '@/components/PredictionOption.astro'
-import {
-  getBattleResult,
-  getDecisionLabel,
-  getWinnerWord,
-} from '@/consts/battle-results'
+import { getBattleResult, getDecisionLabel, getWinnerWord } from '@/consts/battle-results'
 import type { PredictionBattle } from '@/consts/predictions'
 
 interface Props {
@@ -26,7 +22,8 @@ const leaderBoxerId = hasLeader ? prediction.leader.boxer.id : undefined
 
 const result = getBattleResult(battle.id)
 const winner =
-  result && (optionA.boxer.id === result.winnerId
+  result &&
+  (optionA.boxer.id === result.winnerId
     ? optionA.boxer
     : optionB.boxer.id === result.winnerId
       ? optionB.boxer
@@ -42,13 +39,11 @@ const decisionLabel = result ? getDecisionLabel(result) : null
 >
   <article data-battle-id={battle.id} data-prediction-fight>
     <h2 class="sr-only">
-      Combate {battle.number}: {optionA.boxer.name} ({optionA.countryName}) contra {
-        optionB.boxer.name
-      } ({optionB.countryName}){
-        winner && winnerWord && decisionLabel
-          ? `. ${winnerWord}: ${winner.name}. ${decisionLabel}.`
-          : ''
-      }
+      Combate {battle.number}: {optionA.boxer.name} ({optionA.countryName}) contra{' '}
+      {optionB.boxer.name} ({optionB.countryName})
+      {winner && winnerWord && decisionLabel
+        ? `. ${winnerWord}: ${winner.name}. ${decisionLabel}.`
+        : ''}
     </h2>
 
     <div class="tow-stage">
@@ -72,21 +67,21 @@ const decisionLabel = result ? getDecisionLabel(result) : null
       <span aria-hidden="true" class="tow-seam"></span>
 
       <div class="tow-vs" aria-hidden="true">
-        <span class="tow-vs-medal font-cinzel"><b>VS</b></span>
+        <span class="tow-vs-medal font-cinzel">
+          <b>VS</b>
+        </span>
       </div>
 
       <span aria-hidden="true" class="tow-track"></span>
     </div>
 
-    {
-      winner && winnerWord && decisionLabel && (
-        <p class="tow-result font-cinzel" aria-hidden="true">
-          <span class="tow-result-label">{winnerWord}</span>
-          <span class="tow-result-name">{winner.name}</span>
-          <span class="tow-result-decision">{decisionLabel}</span>
-        </p>
-      )
-    }
+    {winner && winnerWord && decisionLabel && (
+      <p class="tow-result font-cinzel" aria-hidden="true">
+        <span class="tow-result-label">{winnerWord}</span>
+        <span class="tow-result-name">{winner.name}</span>
+        <span class="tow-result-decision">{decisionLabel}</span>
+      </p>
+    )}
   </article>
 </li>
 

@@ -26,24 +26,18 @@ const {
 } = Astro.props
 ---
 
-{
-  !hideDivider && (
-    <SectionDivider class:list={['mb-8', dividerClass]} />
-  )
-}
+{!hideDivider && <SectionDivider class:list={['mb-8', dividerClass]} />}
 
-{
-  eyebrow && (
-    <p
-      class:list={[
-        'mb-3 font-cinzel text-[0.6rem] font-black tracking-[0.24em] text-theme-gold/80 sm:text-xs',
-        eyebrowClass,
-      ]}
-    >
-      {eyebrow}
-    </p>
-  )
-}
+{eyebrow && (
+  <p
+    class:list={[
+      'mb-3 font-cinzel text-[0.6rem] font-black tracking-[0.24em] text-theme-gold/80 sm:text-xs',
+      eyebrowClass,
+    ]}
+  >
+    {eyebrow}
+  </p>
+)}
 
 <h2
   id={titleId}

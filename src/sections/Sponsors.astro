@@ -43,8 +43,7 @@ interface PromoBanner {
   height: number
 }
 
-const assetSrc = (asset: string | ImageMetadata) =>
-  typeof asset === 'string' ? asset : asset.src
+const assetSrc = (asset: string | ImageMetadata) => (typeof asset === 'string' ? asset : asset.src)
 
 const PROMO_BANNERS: PromoBanner[] = [
   {
@@ -183,14 +182,12 @@ const SPONSORS: Sponsor[] = [
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-theme-gold/30 to-transparent"
-  >
-  </div>
+  ></div>
 
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-72 bg-[radial-gradient(ellipse_at_top,_var(--color-theme-gold)_0%,_transparent_70%)] opacity-[0.05]"
-  >
-  </div>
+  ></div>
 
   <div class="relative mx-auto flex max-w-6xl flex-col items-center">
     <div class="sponsors-header">
@@ -204,103 +201,99 @@ const SPONSORS: Sponsor[] = [
     </div>
 
     <div class="sponsors-promos mb-16 flex w-full max-w-[760px] flex-col gap-5 sm:mb-20">
-      {
-        PROMO_BANNERS.map(
-          ({
-            name,
-            slug,
-            url,
-            label,
-            alt,
-            avifSrc,
-            webpSrc,
-            mobileAvifSrc,
-            mobileWebpSrc,
-            width,
-            height,
-          }) => (
-            <div class="promo-banner">
-              <a
-                href={withUtm(url, { medium: 'promo_banner', content: slug })}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                aria-label={label}
-                title={name}
-                class="group relative block w-full overflow-hidden rounded-md bg-black shadow-[0_14px_40px_rgba(0,0,0,0.3)] ring-1 ring-white/10 transition-transform duration-500 outline-none hover:-translate-y-1 hover:ring-theme-gold/45 focus-visible:-translate-y-1 focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-theme-midnight"
-              >
-                <picture>
-                  <source
-                    srcset={assetSrc(mobileAvifSrc)}
-                    media="(max-width: 639px)"
-                    type="image/avif"
-                  />
-                  <source
-                    srcset={assetSrc(mobileWebpSrc)}
-                    media="(max-width: 639px)"
-                    type="image/webp"
-                  />
-                  <source srcset={assetSrc(avifSrc)} type="image/avif" />
-                  <source srcset={assetSrc(webpSrc)} type="image/webp" />
-                  <img
-                    src={assetSrc(webpSrc)}
-                    alt={alt}
-                    width={width}
-                    height={height}
-                    loading="lazy"
-                    decoding="async"
-                    class="block h-auto w-full transition duration-500 group-hover:scale-[1.01] group-hover:brightness-105 group-focus-visible:scale-[1.01] group-focus-visible:brightness-105"
-                  />
-                </picture>
-              </a>
-            </div>
-          ),
-        )
-      }
+      {PROMO_BANNERS.map(
+        ({
+          name,
+          slug,
+          url,
+          label,
+          alt,
+          avifSrc,
+          webpSrc,
+          mobileAvifSrc,
+          mobileWebpSrc,
+          width,
+          height,
+        }) => (
+          <div class="promo-banner">
+            <a
+              href={withUtm(url, { medium: 'promo_banner', content: slug })}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              aria-label={label}
+              title={name}
+              class="group relative block w-full overflow-hidden rounded-md bg-black shadow-[0_14px_40px_rgba(0,0,0,0.3)] ring-1 ring-white/10 transition-transform duration-500 outline-none hover:-translate-y-1 hover:ring-theme-gold/45 focus-visible:-translate-y-1 focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-theme-midnight"
+            >
+              <picture>
+                <source
+                  srcset={assetSrc(mobileAvifSrc)}
+                  media="(max-width: 639px)"
+                  type="image/avif"
+                />
+                <source
+                  srcset={assetSrc(mobileWebpSrc)}
+                  media="(max-width: 639px)"
+                  type="image/webp"
+                />
+                <source srcset={assetSrc(avifSrc)} type="image/avif" />
+                <source srcset={assetSrc(webpSrc)} type="image/webp" />
+                <img
+                  src={assetSrc(webpSrc)}
+                  alt={alt}
+                  width={width}
+                  height={height}
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-auto w-full transition duration-500 group-hover:scale-[1.01] group-hover:brightness-105 group-focus-visible:scale-[1.01] group-focus-visible:brightness-105"
+                />
+              </picture>
+            </a>
+          </div>
+        ),
+      )}
     </div>
 
     <div class="relative w-full">
       <ul class="sponsors-grid" role="list">
-        {
-          SPONSORS.map(({ name, slug, url, label, Logo, logoClass }, index) => (
-            <li>
-              <a
-                href={withUtm(url, { medium: 'sponsor_card', content: slug })}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                aria-label={label}
-                title={name}
-                class="sponsor-card group relative isolate flex aspect-[16/10] w-full items-center justify-center rounded-md text-white transition duration-500 outline-none hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:ring-2 focus-visible:ring-theme-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-theme-midnight"
-              >
-                <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute top-1.5 left-1.5 size-2.5 border-t border-l border-theme-gold/35 transition duration-500 group-hover:border-theme-gold group-focus-visible:border-theme-gold sm:top-2 sm:left-2 sm:size-3"
-                />
-                <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute top-1.5 right-1.5 size-2.5 border-t border-r border-theme-gold/35 transition duration-500 group-hover:border-theme-gold group-focus-visible:border-theme-gold sm:top-2 sm:right-2 sm:size-3"
-                />
-                <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute bottom-1.5 left-1.5 size-2.5 border-b border-l border-theme-gold/35 transition duration-500 group-hover:border-theme-gold group-focus-visible:border-theme-gold sm:bottom-2 sm:left-2 sm:size-3"
-                />
-                <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute right-1.5 bottom-1.5 size-2.5 border-r border-b border-theme-gold/35 transition duration-500 group-hover:border-theme-gold group-focus-visible:border-theme-gold sm:right-2 sm:bottom-2 sm:size-3"
-                />
+        {SPONSORS.map(({ name, slug, url, label, Logo, logoClass }, index) => (
+          <li>
+            <a
+              href={withUtm(url, { medium: 'sponsor_card', content: slug })}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              aria-label={label}
+              title={name}
+              class="sponsor-card group relative isolate flex aspect-[16/10] w-full items-center justify-center rounded-md text-white transition duration-500 outline-none hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:ring-2 focus-visible:ring-theme-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-theme-midnight"
+            >
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute top-1.5 left-1.5 size-2.5 border-t border-l border-theme-gold/35 transition duration-500 group-hover:border-theme-gold group-focus-visible:border-theme-gold sm:top-2 sm:left-2 sm:size-3"
+              />
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute top-1.5 right-1.5 size-2.5 border-t border-r border-theme-gold/35 transition duration-500 group-hover:border-theme-gold group-focus-visible:border-theme-gold sm:top-2 sm:right-2 sm:size-3"
+              />
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-1.5 left-1.5 size-2.5 border-b border-l border-theme-gold/35 transition duration-500 group-hover:border-theme-gold group-focus-visible:border-theme-gold sm:bottom-2 sm:left-2 sm:size-3"
+              />
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute right-1.5 bottom-1.5 size-2.5 border-r border-b border-theme-gold/35 transition duration-500 group-hover:border-theme-gold group-focus-visible:border-theme-gold sm:right-2 sm:bottom-2 sm:size-3"
+              />
 
-                <Logo
-                  aria-hidden="true"
-                  class:list={[
-                    'h-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.45)] transition duration-500 group-hover:scale-[1.04] group-hover:brightness-110 group-focus-visible:scale-[1.04] group-focus-visible:brightness-110',
-                    logoClass,
-                  ]}
-                />
+              <Logo
+                aria-hidden="true"
+                class:list={[
+                  'h-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.45)] transition duration-500 group-hover:scale-[1.04] group-hover:brightness-110 group-focus-visible:scale-[1.04] group-focus-visible:brightness-110',
+                  logoClass,
+                ]}
+              />
 
-                <span class="sr-only">{name}</span>
-              </a>
-            </li>
-          ))
-        }
+              <span class="sr-only">{name}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </div>

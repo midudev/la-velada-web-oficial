@@ -59,11 +59,8 @@ const ibaiSocialLinks = [
 ]
 ---
 
-<footer class="relative isolate w-full px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
-  <picture
-    aria-hidden="true"
-    class="footer-bg pointer-events-none absolute inset-0 z-0 block"
-  >
+<footer class="relative isolate w-full px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20">
+  <picture aria-hidden="true" class="footer-bg pointer-events-none absolute inset-0 z-0 block">
     <source
       type="image/avif"
       srcset="https://cdn.infolavelada.com/hero-bg/background-1280.avif 1280w, https://cdn.infolavelada.com/hero-bg/background-2048.avif 2048w, https://cdn.infolavelada.com/hero-bg/background.avif 3840w"
@@ -89,60 +86,53 @@ const ibaiSocialLinks = [
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 -top-40 bottom-0 z-1 bg-linear-to-b from-theme-gold/0 via-theme-gold/[0.02] via-75% to-theme-gold/20"
-  >
-  </div>
+  ></div>
 
   <div
     aria-hidden="true"
     class="footer-noise pointer-events-none absolute inset-x-0 -top-40 bottom-0 z-2 opacity-[0.06] mix-blend-overlay"
-  >
-  </div>
+  ></div>
 
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 top-0 z-3 h-px bg-linear-to-r from-transparent via-theme-gold/30 to-transparent"
-  >
-  </div>
+  ></div>
 
   <div class="relative z-10 flex flex-col items-center justify-center">
     <div class="mb-12 flex w-full flex-row items-center justify-center sm:mb-14">
       <nav
-        class="relative z-10 mx-auto w-full max-w-5xl gap-5 md:gap-3 py-6 flex flex-wrap justify-center md:justify-between"
+        class="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap justify-center gap-5 py-6 md:justify-between md:gap-3"
         aria-label="Redes sociales de Ibai Llanos"
       >
-        {
-          ibaiSocialLinks.map(({ href, brand, username, ariaLabel, icon: Icon, iconColor }) => (
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={`--brand:${brand};`}
-              class="group relative flex min-h-11 items-center justify-center gap-2 px-4 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
-              aria-label={ariaLabel}
-            >
-              <span
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-x-8 top-1/2 -z-10 h-10 -translate-y-1/2 rounded-full bg-[var(--brand)] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-30 group-focus-visible:opacity-30"
-              />
+        {ibaiSocialLinks.map(({ href, brand, username, ariaLabel, icon: Icon, iconColor }) => (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={`--brand:${brand};`}
+            class="group relative flex min-h-11 items-center justify-center gap-2 px-4 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
+            aria-label={ariaLabel}
+          >
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-8 top-1/2 -z-10 h-10 -translate-y-1/2 rounded-full bg-[var(--brand)] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-30 group-focus-visible:opacity-30"
+            />
 
-              <Icon
-                class="size-6 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:[filter:drop-shadow(0_0_12px_var(--brand))] sm:size-7"
-                style={`color:${iconColor};`}
-                aria-hidden="true"
-              />
+            <Icon
+              class="size-6 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:[filter:drop-shadow(0_0_12px_var(--brand))] sm:size-7"
+              style={`color:${iconColor};`}
+              aria-hidden="true"
+            />
 
-              <span class="relative font-cinzel text-sm font-black tracking-wider text-white/95 transition-colors duration-300 group-hover:text-white after:absolute after:-bottom-1.5 after:left-1/2 after:h-px after:w-0 after:-translate-x-1/2 after:bg-[var(--brand)] after:transition-[width] after:duration-300 group-hover:after:w-full sm:text-base">
-                {username}
-              </span>
-            </a>
-          ))
-        }
+            <span class="relative font-cinzel text-sm font-black tracking-wider text-white/95 transition-colors duration-300 group-hover:text-white after:absolute after:-bottom-1.5 after:left-1/2 after:h-px after:w-0 after:-translate-x-1/2 after:bg-[var(--brand)] after:transition-[width] after:duration-300 group-hover:after:w-full sm:text-base">
+              {username}
+            </span>
+          </a>
+        ))}
       </nav>
     </div>
 
-    <div
-      class="mb-10 flex flex-col items-center gap-6 text-xs sm:mb-14 sm:flex-row sm:gap-10 sm:text-sm"
-    >
+    <div class="mb-10 flex flex-col items-center gap-6 text-xs sm:mb-14 sm:flex-row sm:gap-10 sm:text-sm">
       <div class="flex items-center gap-x-3 text-white/75">
         <span class="font-cinzel tracking-[0.16em] text-white/55">WEB PATROCINADA POR</span>
         <a
@@ -165,30 +155,28 @@ const ibaiSocialLinks = [
       >
         <span class="text-white/55">EDICIONES ANTERIORES</span>
         <ul class="flex items-center gap-x-2 text-white/75">
-          {
-            PREVIOUS_EDITIONS.map(({ year, url }, index) => (
-              <>
-                {index > 0 && (
-                  <li aria-hidden="true" class="text-theme-gold/40">
-                    ·
-                  </li>
-                )}
-                <li>
-                  <a
-                    href={url}
-                    class="group/edition relative inline-flex min-h-8 items-center justify-center px-1 outline-none transition-colors duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-theme-cream [@media(hover:hover)_and_(pointer:fine)]:hover:delay-[125ms] focus-visible:text-theme-cream focus-visible:delay-[125ms] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
-                    aria-label={`Ir al archivo de La Velada del Año ${year}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      class="pointer-events-none absolute inset-x-1 bottom-1 h-px origin-center scale-x-0 bg-theme-gold transition-transform duration-150 ease-out delay-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover/edition:scale-x-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/edition:delay-[125ms] group-focus-visible/edition:scale-x-100 group-focus-visible/edition:delay-[125ms]"
-                    />
-                    {year}
-                  </a>
+          {PREVIOUS_EDITIONS.map(({ year, url }, index) => (
+            <>
+              {index > 0 && (
+                <li aria-hidden="true" class="text-theme-gold/40">
+                  ·
                 </li>
-              </>
-            ))
-          }
+              )}
+              <li>
+                <a
+                  href={url}
+                  class="group/edition relative inline-flex min-h-8 items-center justify-center px-1 transition-colors duration-150 ease-out outline-none focus-visible:text-theme-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80 focus-visible:delay-[125ms] [@media(hover:hover)_and_(pointer:fine)]:hover:text-theme-cream [@media(hover:hover)_and_(pointer:fine)]:hover:delay-[125ms]"
+                  aria-label={`Ir al archivo de La Velada del Año ${year}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-x-1 bottom-1 h-px origin-center scale-x-0 bg-theme-gold transition-transform delay-0 duration-150 ease-out group-focus-visible/edition:scale-x-100 group-focus-visible/edition:delay-[125ms] [@media(hover:hover)_and_(pointer:fine)]:group-hover/edition:scale-x-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/edition:delay-[125ms]"
+                  />
+                  {year}
+                </a>
+              </li>
+            </>
+          ))}
         </ul>
       </nav>
 
@@ -196,11 +184,11 @@ const ibaiSocialLinks = [
 
       <a
         href="/recursos"
-        class="group/resources relative inline-flex min-h-8 items-center justify-center px-1 font-cinzel tracking-[0.16em] text-white/75 outline-none transition-colors duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-theme-cream [@media(hover:hover)_and_(pointer:fine)]:hover:delay-[125ms] focus-visible:text-theme-cream focus-visible:delay-[125ms] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
+        class="group/resources relative inline-flex min-h-8 items-center justify-center px-1 font-cinzel tracking-[0.16em] text-white/75 transition-colors duration-150 ease-out outline-none focus-visible:text-theme-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80 focus-visible:delay-[125ms] [@media(hover:hover)_and_(pointer:fine)]:hover:text-theme-cream [@media(hover:hover)_and_(pointer:fine)]:hover:delay-[125ms]"
       >
         <span
           aria-hidden="true"
-          class="pointer-events-none absolute inset-x-1 bottom-1 h-px origin-center scale-x-0 bg-theme-gold transition-transform duration-150 ease-out delay-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover/resources:scale-x-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/resources:delay-[125ms] group-focus-visible/resources:scale-x-100 group-focus-visible/resources:delay-[125ms]"
+          class="pointer-events-none absolute inset-x-1 bottom-1 h-px origin-center scale-x-0 bg-theme-gold transition-transform delay-0 duration-150 ease-out group-focus-visible/resources:scale-x-100 group-focus-visible/resources:delay-[125ms] [@media(hover:hover)_and_(pointer:fine)]:group-hover/resources:scale-x-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/resources:delay-[125ms]"
         />
         RECURSOS
       </a>
@@ -211,18 +199,23 @@ const ibaiSocialLinks = [
     <div class="pb-2 font-cinzel">
       <p class="text-center text-[0.7rem] tracking-[0.16em] text-white/60 sm:text-xs">
         <span>© 2026 LA VELADA DEL AÑO VI</span>
-        <span aria-hidden="true" class="mx-2 text-theme-gold/40">·</span>
+        <span aria-hidden="true" class="mx-2 text-theme-gold/40">
+          ·
+        </span>
         <span class="text-white/45">TODOS LOS DERECHOS RESERVADOS</span>
       </p>
       <p class="mt-3 text-center text-[0.7rem] tracking-[0.12em] text-white/55 sm:text-xs">
-        DESARROLLADO POR <a
+        DESARROLLADO POR{' '}
+        <a
           href="https://midu.dev"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Ir a midu.dev (abre en nueva pestaña)"
           class="text-theme-cream/90 underline underline-offset-4 transition hover:text-theme-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
-          >MIDU.DEV</a
-        > Y SU COMUNIDAD
+        >
+          MIDU.DEV
+        </a>{' '}
+        Y SU COMUNIDAD
       </p>
     </div>
   </div>

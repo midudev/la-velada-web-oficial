@@ -1,10 +1,6 @@
 ---
 import ArrowRightIcon from '@/assets/svg/arrow-right.svg'
-import {
-  getBattleResult,
-  getDecisionLabel,
-  getWinnerWord,
-} from '@/consts/battle-results'
+import { getBattleResult, getDecisionLabel, getWinnerWord } from '@/consts/battle-results'
 import { BOXERS_BY_ID, getBoxerSelectImages } from '@/consts/boxers'
 import { formatPredictionPercent, formatPredictionVotes } from '@/lib/format-votes'
 
@@ -49,8 +45,7 @@ const percentageA = sideA?.percentage ?? 0
 const percentageB = sideB?.percentage ?? 0
 const hasVotes = totalVotes > 0
 const isTie = hasVotes && percentageA === percentageB
-const leaderId =
-  hasVotes && !isTie ? (percentageA > percentageB ? boxerA.id : boxerB.id) : ''
+const leaderId = hasVotes && !isTie ? (percentageA > percentageB ? boxerA.id : boxerB.id) : ''
 
 const result = getBattleResult(battleId)
 const winnerBoxer = result
@@ -144,21 +139,23 @@ const ariaLabel = [
   </div>
 
   <div class="live-pred-track" aria-hidden="true">
-    <span class="live-pred-fill live-pred-fill-a" style={`width: ${hasVotes ? percentageA : 0}%`}
+    <span
+      class="live-pred-fill live-pred-fill-a"
+      style={`width: ${hasVotes ? percentageA : 0}%`}
     ></span>
-    <span class="live-pred-fill live-pred-fill-b" style={`width: ${hasVotes ? percentageB : 0}%`}
+    <span
+      class="live-pred-fill live-pred-fill-b"
+      style={`width: ${hasVotes ? percentageB : 0}%`}
     ></span>
   </div>
 
-  {
-    winnerBoxer && winnerWord && decisionLabel && (
-      <p class="live-pred-result font-cinzel">
-        <span class="live-pred-result-label">{winnerWord}</span>
-        <span class="live-pred-result-name">{winnerBoxer.name}</span>
-        <span class="live-pred-result-decision">{decisionLabel}</span>
-      </p>
-    )
-  }
+  {winnerBoxer && winnerWord && decisionLabel && (
+    <p class="live-pred-result font-cinzel">
+      <span class="live-pred-result-label">{winnerWord}</span>
+      <span class="live-pred-result-name">{winnerBoxer.name}</span>
+      <span class="live-pred-result-decision">{decisionLabel}</span>
+    </p>
+  )}
 
   <a class="live-pred-cta font-cinzel" href={href}>
     <span>Ver pronóstico</span>

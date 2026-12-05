@@ -107,9 +107,6 @@ export function getWinnerWord(gender: BoxerGender): string {
 }
 
 /** Países de jueces que votaron por un boxeador, en el orden del panel. */
-export function getJudgeCountriesForBoxer(
-  result: BattleResult,
-  boxerId: string,
-): JudgeCountry[] {
+export function getJudgeCountriesForBoxer(result: BattleResult, boxerId: string): JudgeCountry[] {
   return JUDGE_COUNTRIES.filter((country) => result.judgeVotes[country] === boxerId)
 }

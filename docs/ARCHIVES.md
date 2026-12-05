@@ -2,11 +2,11 @@
 
 Las ediciones pasadas se sirven como **snapshots estáticos** bajo el mismo dominio:
 
-| URL | Edición | Origen |
-|-----|---------|--------|
-| `https://www.infolavelada.com/` | Actual (VI / 2026) | rama `main` (app viva) |
-| `https://www.infolavelada.com/2025/` | Velada V | snapshot en `public/2025/` |
-| `https://www.infolavelada.com/2024/` | Velada IV | snapshot en `public/2024/` |
+| URL                                  | Edición            | Origen                     |
+| ------------------------------------ | ------------------ | -------------------------- |
+| `https://www.infolavelada.com/`      | Actual (VI / 2026) | rama `main` (app viva)     |
+| `https://www.infolavelada.com/2025/` | Velada V           | snapshot en `public/2025/` |
+| `https://www.infolavelada.com/2024/` | Velada IV          | snapshot en `public/2024/` |
 
 Los subdominios `2024.infolavelada.com` y `2025.infolavelada.com` deben hacer **301** hacia las rutas con path (ver `vercel.json` con `has: host`, o el proyecto Vercel de cada subdominio).
 
@@ -145,9 +145,9 @@ Ese script alinea canónicos, `og:url`, enlaces internos, sitemaps y `robots.txt
 
 ### Redirects
 
-| Origen | Destino | Código |
-|--------|---------|--------|
-| `https://YYYY.infolavelada.com/:path*` | `https://www.infolavelada.com/YYYY/:path*` | 301 |
+| Origen                                      | Destino                                    | Código             |
+| ------------------------------------------- | ------------------------------------------ | ------------------ |
+| `https://YYYY.infolavelada.com/:path*`      | `https://www.infolavelada.com/YYYY/:path*` | 301                |
 | `https://www.infolavelada.com/YYYY/:path*/` | `https://www.infolavelada.com/YYYY/:path*` | 308 (regla global) |
 
 **Nunca** redirigir `/YYYY` → subdominio (contenido duplicado + pérdida de señales).
@@ -178,9 +178,9 @@ Los host-redirects de `vercel.json` solo aplican si `YYYY.infolavelada.com` est�
 ## Tamaños orientativos
 
 | Edición | `public/YYYY` (aprox.) |
-|---------|-------------------------|
-| 2024    | ~5 MB                   |
-| 2025    | ~10 MB                  |
+| ------- | ---------------------- |
+| 2024    | ~5 MB                  |
+| 2025    | ~10 MB                 |
 
 Tras el build estático conviene pasar un pass de optimización (imágenes + CSS):
 

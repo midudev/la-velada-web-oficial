@@ -71,79 +71,62 @@ const breadcrumbJsonLd = {
     set:html={serializeJsonLd(breadcrumbJsonLd)}
     slot="head"
   />
-
-  <section
-    class="combates-page relative isolate w-full overflow-x-clip bg-theme-midnight px-3 pt-24 pb-20 text-theme-cream sm:px-6 sm:pt-32 sm:pb-24 md:pt-36"
-  >
+  <section class="combates-page relative isolate w-full overflow-x-clip bg-theme-midnight px-3 pt-24 pb-20 text-theme-cream sm:px-6 sm:pt-32 sm:pb-24 md:pt-36">
     <div aria-hidden="true" class="combates-bg absolute inset-0 -z-20"></div>
 
     <div class="mx-auto w-full max-w-7xl">
       <header class="combates-header">
         <SectionDivider class="mb-8 w-full sm:mb-12" />
-        <h1
-          class="mb-3 animate-fade-in-up font-cinzel text-3xl font-black tracking-[0.1em] text-theme-cream sm:text-4xl sm:tracking-[0.14em] md:text-6xl"
-        >
+        <h1 class="mb-3 animate-fade-in-up font-cinzel text-3xl font-black tracking-[0.1em] text-theme-cream sm:text-4xl sm:tracking-[0.14em] md:text-6xl">
           COMBATES
         </h1>
-        <p
-          class="animate-fade-in-up font-cinzel text-xs font-medium tracking-[0.16em] text-balance text-white/55 animate-delay-200 sm:text-sm sm:tracking-[0.25em]"
-        >
+        <p class="animate-fade-in-up font-cinzel text-xs font-medium tracking-[0.16em] text-balance text-white/55 animate-delay-200 sm:text-sm sm:tracking-[0.25em]">
           Resultados oficiales de La Velada del Año VI
         </p>
       </header>
 
-      {
-        mainEvents.length > 0 && (
-          <>
-            <div class="combates-seclabel">
-              <span class="size-1.5 rotate-45 bg-theme-gold/80" aria-hidden="true" />
-            </div>
-            <div class="combates-mains">
-              {mainEvents.map((c, i) => (
-                <div class="animate-fade-in-up" style={`animation-delay:${i * 70}ms`}>
-                  <CombatCard
-                    number={c.position}
-                    url={c.url}
-                    featured
-                    badge={i === 0 ? 'Main Event' : 'Co-estelar'}
-                    a={c.a}
-                    b={c.b}
-                    result={c.result}
-                    imageLoadingStrategy={{
-                      loading: 'eager',
-                      decoding: 'auto',
-                      fetchpriority: 'high',
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
-          </>
-        )
-      }
+      {mainEvents.length > 0 && (
+        <>
+          <div class="combates-seclabel">
+            <span class="size-1.5 rotate-45 bg-theme-gold/80" aria-hidden="true" />
+          </div>
+          <div class="combates-mains">
+            {mainEvents.map((c, i) => (
+              <div class="animate-fade-in-up" style={`animation-delay:${i * 70}ms`}>
+                <CombatCard
+                  number={c.position}
+                  url={c.url}
+                  featured
+                  badge={i === 0 ? 'Main Event' : 'Co-estelar'}
+                  a={c.a}
+                  b={c.b}
+                  result={c.result}
+                  imageLoadingStrategy={{
+                    loading: 'eager',
+                    decoding: 'auto',
+                    fetchpriority: 'high',
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </>
+      )}
 
-      {
-        combats.length > 0 && (
-          <>
-            <div class="combates-seclabel">
-              <span class="size-1.5 rotate-45 bg-theme-gold/80" aria-hidden="true" />
-            </div>
-            <div class="combates-under">
-              {combats.map((c, i) => (
-                <div class="animate-fade-in-up" style={`animation-delay:${i * 45}ms`}>
-                  <CombatCard
-                    number={c.position}
-                    url={c.url}
-                    a={c.a}
-                    b={c.b}
-                    result={c.result}
-                  />
-                </div>
-              ))}
-            </div>
-          </>
-        )
-      }
+      {combats.length > 0 && (
+        <>
+          <div class="combates-seclabel">
+            <span class="size-1.5 rotate-45 bg-theme-gold/80" aria-hidden="true" />
+          </div>
+          <div class="combates-under">
+            {combats.map((c, i) => (
+              <div class="animate-fade-in-up" style={`animation-delay:${i * 45}ms`}>
+                <CombatCard number={c.position} url={c.url} a={c.a} b={c.b} result={c.result} />
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   </section>
 

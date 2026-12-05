@@ -1,5 +1,6 @@
 export type BattleFullFightVideoUrl =
-  `https://www.youtube.com/watch?${string}` | `https://youtu.be/${string}`
+  | `https://www.youtube.com/watch?${string}`
+  | `https://youtu.be/${string}`
 
 export const battleFullFightVideoUrlsById: Partial<Record<string, BattleFullFightVideoUrl>> = {
   'edu-aguirre-vs-gaston-edul': 'https://youtu.be/xq5R5-y8Vdk',

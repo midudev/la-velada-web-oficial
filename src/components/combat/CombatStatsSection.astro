@@ -72,9 +72,7 @@ const hasFollowers = followersTotal > 0
             />
           </picture>
         </div>
-        <span
-          class="text-center font-cinzel text-[0.65rem] font-bold tracking-[0.16em] text-theme-cream/90 uppercase"
-        >
+        <span class="text-center font-cinzel text-[0.65rem] font-bold tracking-[0.16em] text-theme-cream/90 uppercase">
           {boxer1.name}
         </span>
       </a>
@@ -101,9 +99,7 @@ const hasFollowers = followersTotal > 0
             />
           </picture>
         </div>
-        <span
-          class="text-center font-cinzel text-[0.65rem] font-bold tracking-[0.16em] text-theme-cream/90 uppercase"
-        >
+        <span class="text-center font-cinzel text-[0.65rem] font-bold tracking-[0.16em] text-theme-cream/90 uppercase">
           {boxer2.name}
         </span>
       </a>
@@ -114,61 +110,57 @@ const hasFollowers = followersTotal > 0
       role="table"
       aria-label={`Características: ${boxer1.name} vs ${boxer2.name}`}
     >
-      {
-        hasFollowers && (
-          <div class="stats-row stats-row-followers" role="row">
-            <div class="stats-cell cell-a" role="cell">
-              <span class="followers-value" data-leader={followers1 > followers2 ? 'true' : 'false'}>
-                {formatFollowers(followers1)}
-              </span>
-            </div>
-
-            <div class="stats-label" role="rowheader">
-              <span class="font-cinzel text-[0.6rem] font-bold tracking-[0.28em] text-theme-gold/85 uppercase">
-                Seguidores
-              </span>
-            </div>
-
-            <div class="stats-cell cell-b" role="cell">
-              <span class="followers-value" data-leader={followers2 > followers1 ? 'true' : 'false'}>
-                {formatFollowers(followers2)}
-              </span>
-            </div>
-
-            <div
-              class="followers-bar"
-              data-leader={followersLeaderSide}
-              style={`--share-a: ${followersShareA}%`}
-              aria-hidden="true"
-            />
+      {hasFollowers && (
+        <div class="stats-row stats-row-followers" role="row">
+          <div class="stats-cell cell-a" role="cell">
+            <span class="followers-value" data-leader={followers1 > followers2 ? 'true' : 'false'}>
+              {formatFollowers(followers1)}
+            </span>
           </div>
-        )
-      }
-      {
-        stats.map((stat, i) => (
-          <div class:list={['stats-row', { 'stats-row-first': i === 0 }]} role="row">
-            <div class="stats-cell cell-a" role="cell">
-              {stat.flagA && (
-                <CountryFlag country={stat.flagA} size={16} decorative class="stats-flag" />
-              )}
-              <span class="stats-value">{stat.a}</span>
-            </div>
 
-            <div class="stats-label" role="rowheader">
-              <span class="font-cinzel text-[0.6rem] font-bold tracking-[0.28em] text-white/55 uppercase">
-                {stat.label}
-              </span>
-            </div>
-
-            <div class="stats-cell cell-b" role="cell">
-              <span class="stats-value">{stat.b}</span>
-              {stat.flagB && (
-                <CountryFlag country={stat.flagB} size={16} decorative class="stats-flag" />
-              )}
-            </div>
+          <div class="stats-label" role="rowheader">
+            <span class="font-cinzel text-[0.6rem] font-bold tracking-[0.28em] text-theme-gold/85 uppercase">
+              Seguidores
+            </span>
           </div>
-        ))
-      }
+
+          <div class="stats-cell cell-b" role="cell">
+            <span class="followers-value" data-leader={followers2 > followers1 ? 'true' : 'false'}>
+              {formatFollowers(followers2)}
+            </span>
+          </div>
+
+          <div
+            class="followers-bar"
+            data-leader={followersLeaderSide}
+            style={`--share-a: ${followersShareA}%`}
+            aria-hidden="true"
+          />
+        </div>
+      )}
+      {stats.map((stat, i) => (
+        <div class:list={['stats-row', { 'stats-row-first': i === 0 }]} role="row">
+          <div class="stats-cell cell-a" role="cell">
+            {stat.flagA && (
+              <CountryFlag country={stat.flagA} size={16} decorative class="stats-flag" />
+            )}
+            <span class="stats-value">{stat.a}</span>
+          </div>
+
+          <div class="stats-label" role="rowheader">
+            <span class="font-cinzel text-[0.6rem] font-bold tracking-[0.28em] text-white/55 uppercase">
+              {stat.label}
+            </span>
+          </div>
+
+          <div class="stats-cell cell-b" role="cell">
+            <span class="stats-value">{stat.b}</span>
+            {stat.flagB && (
+              <CountryFlag country={stat.flagB} size={16} decorative class="stats-flag" />
+            )}
+          </div>
+        </div>
+      ))}
     </div>
   </div>
 </section>

@@ -19,13 +19,12 @@ const isCurrentNavItem = (href: string) =>
   currentPathname === href || currentPathname.startsWith(href + '/')
 ---
 
-{
-  variant === 'desktop' ? (
-    <nav class="hidden md:block" aria-label="Navegación principal">
-      <ul class="flex items-stretch gap-1 sm:gap-2">
-        {NAV_ITEMS.map((item) => {
-          const current = isCurrentNavItem(item.href)
-          return (
+{variant === 'desktop' ? (
+  <nav class="hidden md:block" aria-label="Navegación principal">
+    <ul class="flex items-stretch gap-1 sm:gap-2">
+      {NAV_ITEMS.map((item) => {
+        const current = isCurrentNavItem(item.href)
+        return (
           <li>
             {item.disabled ? (
               <div class="flex flex-col items-center justify-center gap-1 px-3 sm:px-4">
@@ -67,16 +66,16 @@ const isCurrentNavItem = (href: string) =>
               </a>
             )}
           </li>
-          )
-        })}
-      </ul>
-    </nav>
-  ) : (
-    <nav aria-label="Menú principal móvil" class="relative w-full max-w-sm">
-      <ul class="flex flex-col items-center gap-6">
-        {NAV_ITEMS.map((item) => {
-          const current = isCurrentNavItem(item.href)
-          return (
+        )
+      })}
+    </ul>
+  </nav>
+) : (
+  <nav aria-label="Menú principal móvil" class="relative w-full max-w-sm">
+    <ul class="flex flex-col items-center gap-6">
+      {NAV_ITEMS.map((item) => {
+        const current = isCurrentNavItem(item.href)
+        return (
           <li class="w-full">
             {item.disabled ? (
               <span
@@ -113,9 +112,8 @@ const isCurrentNavItem = (href: string) =>
               </a>
             )}
           </li>
-          )
-        })}
-      </ul>
-    </nav>
-  )
-}
+        )
+      })}
+    </ul>
+  </nav>
+)}

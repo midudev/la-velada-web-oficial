@@ -214,7 +214,6 @@ const breadcrumbJsonLd = {
     set:html={serializeJsonLd(breadcrumbJsonLd)}
     slot="head"
   />
-
   <section
     class="boxer-detail relative isolate w-full overflow-x-clip bg-theme-midnight px-4 pt-24 pb-24 text-theme-cream sm:px-6 sm:pt-28 md:pt-32"
     aria-labelledby="boxer-name"
@@ -247,8 +246,7 @@ const breadcrumbJsonLd = {
     <div
       aria-hidden="true"
       class="absolute inset-0 -z-10 bg-linear-to-b from-black/55 via-theme-midnight/65 to-theme-midnight"
-    >
-    </div>
+    ></div>
 
     <div class="mx-auto flex w-full max-w-6xl flex-col">
       <a href="/boxeadores" class="boxer-back group inline-flex w-fit items-center gap-2">
@@ -256,9 +254,7 @@ const breadcrumbJsonLd = {
         <span class="boxer-back-label">Volver a boxeadores</span>
       </a>
 
-      <div
-        class="boxer-hero mt-8 grid items-center gap-10 sm:mt-10 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] md:items-start md:gap-10 lg:gap-14"
-      >
+      <div class="boxer-hero mt-8 grid items-center gap-10 sm:mt-10 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] md:items-start md:gap-10 lg:gap-14">
         <div class="boxer-portrait-wrap relative flex flex-col items-center md:order-1">
           <span aria-hidden="true" class="boxer-detail-aura"></span>
 
@@ -270,9 +266,7 @@ const breadcrumbJsonLd = {
             class="boxer-detail-wins"
           />
 
-          <picture
-            class="boxer-detail-portrait-picture relative z-10 flex w-full items-start justify-center"
-          >
+          <picture class="boxer-detail-portrait-picture relative z-10 flex w-full items-start justify-center">
             <source type="image/avif" srcset={heroImages.avif} />
             <source type="image/webp" srcset={heroImages.webp} />
             <img
@@ -287,9 +281,7 @@ const breadcrumbJsonLd = {
             />
           </picture>
 
-          <div
-            class="boxer-detail-socias relative z-10 mt-6 w-full animate-fade-in-up animate-delay-300"
-          >
+          <div class="boxer-detail-socias relative z-10 mt-6 w-full animate-fade-in-up animate-delay-300">
             <BoxerSocials boxer={boxer} />
           </div>
         </div>
@@ -297,7 +289,7 @@ const breadcrumbJsonLd = {
         <div class="boxer-info relative flex flex-col items-start md:order-2 md:mt-8 lg:mt-12">
           <h1
             id="boxer-name"
-            class="boxer-detail-name animate-fade-in-up font-cinzel leading-[0.92] font-black tracking-[0.02em] text-balance uppercase sm:text-6xl md:text-[clamp(2.5rem,5.6vw,4.5rem)] hyphens-auto"
+            class="boxer-detail-name animate-fade-in-up font-cinzel leading-[0.92] font-black tracking-[0.02em] text-balance hyphens-auto uppercase sm:text-6xl md:text-[clamp(2.5rem,5.6vw,4.5rem)]"
             class:list={[boxer.name === 'Fernanfloo' ? 'text-[2.688rem]' : 'text-5xl']}
           >
             {boxer.name}
@@ -315,9 +307,8 @@ const breadcrumbJsonLd = {
             birthDateLabel={birthDateLabel}
           />
 
-          {
-            opponent && opponentSelectImages && battle && (
-              <>
+          {opponent && opponentSelectImages && battle && (
+            <>
               <div class="boxer-versus-card mt-8 animate-fade-in-up animate-delay-500">
                 <a
                   href={`/boxeadores/${opponent.id}`}
@@ -383,9 +374,8 @@ const breadcrumbJsonLd = {
                 sides={combatPrediction?.predictions}
                 totalVotes={combatPrediction?.total_votes ?? 0}
               />
-              </>
-            )
-          }
+            </>
+          )}
         </div>
       </div>
 

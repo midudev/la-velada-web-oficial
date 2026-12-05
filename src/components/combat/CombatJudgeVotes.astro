@@ -68,62 +68,55 @@ function judgeTitle(country: JudgeCountry, boxerName: string) {
 }
 ---
 
-{
-  variant === 'compact' ? (
-    <div class:list={['judge-votes is-compact', className]} aria-label="Votos de los jueces">
-      {compactGroups.map((group, index) => (
-        <span class="judge-side">
-          {index > 0 && <span class="judge-sep" aria-hidden="true" />}
-          <span
-            class:list={['judge-group', { 'is-dissent': group.isDissent }]}
-            aria-label={`${group.name}: ${group.countries.length} votos`}
-          >
-            {group.countries.map((country) => (
-              <CountryFlag
-                country={country}
-                size={16}
-                class="judge-flag"
-                decorative
-              />
-            ))}
-          </span>
+{variant === 'compact' ? (
+  <div class:list={['judge-votes is-compact', className]} aria-label="Votos de los jueces">
+    {compactGroups.map((group, index) => (
+      <span class="judge-side">
+        {index > 0 && <span class="judge-sep" aria-hidden="true" />}
+        <span
+          class:list={['judge-group', { 'is-dissent': group.isDissent }]}
+          aria-label={`${group.name}: ${group.countries.length} votos`}
+        >
+          {group.countries.map((country) => (
+            <CountryFlag country={country} size={16} class="judge-flag" decorative />
+          ))}
         </span>
-      ))}
-    </div>
-  ) : (
-    <div class:list={['judge-votes is-detail', className]}>
-      <p class="judge-heading font-cinzel">Tarjetas de los jueces</p>
-      <ul class="judge-list" role="list">
-        <li class="judge-row">
-          <span class="judge-name">{winnerName}</span>
-          <span class="judge-count">{winnerJudges.length}</span>
+      </span>
+    ))}
+  </div>
+) : (
+  <div class:list={['judge-votes is-detail', className]}>
+    <p class="judge-heading font-cinzel">Tarjetas de los jueces</p>
+    <ul class="judge-list" role="list">
+      <li class="judge-row">
+        <span class="judge-name">{winnerName}</span>
+        <span class="judge-count">{winnerJudges.length}</span>
+        <span class="judge-flags">
+          {winnerJudges.map((country) => (
+            <span class="judge-chip" title={judgeTitle(country, winnerName)}>
+              <CountryFlag country={country} size={22} decorative />
+              <span class="sr-only">{judgeTitle(country, winnerName)}</span>
+            </span>
+          ))}
+        </span>
+      </li>
+      {loserJudges.length > 0 && (
+        <li class="judge-row is-dissent">
+          <span class="judge-name">{loserName}</span>
+          <span class="judge-count">{loserJudges.length}</span>
           <span class="judge-flags">
-            {winnerJudges.map((country) => (
-              <span class="judge-chip" title={judgeTitle(country, winnerName)}>
+            {loserJudges.map((country) => (
+              <span class="judge-chip" title={judgeTitle(country, loserName)}>
                 <CountryFlag country={country} size={22} decorative />
-                <span class="sr-only">{judgeTitle(country, winnerName)}</span>
+                <span class="sr-only">{judgeTitle(country, loserName)}</span>
               </span>
             ))}
           </span>
         </li>
-        {loserJudges.length > 0 && (
-          <li class="judge-row is-dissent">
-            <span class="judge-name">{loserName}</span>
-            <span class="judge-count">{loserJudges.length}</span>
-            <span class="judge-flags">
-              {loserJudges.map((country) => (
-                <span class="judge-chip" title={judgeTitle(country, loserName)}>
-                  <CountryFlag country={country} size={22} decorative />
-                  <span class="sr-only">{judgeTitle(country, loserName)}</span>
-                </span>
-              ))}
-            </span>
-          </li>
-        )}
-      </ul>
-    </div>
-  )
-}
+      )}
+    </ul>
+  </div>
+)}
 
 <style>
   .judge-votes.is-compact {

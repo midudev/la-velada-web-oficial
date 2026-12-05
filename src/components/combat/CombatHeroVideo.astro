@@ -31,24 +31,22 @@ const { video } = Astro.props
     />
   </picture>
 
-  {
-    video && (
-      <video
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="metadata"
-        poster="https://cdn.infolavelada.com/hero-bg/background.webp"
-        class="combat-hero-video"
-      >
-        <source src={video.desktop.webm} type="video/webm" media="(min-width: 768px)" />
-        <source src={video.desktop.mp4} type="video/mp4" media="(min-width: 768px)" />
-        <source src={video.mobile.webm} type="video/webm" />
-        <source src={video.mobile.mp4} type="video/mp4" />
-      </video>
-    )
-  }
+  {video && (
+    <video
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      poster="https://cdn.infolavelada.com/hero-bg/background.webp"
+      class="combat-hero-video"
+    >
+      <source src={video.desktop.webm} type="video/webm" media="(min-width: 768px)" />
+      <source src={video.desktop.mp4} type="video/mp4" media="(min-width: 768px)" />
+      <source src={video.mobile.webm} type="video/webm" />
+      <source src={video.mobile.mp4} type="video/mp4" />
+    </video>
+  )}
 </div>
 
 <script>

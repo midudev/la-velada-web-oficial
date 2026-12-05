@@ -5,11 +5,7 @@ import CombatStatsSection from '@/components/combat/CombatStatsSection.astro'
 import CombatVideoSection from '@/components/combat/CombatVideoSection.astro'
 import LivePrediction from '@/components/LivePrediction.astro'
 import { battles, battlesById } from '@/consts/battles'
-import {
-  getBattleResult,
-  getDecisionLabel,
-  getWinnerWord,
-} from '@/consts/battle-results'
+import { getBattleResult, getDecisionLabel, getWinnerWord } from '@/consts/battle-results'
 import { EVENT_DATE_TIME } from '@/consts/event'
 import {
   BOXERS_BY_ID,
@@ -50,11 +46,7 @@ const boxer2Hero = getBoxerHeroImages(boxer2)
 const boxer1Select = getBoxerSelectImages(boxer1)
 const boxer2Select = getBoxerSelectImages(boxer2)
 const battleResult = getBattleResult(battle.id)
-const winner = battleResult
-  ? battleResult.winnerId === boxer1.id
-    ? boxer1
-    : boxer2
-  : null
+const winner = battleResult ? (battleResult.winnerId === boxer1.id ? boxer1 : boxer2) : null
 const loser = battleResult && winner ? (winner.id === boxer1.id ? boxer2 : boxer1) : null
 
 const title = `${battle.title} — Combate ${String(battle.number).padStart(2, '0')} de La Velada del Año VI`
@@ -166,7 +158,6 @@ const breadcrumbJsonLd = {
     set:html={serializeJsonLd(breadcrumbJsonLd)}
     slot="head"
   />
-
   <CombatHero
     boxer1={boxer1}
     boxer2={boxer2}
@@ -200,11 +191,9 @@ const breadcrumbJsonLd = {
     </picture>
     <div aria-hidden="true" class="combat-detail-bg-veil"></div>
 
-    {
-      battleResult && winner && loser && (
-        <CombatResultSection result={battleResult} winner={winner} loser={loser} />
-      )
-    }
+    {battleResult && winner && loser && (
+      <CombatResultSection result={battleResult} winner={winner} loser={loser} />
+    )}
 
     <CombatStatsSection
       boxer1={boxer1}

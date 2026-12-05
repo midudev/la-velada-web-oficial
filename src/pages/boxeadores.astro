@@ -131,24 +131,17 @@ const cardImageSizes =
     document.documentElement.classList.add('js')
   </script>
 
-  <section
-    class="boxers-page relative isolate w-full overflow-x-clip bg-theme-midnight px-3 pt-24 pb-20 text-theme-cream sm:px-6 sm:pt-32 sm:pb-24 md:pt-36"
-  >
+  <section class="boxers-page relative isolate w-full overflow-x-clip bg-theme-midnight px-3 pt-24 pb-20 text-theme-cream sm:px-6 sm:pt-32 sm:pb-24 md:pt-36">
     <div aria-hidden="true" class="boxers-bg absolute inset-0 -z-20"></div>
     <div aria-hidden="true" class="boxers-grain pointer-events-none absolute inset-0 -z-10"></div>
 
     <div class="boxers-layout mx-auto w-full max-w-7xl">
       <header class="boxers-page-header">
-        <h1
-          class="boxers-page-title mb-3 animate-fade-in-up font-cinzel text-3xl font-black tracking-[0.12em] text-theme-cream sm:text-4xl sm:tracking-[0.16em] md:text-6xl"
-        >
+        <h1 class="boxers-page-title mb-3 animate-fade-in-up font-cinzel text-3xl font-black tracking-[0.12em] text-theme-cream sm:text-4xl sm:tracking-[0.16em] md:text-6xl">
           <SectionDivider class="boxers-page-header-ornament mb-8 w-full sm:mb-12" />
-
           BOXEADORES
         </h1>
-        <p
-          class="boxers-page-lead mb-8 animate-fade-in-up font-cinzel text-xs font-medium tracking-[0.14em] text-balance text-white/55 animate-delay-200 sm:mb-12 sm:text-sm"
-        >
+        <p class="boxers-page-lead mb-8 animate-fade-in-up font-cinzel text-xs font-medium tracking-[0.14em] text-balance text-white/55 animate-delay-200 sm:mb-12 sm:text-sm">
           Los {totalBoxers} contendientes de La Velada del Año VI
         </p>
       </header>
@@ -168,9 +161,7 @@ const cardImageSizes =
           aria-hidden="true"
         >
           <span class="size-1 rotate-45 bg-theme-gold/85"></span>
-          <span
-            class="font-cinzel text-[0.55rem] font-black tracking-[0.26em] text-theme-gold/95 sm:text-[0.65rem]"
-          >
+          <span class="font-cinzel text-[0.55rem] font-black tracking-[0.26em] text-theme-gold/95 sm:text-[0.65rem]">
             FILTROS
           </span>
           <span class="size-1 rotate-45 bg-theme-gold/85"></span>
@@ -191,31 +182,26 @@ const cardImageSizes =
                 class="boxer-filter-pill boxer-filter-pill-all"
               >
                 <span class="boxer-filter-pill-label">Todos</span>
-                <span class="boxer-filter-pill-count" aria-hidden="true">{totalBoxers}</span>
+                <span class="boxer-filter-pill-count" aria-hidden="true">
+                  {totalBoxers}
+                </span>
               </button>
-              {
-                countryFilters.map(({ code, name, count }) => (
-                  <button
-                    type="button"
-                    data-filter="country"
-                    data-value={code}
-                    aria-pressed="false"
-                    aria-label={`Filtrar por ${name}`}
-                    class="boxer-filter-pill"
-                  >
-                    <CountryFlag
-                      country={code}
-                      size={16}
-                      decorative
-                      class="boxer-filter-pill-flag"
-                    />
-                    <span class="boxer-filter-pill-label">{name}</span>
-                    <span class="boxer-filter-pill-count" aria-hidden="true">
-                      {count}
-                    </span>
-                  </button>
-                ))
-              }
+              {countryFilters.map(({ code, name, count }) => (
+                <button
+                  type="button"
+                  data-filter="country"
+                  data-value={code}
+                  aria-pressed="false"
+                  aria-label={`Filtrar por ${name}`}
+                  class="boxer-filter-pill"
+                >
+                  <CountryFlag country={code} size={16} decorative class="boxer-filter-pill-flag" />
+                  <span class="boxer-filter-pill-label">{name}</span>
+                  <span class="boxer-filter-pill-count" aria-hidden="true">
+                    {count}
+                  </span>
+                </button>
+              ))}
             </div>
           </fieldset>
 
@@ -233,25 +219,25 @@ const cardImageSizes =
                 class="boxer-filter-pill boxer-filter-pill-all"
               >
                 <span class="boxer-filter-pill-label">Todos</span>
-                <span class="boxer-filter-pill-count" aria-hidden="true">{totalBoxers}</span>
+                <span class="boxer-filter-pill-count" aria-hidden="true">
+                  {totalBoxers}
+                </span>
               </button>
-              {
-                genderFilters.map(({ code, name, count }) => (
-                  <button
-                    type="button"
-                    data-filter="gender"
-                    data-value={code}
-                    aria-pressed="false"
-                    aria-label={`Filtrar por género ${name}`}
-                    class="boxer-filter-pill"
-                  >
-                    <span class="boxer-filter-pill-label">{name}</span>
-                    <span class="boxer-filter-pill-count" aria-hidden="true">
-                      {count}
-                    </span>
-                  </button>
-                ))
-              }
+              {genderFilters.map(({ code, name, count }) => (
+                <button
+                  type="button"
+                  data-filter="gender"
+                  data-value={code}
+                  aria-pressed="false"
+                  aria-label={`Filtrar por género ${name}`}
+                  class="boxer-filter-pill"
+                >
+                  <span class="boxer-filter-pill-label">{name}</span>
+                  <span class="boxer-filter-pill-count" aria-hidden="true">
+                    {count}
+                  </span>
+                </button>
+              ))}
             </div>
           </fieldset>
 
@@ -305,7 +291,9 @@ const cardImageSizes =
               aria-label="Ordenar por más seguidores en redes sociales"
               class="boxer-filter-pill boxer-sort-pill"
             >
-              <span aria-hidden="true" class="boxer-sort-pill-icon">▾</span>
+              <span aria-hidden="true" class="boxer-sort-pill-icon">
+                ▾
+              </span>
               <span class="boxer-filter-pill-label">Más seguidores</span>
             </button>
             <button
@@ -315,7 +303,9 @@ const cardImageSizes =
               aria-label="Ordenar por menos seguidores en redes sociales"
               class="boxer-filter-pill boxer-sort-pill"
             >
-              <span aria-hidden="true" class="boxer-sort-pill-icon">▴</span>
+              <span aria-hidden="true" class="boxer-sort-pill-icon">
+                ▴
+              </span>
               <span class="boxer-filter-pill-label">Menos seguidores</span>
             </button>
           </div>
@@ -326,91 +316,84 @@ const cardImageSizes =
           class="boxers-grid grid w-full grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4"
           role="list"
         >
-          {
-            boxerCards.map((b, index) => (
-              <li
-                class="boxer-card-wrap"
-                data-boxer-card
-                data-country={b.country}
-                data-gender={b.gender}
-                data-default-order={index}
-                data-followers={b.totalFollowers}
-                data-battle={b.battleNumber}
+          {boxerCards.map((b, index) => (
+            <li
+              class="boxer-card-wrap"
+              data-boxer-card
+              data-country={b.country}
+              data-gender={b.gender}
+              data-default-order={index}
+              data-followers={b.totalFollowers}
+              data-battle={b.battleNumber}
+            >
+              <a
+                href={`/boxeadores/${b.id}`}
+                class="boxer-card group relative block aspect-[3/4] w-full overflow-hidden rounded-md focus-visible:outline-none"
+                aria-label={`Ver ficha de ${b.name}`}
               >
-                <a
-                  href={`/boxeadores/${b.id}`}
-                  class="boxer-card group relative block aspect-[3/4] w-full overflow-hidden rounded-md focus-visible:outline-none"
-                  aria-label={`Ver ficha de ${b.name}`}
-                >
+                <span
+                  aria-hidden="true"
+                  class="boxer-card-bg-gold pointer-events-none absolute inset-0 -z-10"
+                />
+
+                <picture>
+                  <source type="image/avif" srcset={b.heroSrcset.avif} sizes={cardImageSizes} />
+                  <source type="image/webp" srcset={b.heroSrcset.webp} sizes={cardImageSizes} />
+                  <img
+                    src={b.heroImages.webp}
+                    alt={`Recorte fotográfico de ${b.name}`}
+                    width="1066"
+                    height="1600"
+                    loading={index < cardImageEagerAmount ? 'eager' : 'lazy'}
+                    decoding={index < cardImageEagerAmount ? 'auto' : 'async'}
+                    fetchpriority={index < cardImageEagerAmount ? 'high' : 'auto'}
+                    transition:name={`boxer-hero-${b.id}`}
+                    class="boxer-card-img h-full w-full object-cover object-top"
+                  />
+                </picture>
+
+                <span
+                  aria-hidden="true"
+                  class="boxer-card-veil pointer-events-none absolute inset-0"
+                />
+
+                <span aria-hidden="true" class="boxer-card-corner boxer-card-corner-tl" />
+                <span aria-hidden="true" class="boxer-card-corner boxer-card-corner-tr" />
+                <span aria-hidden="true" class="boxer-card-corner boxer-card-corner-bl" />
+                <span aria-hidden="true" class="boxer-card-corner boxer-card-corner-br" />
+
+                {b.battleNumber > 0 && (
                   <span
                     aria-hidden="true"
-                    class="boxer-card-bg-gold pointer-events-none absolute inset-0 -z-10"
-                  />
+                    class="boxer-card-number pointer-events-none absolute top-3.5 right-3 font-cinzel text-[0.42rem] font-black tracking-[0.16em] text-theme-gold/90 sm:top-4 sm:right-4 sm:text-[0.55rem] sm:tracking-[0.2em]"
+                  >
+                    COMBATE · {String(b.battleNumber).padStart(2, '0')}
+                  </span>
+                )}
 
-                  <picture>
-                    <source type="image/avif" srcset={b.heroSrcset.avif} sizes={cardImageSizes} />
-                    <source type="image/webp" srcset={b.heroSrcset.webp} sizes={cardImageSizes} />
-                    <img
-                      src={b.heroImages.webp}
-                      alt={`Recorte fotográfico de ${b.name}`}
-                      width="1066"
-                      height="1600"
-                      loading={index < cardImageEagerAmount ? 'eager' : 'lazy'}
-                      decoding={index < cardImageEagerAmount ? 'auto' : 'async'}
-                      fetchpriority={index < cardImageEagerAmount ? 'high' : 'auto'}
-                      transition:name={`boxer-hero-${b.id}`}
-                      class="boxer-card-img h-full w-full object-cover object-top"
-                    />
-                  </picture>
+                <BoxerWinsBadge
+                  wins={b.previousVeladaWins}
+                  boxerName={b.name}
+                  variant="card"
+                  class="boxer-card-wins"
+                />
 
+                <div class="boxer-card-caption absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-1 px-2.5 pt-12 pb-4 text-center sm:gap-1.5 sm:px-3 sm:pt-14 sm:pb-6">
                   <span
                     aria-hidden="true"
-                    class="boxer-card-veil pointer-events-none absolute inset-0"
+                    class="boxer-card-divider mb-1 h-px w-8 bg-theme-gold/60 transition-[width] duration-500"
                   />
-
-                  <span aria-hidden="true" class="boxer-card-corner boxer-card-corner-tl" />
-                  <span aria-hidden="true" class="boxer-card-corner boxer-card-corner-tr" />
-                  <span aria-hidden="true" class="boxer-card-corner boxer-card-corner-bl" />
-                  <span aria-hidden="true" class="boxer-card-corner boxer-card-corner-br" />
-
-                  {b.battleNumber > 0 && (
-                    <span
-                      aria-hidden="true"
-                      class="boxer-card-number pointer-events-none absolute top-3.5 right-3 font-cinzel text-[0.42rem] font-black tracking-[0.16em] text-theme-gold/90 sm:top-4 sm:right-4 sm:text-[0.55rem] sm:tracking-[0.2em]"
-                    >
-                      COMBATE · {String(b.battleNumber).padStart(2, '0')}
-                    </span>
-                  )}
-
-                  <BoxerWinsBadge
-                    wins={b.previousVeladaWins}
-                    boxerName={b.name}
-                    variant="card"
-                    class="boxer-card-wins"
-                  />
-
-                  <div class="boxer-card-caption absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-1 px-2.5 pt-12 pb-4 text-center sm:gap-1.5 sm:px-3 sm:pt-14 sm:pb-6">
-                    <span
-                      aria-hidden="true"
-                      class="boxer-card-divider mb-1 h-px w-8 bg-theme-gold/60 transition-[width] duration-500"
-                    />
-                    <h2 class="boxer-card-name font-cinzel text-[0.78rem] leading-[1.1] font-black tracking-[0.1em] text-balance text-theme-cream uppercase sm:text-base sm:tracking-[0.16em] md:text-lg">
-                      {b.name}
-                    </h2>
-                    <p class="boxer-card-country flex max-w-full items-center gap-1 font-cinzel text-[0.5rem] font-black tracking-[0.18em] text-theme-cream/80 sm:gap-1.5 sm:text-[0.65rem] sm:tracking-[0.22em]">
-                      <CountryFlag
-                        country={b.country}
-                        size={14}
-                        decorative
-                        class="boxer-card-flag"
-                      />
-                      <span class="boxer-card-country-name">{b.countryName}</span>
-                    </p>
-                  </div>
-                </a>
-              </li>
-            ))
-          }
+                  <h2 class="boxer-card-name font-cinzel text-[0.78rem] leading-[1.1] font-black tracking-[0.1em] text-balance text-theme-cream uppercase sm:text-base sm:tracking-[0.16em] md:text-lg">
+                    {b.name}
+                  </h2>
+                  <p class="boxer-card-country flex max-w-full items-center gap-1 font-cinzel text-[0.5rem] font-black tracking-[0.18em] text-theme-cream/80 sm:gap-1.5 sm:text-[0.65rem] sm:tracking-[0.22em]">
+                    <CountryFlag country={b.country} size={14} decorative class="boxer-card-flag" />
+                    <span class="boxer-card-country-name">{b.countryName}</span>
+                  </p>
+                </div>
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div
@@ -422,9 +405,7 @@ const cardImageSizes =
           <p class="font-cinzel text-base font-black tracking-[0.16em] text-theme-cream sm:text-lg">
             Sin boxeadores
           </p>
-          <p
-            class="font-cinzel text-[0.65rem] font-medium tracking-[0.14em] text-theme-cream/65 sm:text-xs"
-          >
+          <p class="font-cinzel text-[0.65rem] font-medium tracking-[0.14em] text-theme-cream/65 sm:text-xs">
             Ningún contendiente coincide con los filtros seleccionados.
           </p>
           <button

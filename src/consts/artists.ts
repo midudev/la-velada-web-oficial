@@ -40,7 +40,11 @@ export const ARTISTS: Artist[] = [
       { name: '¿Qué Nos Pasó?', spotifyId: '7k3qWn8D43a5ISa3x8lJux', timestamp: '5:23' },
       { name: 'Más rica que ayer', spotifyId: '3XjvMZqm2AQ8thMCD6w9w2', timestamp: '8:01' },
       { name: 'Adicto', spotifyId: '6z4MJx1ALpLDdL9ERfWNAk', timestamp: '10:58' },
-      { name: 'Las más bonitas son p*t*s', spotifyId: '4vJaNTSA8fYLLLSauHmkLe', timestamp: '12:49' },
+      {
+        name: 'Las más bonitas son p*t*s',
+        spotifyId: '4vJaNTSA8fYLLLSauHmkLe',
+        timestamp: '12:49',
+      },
     ],
     spotifyLinks: [
       { name: 'Anuel AA', url: 'https://open.spotify.com/artist/2R21vXR83lH98kGeO99Y66' },

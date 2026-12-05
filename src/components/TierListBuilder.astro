@@ -24,29 +24,26 @@ const boxers: BoxerPayload[] = BOXERS.map((b) => ({
 }))
 
 const defaultTemplateId = DEFAULT_TEMPLATE_ID
-const defaultTemplate: TierTemplate =
-  TIER_TEMPLATES_BY_ID[defaultTemplateId] ?? TIER_TEMPLATES[0]!
+const defaultTemplate: TierTemplate = TIER_TEMPLATES_BY_ID[defaultTemplateId] ?? TIER_TEMPLATES[0]!
 ---
 
 <div class="tier-list-app" data-tier-list-app data-default-template={defaultTemplateId}>
   <!-- Selector de plantillas -->
   <div class="tier-templates" role="tablist" aria-label="Plantillas de tier list">
-    {
-      TIER_TEMPLATES.map((template: TierTemplate) => (
-        <button
-          type="button"
-          class="tier-template-chip"
-          role="tab"
-          data-template-id={template.id}
-          aria-selected={template.id === defaultTemplateId ? 'true' : 'false'}
-        >
-          <span class="tier-template-emoji" aria-hidden="true">
-            {template.emoji}
-          </span>
-          <span class="tier-template-label">{template.shortLabel}</span>
-        </button>
-      ))
-    }
+    {TIER_TEMPLATES.map((template: TierTemplate) => (
+      <button
+        type="button"
+        class="tier-template-chip"
+        role="tab"
+        data-template-id={template.id}
+        aria-selected={template.id === defaultTemplateId ? 'true' : 'false'}
+      >
+        <span class="tier-template-emoji" aria-hidden="true">
+          {template.emoji}
+        </span>
+        <span class="tier-template-label">{template.shortLabel}</span>
+      </button>
+    ))}
   </div>
 
   <p class="tier-template-desc" data-template-desc aria-live="polite">
@@ -55,7 +52,9 @@ const defaultTemplate: TierTemplate =
 
   <!-- Título editable -->
   <div class="tier-title-wrap">
-    <label class="sr-only" for="tier-list-title">Título del tier list</label>
+    <label class="sr-only" for="tier-list-title">
+      Título del tier list
+    </label>
     <input
       id="tier-list-title"
       class="tier-title-input"
@@ -70,31 +69,31 @@ const defaultTemplate: TierTemplate =
 
   <!-- Board de tiers (SSR: visible sin JS; el script rehidrata / reordena) -->
   <div class="tier-board" data-tier-board role="list" aria-label="Filas del tier list">
-    {
-      defaultTemplate.tiers.map((tier) => (
-        <div class="tier-row" role="listitem" data-tier-id={tier.id}>
-          <div
-            class="tier-row-label"
-            style={`background:${tier.color};color:${tier.textColor ?? '#1a1208'}`}
-          >
-            <span class="tier-row-label-text">{tier.label}</span>
-            {tier.hint && <span class="tier-row-hint">{tier.hint}</span>}
-          </div>
-          <div
-            class="tier-row-drop"
-            data-drop-zone={tier.id}
-            role="list"
-            aria-label={`Tier ${tier.label}${tier.hint ? `: ${tier.hint}` : ''}`}
-          />
+    {defaultTemplate.tiers.map((tier) => (
+      <div class="tier-row" role="listitem" data-tier-id={tier.id}>
+        <div
+          class="tier-row-label"
+          style={`background:${tier.color};color:${tier.textColor ?? '#1a1208'}`}
+        >
+          <span class="tier-row-label-text">{tier.label}</span>
+          {tier.hint && <span class="tier-row-hint">{tier.hint}</span>}
         </div>
-      ))
-    }
+        <div
+          class="tier-row-drop"
+          data-drop-zone={tier.id}
+          role="list"
+          aria-label={`Tier ${tier.label}${tier.hint ? `: ${tier.hint}` : ''}`}
+        />
+      </div>
+    ))}
   </div>
 
   <!-- Pool de luchadores -->
   <section class="tier-pool-section" aria-labelledby="tier-pool-title">
     <div class="tier-pool-header">
-      <h2 id="tier-pool-title" class="tier-pool-title">Luchadores</h2>
+      <h2 id="tier-pool-title" class="tier-pool-title">
+        Luchadores
+      </h2>
       <p class="tier-pool-hint" data-pool-hint>
         Arrastra a una fila o tócalo y elige el tier
       </p>
@@ -106,21 +105,19 @@ const defaultTemplate: TierTemplate =
       role="list"
       aria-label="Luchadores sin clasificar"
     >
-      {
-        boxers.map((boxer) => (
-          <button
-            type="button"
-            class="tier-fighter"
-            draggable="true"
-            data-boxer-id={boxer.id}
-            aria-label={boxer.name}
-            role="listitem"
-          >
-            <img src={boxer.imageUrl} alt="" loading="lazy" draggable="false" />
-            <span class="tier-fighter-name">{boxer.name}</span>
-          </button>
-        ))
-      }
+      {boxers.map((boxer) => (
+        <button
+          type="button"
+          class="tier-fighter"
+          draggable="true"
+          data-boxer-id={boxer.id}
+          aria-label={boxer.name}
+          role="listitem"
+        >
+          <img src={boxer.imageUrl} alt="" loading="lazy" draggable="false" />
+          <span class="tier-fighter-name">{boxer.name}</span>
+        </button>
+      ))}
     </div>
   </section>
 
@@ -154,7 +151,14 @@ const defaultTemplate: TierTemplate =
     <div class="tier-share-backdrop" data-share-close></div>
     <div class="tier-share-content">
       <button type="button" class="tier-share-close" data-share-close aria-label="Cerrar">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <path d="M18 6L6 18M6 6l12 12"></path>
         </svg>
       </button>
@@ -162,7 +166,12 @@ const defaultTemplate: TierTemplate =
       <header class="tier-share-header">
         <h2 class="tier-share-heading">Compartir tier list</h2>
         <div class="tier-share-formats" role="group" aria-label="Formato de imagen">
-          <button type="button" class="tier-format-btn" data-share-format="instagram" aria-pressed="true">
+          <button
+            type="button"
+            class="tier-format-btn"
+            data-share-format="instagram"
+            aria-pressed="true"
+          >
             <InstagramIcon class="tier-format-icon" aria-hidden="true" />
             <span class="tier-format-label">Instagram</span>
             <span class="tier-format-ratio">4:5</span>
@@ -177,7 +186,12 @@ const defaultTemplate: TierTemplate =
             <XIcon class="tier-format-icon tier-format-icon-x" aria-hidden="true" />
             <span class="tier-format-ratio">16:9</span>
           </button>
-          <button type="button" class="tier-format-btn" data-share-format="square" aria-pressed="false">
+          <button
+            type="button"
+            class="tier-format-btn"
+            data-share-format="square"
+            aria-pressed="false"
+          >
             <span class="tier-format-icon tier-format-icon-square" aria-hidden="true"></span>
             <span class="tier-format-label">Cuadrado</span>
             <span class="tier-format-ratio">1:1</span>
@@ -188,13 +202,21 @@ const defaultTemplate: TierTemplate =
       <figure class="tier-share-figure" data-share-figure>
         <div class="tier-share-frame">
           <img class="tier-share-preview" data-share-preview alt="Vista previa del tier list" />
-          <span class="tier-share-loading" data-share-loading>Generando imagen…</span>
+          <span class="tier-share-loading" data-share-loading>
+            Generando imagen…
+          </span>
         </div>
       </figure>
 
       <div class="tier-share-toolbar">
         <div class="tier-share-actions" data-share-steps>
-          <button type="button" class="tier-btn tier-btn-primary tier-share-main" data-native-share-btn data-native-share hidden>
+          <button
+            type="button"
+            class="tier-btn tier-btn-primary tier-share-main"
+            data-native-share-btn
+            data-native-share
+            hidden
+          >
             <ShareIcon class="tier-btn-icon" aria-hidden="true" />
             Compartir
           </button>
@@ -206,9 +228,7 @@ const defaultTemplate: TierTemplate =
             title="Compartir en X"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-              ></path>
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
             </svg>
           </button>
           <button type="button" class="tier-btn tier-btn-ghost" data-share-download>
@@ -331,7 +351,9 @@ const defaultTemplate: TierTemplate =
     text-align: center;
     text-transform: uppercase;
     outline: none;
-    transition: border-color 200ms, box-shadow 200ms;
+    transition:
+      border-color 200ms,
+      box-shadow 200ms;
   }
 
   .tier-title-input:focus {
@@ -535,7 +557,9 @@ const defaultTemplate: TierTemplate =
     padding: 0.3rem;
     min-height: 100%;
     border-left: 1px solid color-mix(in srgb, var(--color-theme-gold) 12%, transparent);
-    transition: background 150ms, box-shadow 150ms;
+    transition:
+      background 150ms,
+      box-shadow 150ms;
   }
 
   .tier-row-drop[data-drag-over='true'] {
@@ -693,7 +717,9 @@ const defaultTemplate: TierTemplate =
     border-radius: 0.35rem;
     background: color-mix(in srgb, var(--color-theme-midnight) 60%, black);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-theme-gold) 16%, transparent);
-    transition: background 150ms, box-shadow 150ms;
+    transition:
+      background 150ms,
+      box-shadow 150ms;
   }
 
   @media (min-width: 640px) {

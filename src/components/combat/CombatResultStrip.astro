@@ -1,10 +1,6 @@
 ---
 import CombatJudgeVotes from '@/components/combat/CombatJudgeVotes.astro'
-import {
-  getDecisionLabel,
-  getWinnerWord,
-  type BattleResult,
-} from '@/consts/battle-results'
+import { getDecisionLabel, getWinnerWord, type BattleResult } from '@/consts/battle-results'
 import type { BoxerGender } from '@/consts/boxers'
 
 interface Props {
@@ -37,7 +33,9 @@ const score = `${result.votes[0]}-${result.votes[1]}`
   <p class="result-line">
     <span class="result-label">{winnerWord}</span>
     <span class="result-name">{winnerName}</span>
-    <span class="result-score" aria-hidden="true">{score}</span>
+    <span class="result-score" aria-hidden="true">
+      {score}
+    </span>
   </p>
   <p class="result-decision">{decision}</p>
   <CombatJudgeVotes
