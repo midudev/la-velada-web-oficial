@@ -16,7 +16,24 @@
  * es lazy y puede fallar antes de que corra este módulo diferido).
  */
 
+import { $$ } from '@/lib/dom-selector'
+
 const FALLBACK_SELECTOR = 'img[data-img-fallback]'
+
+/**
+ * Dentro de un `<picture>` (o con `srcset`) cambiar `img.src` no basta: el
+ * navegador vuelve a elegir el `<source>`/candidato que acaba de fallar. Los
+ * quitamos para que el siguiente origen de la cadena se use de verdad.
+ */
+function dropResponsiveSources(img: HTMLImageElement) {
+  img.removeAttribute('srcset')
+  img.removeAttribute('sizes')
+
+  const picture = img.parentElement
+  if (picture instanceof HTMLPictureElement) {
+    $$('source', picture).forEach((source) => source.remove())
+  }
+}
 
 function applyNextFallback(img: HTMLImageElement) {
   const remaining = img.dataset.imgFallback
@@ -32,7 +49,10 @@ function applyNextFallback(img: HTMLImageElement) {
     return
   }
 
-  if (next) img.src = next
+  if (next) {
+    dropResponsiveSources(img)
+    img.src = next
+  }
 }
 
 let listenerAttached = false
@@ -53,7 +73,7 @@ export function initImageFallback() {
   }
 
   // Recupera imágenes que ya fallaron antes de llegar aquí.
-  document.querySelectorAll<HTMLImageElement>(FALLBACK_SELECTOR).forEach((img) => {
+  $$<HTMLImageElement>(FALLBACK_SELECTOR).forEach((img) => {
     if (img.complete && img.naturalWidth === 0) applyNextFallback(img)
   })
 }

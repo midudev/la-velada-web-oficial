@@ -23,19 +23,29 @@ const titleId = `boxer-workout-title-${boxerId}`
 const dialogTitleId = `boxer-workout-dialog-title-${boxerId}`
 const secondaryCountLabel = `${secondaryVideos.length} VÍDEO${secondaryVideos.length === 1 ? '' : 'S'}`
 
-function getYouTubePosterSrc(videoId: string) {
-  return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/maxresdefault.jpg`
+const YT_IMG = 'https://i.ytimg.com'
+const LOGO_FALLBACK = 'https://cdn.infolavelada.com/logo/logo.webp'
+
+// Póster grande (tile destacado, hasta ~720px CSS): maxres en WebP (~45% menos
+// que el JPG) con el JPG como `<img>` de reserva para navegadores sin WebP.
+function getFeaturedPoster(videoId: string) {
+  const id = encodeURIComponent(videoId)
+  return {
+    webp: `${YT_IMG}/vi_webp/${id}/maxresdefault.webp`,
+    jpg: `${YT_IMG}/vi/${id}/maxresdefault.jpg`,
+    // Si maxres no existe (vídeos antiguos/de baja resolución) se prueba el
+    // hqdefault y, si tampoco, el logo. La gestiona `@/lib/image-fallback`.
+    fallback: `${YT_IMG}/vi/${id}/hqdefault.jpg|${LOGO_FALLBACK}`,
+  }
 }
 
-function getYouTubePosterFallbackSrc(videoId: string) {
-  return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`
+// Miniaturas de la lista (84–120px CSS): mqdefault es 320×180, 16:9 sin bandas
+// negras y existe siempre; pesa ~14 KB frente a los ~170–290 KB del maxres.
+function getThumbnailSrc(videoId: string) {
+  return `${YT_IMG}/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`
 }
 
-// Cadena de fallback para `data-img-fallback`: si falla el poster maxres se
-// prueba el hqdefault y, si tampoco, el logo. La gestiona `@/lib/image-fallback`.
-function getPosterFallbackChain(videoId: string) {
-  return `${getYouTubePosterFallbackSrc(videoId)}|https://cdn.infolavelada.com/logo/logo.webp`
-}
+const featuredPoster = featuredVideo ? getFeaturedPoster(featuredVideo.videoId) : null
 ---
 
 {featuredVideo && (
@@ -71,14 +81,17 @@ function getPosterFallbackChain(videoId: string) {
             class="group relative isolate flex aspect-video w-full cursor-pointer self-start overflow-hidden rounded-tl-2xl rounded-tr-2xl bg-theme-navy/40 text-left transition duration-500 outline-none hover:shadow-[0_18px_60px_-20px_rgba(199,168,107,0.55)] hover:ring-1 hover:ring-theme-gold/60 focus-visible:ring-1 focus-visible:ring-theme-gold/60 lg:aspect-auto lg:h-[31.5cqw] lg:rounded-tr-none lg:rounded-bl-2xl"
           >
             <picture class="absolute inset-0 -z-10 scale-105 brightness-90 transition duration-700 ease-out group-hover:scale-110 group-hover:brightness-110 group-focus-visible:scale-110 group-focus-visible:brightness-110">
+              <source type="image/webp" srcset={featuredPoster?.webp} />
               <img
-                src={getYouTubePosterSrc(featuredVideo.videoId)}
+                src={featuredPoster?.jpg}
                 alt=""
                 aria-hidden="true"
+                width="1280"
+                height="720"
                 loading="lazy"
                 decoding="async"
                 class="h-full w-full object-cover"
-                data-img-fallback={getPosterFallbackChain(featuredVideo.videoId)}
+                data-img-fallback={featuredPoster?.fallback}
               />
             </picture>
 
@@ -144,13 +157,15 @@ function getPosterFallbackChain(videoId: string) {
                     <span class="relative block aspect-video overflow-hidden rounded-lg border border-white/10 bg-black/30">
                       <picture class="absolute inset-0 transition duration-500 group-hover:scale-105 group-focus-visible:scale-105">
                         <img
-                          src={getYouTubePosterSrc(video.videoId)}
+                          src={getThumbnailSrc(video.videoId)}
                           alt=""
                           aria-hidden="true"
+                          width="320"
+                          height="180"
                           loading="lazy"
                           decoding="async"
                           class="h-full w-full object-cover"
-                          data-img-fallback={getPosterFallbackChain(video.videoId)}
+                          data-img-fallback={LOGO_FALLBACK}
                         />
                       </picture>
                       <span

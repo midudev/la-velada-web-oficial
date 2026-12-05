@@ -26,7 +26,9 @@ const VIDEOS: Video[] = [
     title: 'El Pesaje',
     videoId: 'u8dSOKoNJp0',
     poster: {
-      jpg: 'https://img.youtube.com/vi/u8dSOKoNJp0/maxresdefault.jpg',
+      // vi_webp pesa ~130 KB frente a ~260 KB del JPG; el JPG queda de reserva.
+      webp: 'https://i.ytimg.com/vi_webp/u8dSOKoNJp0/maxresdefault.webp',
+      jpg: 'https://i.ytimg.com/vi/u8dSOKoNJp0/maxresdefault.jpg',
     },
     active: true,
     span: 'big',
@@ -108,7 +110,7 @@ const SPAN_CLASSES: Record<Span, string> = {
                   class="h-full w-full object-cover"
                   data-img-fallback={
                     poster.jpg && videoId
-                      ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+                      ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
                       : undefined
                   }
                 />
