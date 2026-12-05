@@ -72,67 +72,6 @@ Este script simula:
 | `6-viruzz-vs-tomas`       | Viruzz vs Tomas Mazza    | viruzz, tomas       |
 | `7-grefg-vs-westcol`      | The Grefg vs Westcol     | grefg, westcol      |
 
-## 🔌 API Endpoints
-
-### Obtener Predicciones
-
-```bash
-# Todas las predicciones
-GET /api/predictions
-
-# Predicciones de un combate específico
-GET /api/predictions?combat_id=1-peereira-vs-rivaldios
-```
-
-**Respuesta:**
-
-```json
-{
-  "combat_id": "1-peereira-vs-rivaldios",
-  "predictions": [
-    {
-      "fighter_id": "peereira",
-      "votes": 150,
-      "percentage": 60
-    },
-    {
-      "fighter_id": "rivaldios",
-      "votes": 100,
-      "percentage": 40
-    }
-  ],
-  "total_votes": 250
-}
-```
-
-### Registrar Voto
-
-```bash
-POST /api/predictions
-Content-Type: application/json
-
-{
-  "combat_id": "1-peereira-vs-rivaldios",
-  "fighter_id": "peereira"
-}
-```
-
-**Requisitos:**
-
-- 🔐 Usuario autenticado (sesión requerida)
-- ✅ `combat_id` y `fighter_id` válidos
-
-**Respuesta:**
-
-```json
-{
-  "message": "Voto registrado correctamente",
-  "combat_id": "1-peereira-vs-rivaldios",
-  "fighter_id": "peereira",
-  "votes": 151
-}
-```
-
 ## 🎯 Funcionalidades
 
 ### Control de Votos Únicos
@@ -146,11 +85,6 @@ Content-Type: application/json
 - 🔗 Los votos se mantienen sincronizados entre tablas
 - 📊 Al cambiar un voto, se decrementa el contador anterior
 - ✅ Garantiza que los totales sean siempre precisos
-
-### Privacidad
-
-- 🔒 No expone información de usuarios en respuestas GET
-- 👤 Los votos se asocian automáticamente con el usuario autenticado
 
 ## 🛠️ Comandos Disponibles
 
@@ -222,26 +156,6 @@ LIMIT 10;
 ```bash
 pnpm db:init
 ```
-
-### Error: "Usuario no autenticado"
-
-Verificar que el usuario tenga una sesión válida en auth-astro.
-
-### Error: "Combate no encontrado"
-
-Verificar que el `combat_id` esté en la lista de combates disponibles.
-
-### Error: "Luchador no encontrado"
-
-Verificar que el `fighter_id` esté en la lista de luchadores disponibles.
-
-## 📈 Próximos Pasos
-
-1. **Configurar autenticación** con auth-astro
-2. **Crear componentes de UI** para mostrar predicciones
-3. **Implementar botones de voto** interactivos
-4. **Agregar notificaciones** de cambios de voto
-5. **Crear dashboard** de estadísticas en tiempo real
 
 ## 📞 Soporte
 

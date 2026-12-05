@@ -3,8 +3,7 @@
  * `<script type="application/ld+json">` vía `set:html`.
  *
  * Escapa `<` como `<` para que ningún valor pueda cerrar el bloque
- * (`</script>`) ni abrir un comentario HTML (`<!--`). Es el mismo criterio
- * que aplica PredictionVoteController al inyectar su config como JSON.
+ * (`</script>`) ni abrir un comentario HTML (`<!--`).
  *
  * Hoy estos datos provienen de constantes de build (evento, boxeadores, FAQ),
  * pero el escape garantiza que añadir contenido con `<` en el futuro no rompa

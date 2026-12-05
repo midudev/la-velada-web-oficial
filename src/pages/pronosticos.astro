@@ -1,7 +1,5 @@
 ---
-import AuthButton from '@/components/AuthButton.astro'
 import PredictionFight from '@/components/PredictionFight.astro'
-import PredictionUserVotes from '@/components/PredictionUserVotes.astro'
 import SectionDivider from '@/components/SectionDivider.astro'
 import { createPredictionBattles } from '@/consts/predictions'
 import Layout from '@/layouts/Layout.astro'
@@ -9,9 +7,8 @@ import { loadBuildTimePredictions } from '@/lib/predictions'
 import Footer from '@/sections/Footer.astro'
 import Sponsors from '@/sections/Sponsors.astro'
 
-// Totales de la comunidad fijados en build (HTML estático). La API solo se
-// usa si el usuario inicia sesión y quiere ver sus votos previos
-// (GET /api/predictions?mine=1). La votación está cerrada.
+// Totales de la comunidad fijados en build (HTML estático). La votación está
+// cerrada y no hay sesión de usuario.
 export const prerender = true
 
 const title = 'Pronósticos - La Velada del Año VI'
@@ -50,19 +47,10 @@ const predictionBattles = createPredictionBattles(storedPredictions)
     </p>
 
     <div class="mt-8 w-full max-w-5xl sm:mt-12">
-      {/* min-h reserva el bloque de auth (CTA o sesión) para evitar CLS al hidratar */}
-      <div
-        id="predictions-auth"
-        class="flex min-h-11 justify-center"
-        data-predictions-auth
-      >
-        <AuthButton />
-      </div>
-
       <p
-        class="mt-4 text-center font-cinzel text-[0.58rem] font-medium tracking-[0.14em] text-white/40 uppercase"
+        class="text-center font-cinzel text-[0.58rem] font-medium tracking-[0.14em] text-white/40 uppercase"
       >
-        La votación está cerrada · solo puedes consultar tus pronósticos
+        La votación está cerrada
       </p>
 
       <ol class="mt-5 grid gap-5 sm:gap-6" role="list" data-prediction-list>
@@ -78,7 +66,6 @@ const predictionBattles = createPredictionBattles(storedPredictions)
     </div>
   </section>
 
-  <PredictionUserVotes />
   <Sponsors />
   <Footer />
 </Layout>

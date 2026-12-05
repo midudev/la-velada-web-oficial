@@ -118,44 +118,6 @@ Este comando muestra:
 | `viruzz`   | Viruzz    | `tomas`     | Tomas Mazza    |
 | `grefg`    | The Grefg | `westcol`   | Westcol        |
 
-## API Endpoints
-
-### GET /api/predictions
-
-Obtiene todas las predicciones o las de un combate específico.
-
-**Parámetros:**
-
-- `combat_id` (opcional): ID del combate específico
-
-**Ejemplos:**
-
-```bash
-# Todas las predicciones
-GET /api/predictions
-
-# Predicciones de un combate específico
-GET /api/predictions?combat_id=1-peereira-vs-rivaldios
-```
-
-### POST /api/predictions
-
-Registra un voto para un luchador en un combate.
-
-**Cuerpo:**
-
-```json
-{
-  "combat_id": "1-peereira-vs-rivaldios",
-  "fighter_id": "peereira"
-}
-```
-
-**Requisitos:**
-
-- Usuario autenticado (sesión requerida)
-- `combat_id` y `fighter_id` válidos
-
 ## Funcionalidades
 
 ### Control de Votos Únicos
@@ -169,11 +131,6 @@ Registra un voto para un luchador en un combate.
 - Los votos se mantienen sincronizados entre `predictions` y `user_votes`
 - Al cambiar un voto, se decrementa el contador del luchador anterior
 - Garantiza que los totales sean siempre precisos
-
-### Privacidad
-
-- El sistema no expone información de usuarios en las respuestas GET
-- Los votos se asocian automáticamente con el usuario autenticado
 
 ## Mantenimiento
 
@@ -215,18 +172,6 @@ LIMIT 10;
 ```bash
 pnpm db:init
 ```
-
-### Error: "Usuario no autenticado"
-
-Verificar que el usuario tenga una sesión válida en auth-astro.
-
-### Error: "Combate no encontrado"
-
-Verificar que el `combat_id` esté en la lista de combates disponibles.
-
-### Error: "Luchador no encontrado"
-
-Verificar que el `fighter_id` esté en la lista de luchadores disponibles.
 
 ## Desarrollo
 
