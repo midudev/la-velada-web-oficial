@@ -105,7 +105,6 @@ const positionedBoxers: Array<{
 const fallback = BOXERS[0]
 const fallbackHero = getBoxerHeroImages(fallback)
 const fallbackCountry = COUNTRY_NAMES[fallback.country] ?? fallback.country
-const MOBILE_SLIDER_SETS = ['previous', 'current', 'next'] as const
 ---
 
 <section
@@ -262,59 +261,57 @@ const MOBILE_SLIDER_SETS = ['previous', 'current', 'next'] as const
           aria-label="Carrusel de boxeadores. Desliza horizontalmente y pulsa uno para ver su perfil"
         >
           <div class="boxer-mobile-track" data-mobile-track>
-            {MOBILE_SLIDER_SETS.flatMap((setName) =>
-              positionedBoxers.map(({ boxer }, index) => {
-                const selectImages = getBoxerSelectImages(boxer)
-                const isAccessibleSet = setName === 'current'
+            {/* Solo el set accesible: las copias «previous»/«next» del bucle
+                infinito las crea el script (ensureLoopClones) y únicamente en
+                móvil, para no inflar el HTML ni el DOM (~520 nodos) en escritorio. */}
+            {positionedBoxers.map(({ boxer }, index) => {
+              const selectImages = getBoxerSelectImages(boxer)
 
-                return (
-                  <a
-                    href={`/boxeadores/${boxer.id}`}
-                    data-mobile-thumb
-                    data-mobile-slide
-                    data-mobile-set={setName}
-                    data-id={boxer.id}
-                    aria-label={`Ver perfil de ${boxer.name}`}
-                    aria-hidden={isAccessibleSet ? undefined : 'true'}
-                    tabindex={isAccessibleSet ? undefined : -1}
-                    class="boxer-mobile-slide group relative aspect-[3/4] shrink-0 snap-center border border-theme-gold/35 bg-theme-midnight outline-none"
-                    style={`animation-delay: ${650 + index * 20}ms`}
-                  >
-                    <span class="boxer-mobile-slide-media absolute inset-0 overflow-hidden">
-                      <picture>
-                        <source type="image/avif" srcset={selectImages.avif} />
-                        <source type="image/webp" srcset={selectImages.webp} />
-                        <img
-                          src={selectImages.webp}
-                          alt=""
-                          role="presentation"
-                          loading="lazy"
-                          decoding="async"
-                          width="180"
-                          height="240"
-                          data-mirrored={MIRRORED_BOXER_IDS.has(boxer.id) ? 'true' : 'false'}
-                          class="boxer-mobile-slide-img absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-active:scale-[1.03]"
-                        />
-                      </picture>
-                      <span
-                        aria-hidden="true"
-                        class="boxer-mobile-slide-name-bar pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center px-2 pt-10 pb-2.5"
-                      >
-                        <span class="boxer-mobile-slide-name font-cinzel text-[0.66rem] leading-[1.05] font-black tracking-[0.08em] text-balance text-theme-cream uppercase">
-                          {boxer.name}
-                        </span>
+              return (
+                <a
+                  href={`/boxeadores/${boxer.id}`}
+                  data-mobile-thumb
+                  data-mobile-slide
+                  data-mobile-set="current"
+                  data-id={boxer.id}
+                  aria-label={`Ver perfil de ${boxer.name}`}
+                  class="boxer-mobile-slide group relative aspect-[3/4] shrink-0 snap-center border border-theme-gold/35 bg-theme-midnight outline-none"
+                  style={`animation-delay: ${650 + index * 20}ms`}
+                >
+                  <span class="boxer-mobile-slide-media absolute inset-0 overflow-hidden">
+                    <picture>
+                      <source type="image/avif" srcset={selectImages.avif} />
+                      <source type="image/webp" srcset={selectImages.webp} />
+                      <img
+                        src={selectImages.webp}
+                        alt=""
+                        role="presentation"
+                        loading="lazy"
+                        decoding="async"
+                        width="180"
+                        height="240"
+                        data-mirrored={MIRRORED_BOXER_IDS.has(boxer.id) ? 'true' : 'false'}
+                        class="boxer-mobile-slide-img absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-active:scale-[1.03]"
+                      />
+                    </picture>
+                    <span
+                      aria-hidden="true"
+                      class="boxer-mobile-slide-name-bar pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center px-2 pt-10 pb-2.5"
+                    >
+                      <span class="boxer-mobile-slide-name font-cinzel text-[0.66rem] leading-[1.05] font-black tracking-[0.08em] text-balance text-theme-cream uppercase">
+                        {boxer.name}
                       </span>
                     </span>
-                    <span aria-hidden="true" class="boxer-mobile-frame">
-                      <span class="bmf-corner bmf-tl" />
-                      <span class="bmf-corner bmf-tr" />
-                      <span class="bmf-corner bmf-bl" />
-                      <span class="bmf-corner bmf-br" />
-                    </span>
-                  </a>
-                )
-              }),
-            )}
+                  </span>
+                  <span aria-hidden="true" class="boxer-mobile-frame">
+                    <span class="bmf-corner bmf-tl" />
+                    <span class="bmf-corner bmf-tr" />
+                    <span class="bmf-corner bmf-bl" />
+                    <span class="bmf-corner bmf-br" />
+                  </span>
+                </a>
+              )
+            })}
           </div>
         </div>
       </div>
@@ -1436,10 +1433,55 @@ const MOBILE_SLIDER_SETS = ['previous', 'current', 'next'] as const
 <script>
   import { $, $$ } from '@/lib/dom-selector'
 
+  // Mismo breakpoint que `md:hidden` en el shell del carrusel (48rem).
+  const MOBILE_SLIDER_QUERY = '(max-width: 767px)'
+
+  // El HTML solo trae el set «current». Para el bucle infinito hacen falta dos
+  // copias idénticas a los lados: las clonamos aquí, ocultas para lectores de
+  // pantalla y fuera del orden de tabulación (igual que antes en el servidor).
+  function ensureLoopClones(track: HTMLElement) {
+    if ($('[data-mobile-set="previous"]', track)) return
+
+    const current = Array.from(
+      $$<HTMLElement>('[data-mobile-slide][data-mobile-set="current"]', track),
+    )
+    if (current.length === 0) return
+
+    const buildSet = (setName: 'previous' | 'next') => {
+      const fragment = document.createDocumentFragment()
+      for (const slide of current) {
+        const clone = slide.cloneNode(true) as HTMLElement
+        clone.dataset.mobileSet = setName
+        clone.setAttribute('aria-hidden', 'true')
+        clone.tabIndex = -1
+        fragment.append(clone)
+      }
+      return fragment
+    }
+
+    track.prepend(buildSet('previous'))
+    track.append(buildSet('next'))
+  }
+
   function setupMobileInfiniteSlider(root: HTMLElement, signal: AbortSignal) {
     const slider = $<HTMLElement>('[data-mobile-slider]', root)
     const track = $<HTMLElement>('[data-mobile-track]', root)
     if (!slider || !track || slider.dataset.initialized === 'true') return
+
+    // En escritorio el carrusel está oculto: no clonamos nada hasta que el
+    // viewport pase a móvil (rotación, ventana redimensionada…).
+    const mobileQuery = window.matchMedia(MOBILE_SLIDER_QUERY)
+    if (!mobileQuery.matches) {
+      const onChange = () => {
+        if (!mobileQuery.matches) return
+        mobileQuery.removeEventListener('change', onChange)
+        setupMobileInfiniteSlider(root, signal)
+      }
+      mobileQuery.addEventListener('change', onChange, { signal })
+      return
+    }
+
+    ensureLoopClones(track)
 
     const slides = Array.from($$<HTMLElement>('[data-mobile-slide]', track))
     const realSlideCount = slides.filter((slide) => slide.dataset.mobileSet === 'current').length

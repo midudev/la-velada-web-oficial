@@ -39,7 +39,16 @@ export default defineConfig({
   // vía Vercel Image Optimization en lugar de sharp, que pesaba ~16 MB dentro
   // de la función serverless solo para el endpoint runtime /_image que ninguna
   // ruta usa (todas las páginas con imágenes locales son prerender).
-  adapter: vercel({ imageService: true }),
+  // `formats`: Vercel negocia AVIF (más ligero) con los navegadores que lo
+  // aceptan y cae a WebP en el resto. `sizes` son los anchos por defecto.
+  adapter: vercel({
+    imageService: true,
+    imagesConfig: {
+      sizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+      domains: [],
+      formats: ['image/avif', 'image/webp'],
+    },
+  }),
 
   integrations: [
     sitemap({
