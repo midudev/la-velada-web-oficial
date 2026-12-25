@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import sharp from 'sharp'
+import { encodeAvif } from './avif.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PUBLIC_DIR = path.join(__dirname, '../public')
@@ -32,13 +32,13 @@ const VARIANT_WIDTHS = {
 
 // Emite una imagen (opcionalmente redimensionada a `width`) en un formato.
 async function emit(inputPath, outputPath, { format, quality, width }) {
-  let pipeline = sharp(inputPath)
-  if (width) pipeline = pipeline.resize({ width })
-  pipeline =
-    format === 'avif'
-      ? pipeline.avif({ quality, effort: 6 })
-      : pipeline.webp({ quality, effort: 6 })
-  await pipeline.toFile(outputPath)
+  const image = new Bun.Image(inputPath)
+  if (width) {
+    const original = await image.metadata()
+    image.resize(width, Math.max(1, Math.round(width * original.height / original.width)))
+  }
+  if (format === 'avif') await Bun.write(outputPath, await encodeAvif(image, quality))
+  else await image.webp({ quality }).write(outputPath)
   return (await fs.stat(outputPath)).size
 }
 
@@ -54,7 +54,7 @@ async function processDir(dirName) {
   for (const file of pngs) {
     const inputPath = path.join(dirPath, file)
     const id = file.replace(/\.png$/, '')
-    const { width: originalWidth = Infinity } = await sharp(inputPath).metadata()
+    const { width: originalWidth = Infinity } = await new Bun.Image(inputPath).metadata()
 
     // Tamaño completo, sin sufijo (fallback y contextos que muestran el hero
     // a gran tamaño: ficha de combate, detalle de boxeador, selector, etc.).

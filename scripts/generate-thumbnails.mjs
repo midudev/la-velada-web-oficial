@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import sharp from 'sharp'
+import { encodeAvif } from './avif.mjs'
 import { getRecentPodcastEpisodes } from './podcast-feed.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -10,6 +10,7 @@ const PUBLIC_DIR = path.join(__dirname, '../public')
 const PODCAST_THUMBNAILS_DIR = path.join(__dirname, '.cache/podcast-thumbs')
 
 const STATIC_THUMBNAILS = []
+const imageOptions = { maxPixels: 16_777_216 }
 
 async function fileExists(filePath) {
   return fs.access(filePath).then(
@@ -20,8 +21,8 @@ async function fileExists(filePath) {
 
 async function writeModernFormats(inputBuffer, outputBasePath) {
   await Promise.all([
-    sharp(inputBuffer).webp({ quality: 82, effort: 6 }).toFile(`${outputBasePath}.webp`),
-    sharp(inputBuffer).avif({ quality: 55, effort: 6 }).toFile(`${outputBasePath}.avif`),
+    new Bun.Image(inputBuffer, imageOptions).webp({ quality: 82 }).write(`${outputBasePath}.webp`),
+    encodeAvif(new Bun.Image(inputBuffer, imageOptions), 55).then((bytes) => Bun.write(`${outputBasePath}.avif`, bytes)),
   ])
 }
 
@@ -37,7 +38,7 @@ async function generateStaticThumbnails() {
       continue
     }
 
-    await sharp(inputPath).avif({ quality: 55, effort: 6 }).toFile(outputPath)
+    await Bun.write(outputPath, await encodeAvif(new Bun.Image(inputPath), 55))
     console.log(`  ${relativePath} · avif generado`)
   }
 }
@@ -55,11 +56,11 @@ function getThumbnailCandidates(videoId) {
 async function fetchThumbnail(videoId) {
   for (const url of getThumbnailCandidates(videoId)) {
     try {
-      const response = await fetch(url)
+      const response = await fetch(url, { signal: AbortSignal.timeout(10_000) })
       if (!response.ok) continue
 
-      const buffer = Buffer.from(await response.arrayBuffer())
-      const metadata = await sharp(buffer).metadata()
+      const buffer = await response.bytes()
+      const metadata = await new Bun.Image(buffer, imageOptions).metadata()
 
       // YouTube serves a tiny placeholder when maxresdefault does not exist.
       if (metadata.width === 120 && metadata.height === 90) continue
@@ -90,6 +91,7 @@ async function mapPool(items, concurrency, fn) {
 }
 
 async function processPodcastEpisode(episode) {
+  if (!/^[\w-]{11}$/.test(episode.videoId)) throw new Error('Identificador de vídeo no válido')
   const outputBasePath = path.join(PODCAST_THUMBNAILS_DIR, episode.videoId)
   const webpPath = `${outputBasePath}.webp`
   const avifPath = `${outputBasePath}.avif`

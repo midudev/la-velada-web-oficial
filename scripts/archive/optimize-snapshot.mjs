@@ -4,17 +4,17 @@
  * - resize/recompress images
  * - externalize CSS into a single archive.*.css bundle
  *
- * Usage: node scripts/archive/optimize-snapshot.mjs 2025
+ * Usage: bun scripts/archive/optimize-snapshot.mjs 2025
  */
-import sharp from 'sharp'
+import { encodeAvif } from '../avif.mjs'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 
 const year = process.argv[2]
 if (!/^\d{4}$/.test(year || '')) {
-  console.error('Usage: node scripts/archive/optimize-snapshot.mjs YYYY')
+  console.error('Usage: bun scripts/archive/optimize-snapshot.mjs YYYY')
   process.exit(1)
 }
 
@@ -83,22 +83,20 @@ for (const file of await listFiles(base)) {
   if (ext === '.png' && before < 20_000) continue
   const { max, q } = policy(rel)
   try {
-    const meta = await sharp(file, { failOn: 'none' }).metadata()
-    const w = meta.width || 0
-    const h = meta.height || 0
-    let pipe = sharp(file, { failOn: 'none' })
-    if (Math.max(w, h) > max) {
-      pipe =
-        w >= h
-          ? pipe.resize({ width: max, withoutEnlargement: true })
-          : pipe.resize({ height: max, withoutEnlargement: true })
+    const pipe = new Bun.Image(file)
+    // Si el sistema no decodifica un AVIF, conserva el original. Otro decodificador
+    // puede incluir el relleno de un píxel del códec en archivos de anchura impar.
+    const { width, height } = await pipe.metadata()
+    const scale = max / Math.max(width, height)
+    if (scale < 1) {
+      pipe.resize(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)))
     }
     let buf
-    if (ext === '.avif') buf = await pipe.avif({ quality: Math.min(q, 55) }).toBuffer()
+    if (ext === '.avif') buf = await encodeAvif(pipe, Math.min(q, 55))
     else if (ext === '.png') buf = await pipe.png({ compressionLevel: 9 }).toBuffer()
     else if (ext === '.jpg' || ext === '.jpeg')
-      buf = await pipe.jpeg({ quality: q, mozjpeg: true }).toBuffer()
-    else buf = await pipe.webp({ quality: q, effort: 6 }).toBuffer()
+      buf = await pipe.jpeg({ quality: q, progressive: true }).toBuffer()
+    else buf = await pipe.webp({ quality: q }).toBuffer()
     if (buf.length < before * 0.98) {
       await fs.writeFile(file, buf)
       recompressed++
@@ -172,6 +170,6 @@ for (const file of htmlFiles) {
   }
 }
 
-execSync(`find ${base} -type d -empty -delete || true`)
+execFileSync('find', [base, '-mindepth', '1', '-type', 'd', '-empty', '-delete'])
 console.log('bundle', bundleUrl, `${(bundleCss.length / 1024).toFixed(1)} KB`)
-console.log(execSync(`du -sh ${base}`, { encoding: 'utf8' }))
+console.log(execFileSync('du', ['-sh', base], { encoding: 'utf8' }))
