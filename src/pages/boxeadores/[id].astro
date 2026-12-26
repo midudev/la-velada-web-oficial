@@ -11,6 +11,7 @@ import BoxerWinsBadge from '@/components/BoxerWinsBadge.astro'
 import BoxerWorkoutVideos from '@/components/BoxerWorkoutVideos.astro'
 import CombatVideoSection from '@/components/combat/CombatVideoSection.astro'
 import LivePrediction from '@/components/LivePrediction.astro'
+import { getBattleResult, getDecisionLabel } from '@/consts/battle-results'
 import { battles } from '@/consts/battles'
 import { EVENT_DATE_TIME } from '@/consts/event'
 import {
@@ -121,13 +122,18 @@ const SITE_URL = 'https://www.infolavelada.com'
 const canonical = `${SITE_URL}/boxeadores/${boxer.id}`
 const isFemale = boxer.gender === 'f'
 const role = isFemale ? 'boxeadora' : 'boxeador'
-const roleCapitalized = role.charAt(0).toUpperCase() + role.slice(1)
-
-const title = `${boxer.name} — ${roleCapitalized} de La Velada del Año VI`
-const description = opponent
-  ? `Conoce a ${boxer.name}, ${role} de ${countryName} en La Velada del Año VI. Se enfrenta a ${opponent.name} en el combate ${String(battle!.number).padStart(2, '0')} el 25 de julio de 2026.`
-  : `Conoce a ${boxer.name}, ${role} de ${countryName} en La Velada del Año VI, el 25 de julio de 2026.`
-
+const result = battle && getBattleResult(battle.id)
+const outcome = result && opponent
+  ? `${boxer.name} ${result.winnerId === boxer.id ? 'ganó' : 'perdió'} frente a ${opponent.name} por ${getDecisionLabel(result).toLowerCase()}.`
+  : ''
+const archives: Record<string, string[]> = {
+  viruzz: ['/2024/boxers/viruzz', '/2025/luchador/viruzz'],
+  plex: ['/2024/boxers/plex'],
+  roro: ['/2025/luchador/roro'],
+  thegrefg: ['/2025/luchador/grefg'],
+}
+const title = `${boxer.name}: resultado y datos en La Velada VI`
+const description = `${outcome} Vídeo del combate, perfil y estadísticas de ${boxer.name} en La Velada VI.`.trim()
 const totalFollowers = boxer.socials.reduce((sum, social) => sum + (social.followers ?? 0), 0)
 const totalFollowersLabel = formatFollowers(totalFollowers)
 
@@ -380,6 +386,16 @@ const breadcrumbJsonLd = {
       </div>
 
       <BoxerGallery boxerId={boxer.id} boxerName={boxer.name} />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl space-y-4 px-6 py-10 text-lg leading-relaxed">
+    <h2 class="text-3xl font-bold">{boxer.name} en La Velada VI</h2>
+    <p>{outcome} {battle && <a class="underline" href={battle.url}>Tarjetas de los jueces</a>}</p>
+    <p>{boxer.ficha?.trim().split(/\n/)[0]}</p>
+    <div class="flex flex-wrap gap-6 underline">
+      {battle?.fullFightVideoUrl && <a href={battle.fullFightVideoUrl}>Ver el combate completo</a>}
+      {archives[boxer.id]?.map(href => <a href={href}>{boxer.name} en {href.split('/')[1]}</a>)}
     </div>
   </section>
 

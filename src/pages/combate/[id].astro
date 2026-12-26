@@ -49,7 +49,7 @@ const battleResult = getBattleResult(battle.id)
 const winner = battleResult ? (battleResult.winnerId === boxer1.id ? boxer1 : boxer2) : null
 const loser = battleResult && winner ? (winner.id === boxer1.id ? boxer2 : boxer1) : null
 
-const title = `${battle.title} — Combate ${String(battle.number).padStart(2, '0')} de La Velada del Año VI`
+const title = `${battle.title} | La Velada VI`
 const description =
   winner && battleResult && loser
     ? `${getWinnerWord(winner.gender)}: ${winner.name}. ${getDecisionLabel(battleResult)}. Resultado oficial del combate ${battle.number} de La Velada del Año VI: ${boxer1.name} vs ${boxer2.name}.`

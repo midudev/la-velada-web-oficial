@@ -132,7 +132,9 @@ import HeaderNav from '@/components/HeaderNav.astro'
 
   function setupHeaderScroll(header: HTMLElement, signal: AbortSignal) {
     const update = () => {
-      if (window.scrollY > 24) header.setAttribute('data-scrolled', 'true')
+      const scrolled = window.scrollY > 24
+      if (scrolled === header.hasAttribute('data-scrolled')) return
+      if (scrolled) header.setAttribute('data-scrolled', 'true')
       else header.removeAttribute('data-scrolled')
     }
     update()
@@ -166,7 +168,7 @@ import HeaderNav from '@/components/HeaderNav.astro'
       signal,
     })
     links.forEach((link) => link.addEventListener('click', () => setMenuOpen(false), { signal }))
-    window.addEventListener('keydown', (e) => e.key === 'Escape' && setMenuOpen(false), {
+    window.addEventListener('keydown', (e) => e.key === 'Escape' && button.ariaExpanded === 'true' && setMenuOpen(false), {
       signal,
     })
   }

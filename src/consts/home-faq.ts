@@ -32,12 +32,12 @@ const mainEventBattle: HomeFaqBattleItem = {
 
 export const HOME_FAQS = [
   {
-    question: '¿Cuándo es La Velada del Año VI?',
-    answer: `La Velada del Año VI se celebra el sábado 25 de julio de 2026 a partir de las ${EVENT_HOUR}h (horario de España peninsular).`,
+    question: '¿Cuándo fue La Velada del Año VI?',
+    answer: `La Velada del Año VI se celebró el sábado 25 de julio de 2026 a partir de las ${EVENT_HOUR}h (horario de España peninsular).`,
   },
   {
-    question: '¿Dónde se puede ver online?',
-    answer: 'En directo y de forma gratuita en los canales oficiales de Ibai Llanos, en:',
+    question: '¿Dónde se emitió?',
+    answer: 'Se retransmitió por los canales oficiales de Ibai Llanos.',
     channels: [
       {
         platform: 'Twitch',
@@ -57,23 +57,23 @@ export const HOME_FAQS = [
     ],
   },
   {
-    question: '¿Cuáles son los combates confirmados?',
-    answer: 'Estos son los combates confirmados de La Velada del Año VI:',
+    question: '¿Qué combates hubo?',
+    answer: 'Estos fueron los combates de La Velada del Año VI:',
     battles: battles.map((battle) => ({ number: battle.number, title: battle.title })),
   },
   {
-    question: '¿Cuál es el main event?',
-    answer: 'El combate estelar de la noche es',
+    question: '¿Cuál fue el main event?',
+    answer: 'El combate estelar de la noche fue',
     mainEventBattle,
   },
   {
     question: '¿Hay entradas disponibles?',
     answer:
-      'No, las entradas están agotadas. Si se abriesen nuevas, lo avisaríamos por nuestros canales oficiales.',
+      'La sexta edición ya terminó. Puedes volver a ver las peleas en la sección de combates.',
   },
   {
-    question: '¿Habrá artistas invitados?',
+    question: '¿Qué artistas formaron parte del cartel?',
     answer:
-      'Sí: Yandel, Juanes, Lucho RK & La Pantera, Bad Gyal y Anuel AA ya forman parte del cartel y más artistas sorpresa.',
+      'El cartel incluyó a Yandel, Juanes, Lucho RK & La Pantera, Bad Gyal y Anuel AA.',
   },
 ] as const satisfies readonly HomeFaqItem[]
