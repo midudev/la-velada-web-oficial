@@ -8,7 +8,7 @@ Las ediciones pasadas se sirven como **snapshots estáticos** bajo el mismo domi
 | `https://www.infolavelada.com/2025/` | Velada V           | snapshot en `public/2025/` |
 | `https://www.infolavelada.com/2024/` | Velada IV          | snapshot en `public/2024/` |
 
-Los subdominios `2024.infolavelada.com` y `2025.infolavelada.com` deben hacer **301** hacia las rutas con path (ver `vercel.json` con `has: host`, o el proyecto Vercel de cada subdominio).
+Los subdominios `2024.infolavelada.com` y `2025.infolavelada.com` deben hacer **301** hacia las rutas con path (ver `vercel.json` con `has: host`). Ambos están añadidos como dominios del proyecto Vercel `la-velada-web-oficial`; si se quitan de ahí, responden `DEPLOYMENT_NOT_FOUND` y el certificado deja de renovarse.
 
 En **dev** (`astro dev`), Vite no resuelve `public/YYYY/` → `index.html`. El plugin `scripts/archive/vite-plugin-archive-indexes.mjs` (cargado en `astro.config.mjs`) reescribe esas URLs. En producción, `vercel.json` tiene rewrites equivalentes.
 
@@ -70,7 +70,8 @@ rsync -a --exclude='*.map' ../archives-build/2026/dist/ public/2026/
   `Sitemap: https://www.infolavelada.com/2026/sitemap-index.xml`
 - `vercel.json`:
   - **No** redirigir `/2026` a un subdominio
-  - Redirect host `2026.infolavelada.com` → `https://www.infolavelada.com/2026/:path*`
+  - Redirects de host `2026.infolavelada.com` → `https://www.infolavelada.com/2026/:path+` (copiar los de 2025 y añadir `2026` a las reglas `(2024|2025)`)
+  - Los redirects de host van **los primeros** de la lista. Si una regla genérica como `/luchador/:id` se aplica antes, el destino acaba duplicando el año (`/2025/2025/...`)
   - Cache headers opcionales para `/2026/(.*)`
 
 ### 5. Subdominio (importante para SEO)

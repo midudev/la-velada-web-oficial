@@ -2,6 +2,42 @@
   "installCommand": "corepack enable && corepack prepare pnpm@11.8.0 --activate && pnpm install",
   "redirects": [
     {
+      "source": "/:edition(2024|2025){/}?",
+      "has": [{ "type": "host", "value": "(2024|2025).infolavelada.com" }],
+      "destination": "https://www.infolavelada.com/:edition",
+      "statusCode": 301
+    },
+    {
+      "source": "/:edition(2024|2025)/:path+{/}?",
+      "has": [{ "type": "host", "value": "(2024|2025).infolavelada.com" }],
+      "destination": "https://www.infolavelada.com/:edition/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "2024.infolavelada.com" }],
+      "destination": "https://www.infolavelada.com/2024",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path+{/}?",
+      "has": [{ "type": "host", "value": "2024.infolavelada.com" }],
+      "destination": "https://www.infolavelada.com/2024/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "2025.infolavelada.com" }],
+      "destination": "https://www.infolavelada.com/2025",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path+{/}?",
+      "has": [{ "type": "host", "value": "2025.infolavelada.com" }],
+      "destination": "https://www.infolavelada.com/2025/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/combates/:id(1-agustin-51-vs-carreraaa|2-guanyar-vs-la-cobra|3-zeling-y-nissaxter-vs-alana-y-ama-blitz|4-viruzz-vs-shelao|5-rey-de-la-pista|6-el-mariana-vs-plex){/}?",
       "destination": "/2024/combates/:id",
       "statusCode": 301
@@ -44,18 +80,6 @@
     {
       "source": "/((?!^/?$).+)/",
       "destination": "/$1",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "2024.infolavelada.com" }],
-      "destination": "https://www.infolavelada.com/2024/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "2025.infolavelada.com" }],
-      "destination": "https://www.infolavelada.com/2025/:path*",
       "permanent": true
     }
   ],
