@@ -73,7 +73,6 @@ export const HOME_FAQS = [
   },
   {
     question: '¿Qué artistas formaron parte del cartel?',
-    answer:
-      'El cartel incluyó a Yandel, Juanes, Lucho RK & La Pantera, Bad Gyal y Anuel AA.',
+    answer: 'El cartel incluyó a Yandel, Juanes, Lucho RK & La Pantera, Bad Gyal y Anuel AA.',
   },
 ] as const satisfies readonly HomeFaqItem[]

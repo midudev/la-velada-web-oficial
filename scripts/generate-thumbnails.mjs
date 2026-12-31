@@ -22,7 +22,9 @@ async function fileExists(filePath) {
 async function writeModernFormats(inputBuffer, outputBasePath) {
   await Promise.all([
     new Bun.Image(inputBuffer, imageOptions).webp({ quality: 82 }).write(`${outputBasePath}.webp`),
-    encodeAvif(new Bun.Image(inputBuffer, imageOptions), 55).then((bytes) => Bun.write(`${outputBasePath}.avif`, bytes)),
+    encodeAvif(new Bun.Image(inputBuffer, imageOptions), 55).then((bytes) =>
+      Bun.write(`${outputBasePath}.avif`, bytes),
+    ),
   ])
 }
 

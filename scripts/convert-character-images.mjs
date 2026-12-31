@@ -35,7 +35,7 @@ async function emit(inputPath, outputPath, { format, quality, width }) {
   const image = new Bun.Image(inputPath)
   if (width) {
     const original = await image.metadata()
-    image.resize(width, Math.max(1, Math.round(width * original.height / original.width)))
+    image.resize(width, Math.max(1, Math.round((width * original.height) / original.width)))
   }
   if (format === 'avif') await Bun.write(outputPath, await encodeAvif(image, quality))
   else await image.webp({ quality }).write(outputPath)
