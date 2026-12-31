@@ -8,7 +8,7 @@
 [![Issues][issues-shield]][issues-url]
 
 <a href="https://www.infolavelada.com/" target="_blank" rel="noopener noreferrer">
-  <img width="300px" src="./public/logo.webp" alt="Logo de La Velada del Año VI" />
+  <img width="300px" src="./src/assets/logo/logo-720.webp" alt="Logo de La Velada del Año VI" />
 </a>
 
 ## Web oficial de La Velada VI
