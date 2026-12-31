@@ -13,7 +13,7 @@ async function checkPredictionsDatabase() {
   }
 
   if (!existingTables.has('predictions') || !existingTables.has('user_votes')) {
-    console.log('Run pnpm db:init to create the missing tables.')
+    console.log('Run bun run db:init to create the missing tables.')
     return
   }
 

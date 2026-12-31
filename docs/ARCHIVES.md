@@ -54,8 +54,8 @@ Aplicar **modo archivo** en esa copia:
 ### 3. Build y publicar en main
 
 ```bash
-pnpm install --ignore-scripts
-pnpm build   # o el script de build de esa edición
+bun install --ignore-scripts
+bun run build   # o el script de build de esa edición
 
 cd /ruta/al/repo/main
 rm -rf public/2026
@@ -119,7 +119,7 @@ Para regenerar:
 
 ```bash
 # desde el worktree ya parcheado
-pnpm build
+bun run build
 rsync -a --exclude='*.map' dist/ /ruta/main/public/YYYY/
 cd /ruta/main
 node scripts/archive/fix-seo.mjs YYYY

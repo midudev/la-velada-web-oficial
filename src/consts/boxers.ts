@@ -965,7 +965,7 @@ que ahora tendrá que volver a demostrarlo golpe a golpe. 🥊`,
 
 /** Conjunto de variantes de una imagen del boxeador. Las versiones
  *  `avif` y `webp` están optimizadas (mucho más pequeñas que el PNG)
- *  y se generan con `pnpm generate:character-images`. */
+ *  y se generan con `bun run generate:character-images`. */
 export interface BoxerImageVariants {
   avif: string
   webp: string

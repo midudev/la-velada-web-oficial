@@ -18,7 +18,7 @@ TURSO_AUTH_TOKEN=your-auth-token
 Ejecuta el comando para crear las tablas e inicializar los datos:
 
 ```bash
-pnpm db:init
+bun run db:init
 ```
 
 Este comando:
@@ -33,7 +33,7 @@ Este comando:
 Comprueba que todo esté funcionando correctamente:
 
 ```bash
-pnpm db:check
+bun run db:check
 ```
 
 Este comando muestra:
@@ -50,7 +50,7 @@ Este comando muestra:
 Para probar la funcionalidad completa:
 
 ```bash
-pnpm db:test
+bun run db:test
 ```
 
 Este script simula:
@@ -88,11 +88,11 @@ Este script simula:
 
 ## 🛠️ Comandos Disponibles
 
-| Comando         | Descripción                          |
-| --------------- | ------------------------------------ |
-| `pnpm db:init`  | Crear tablas e inicializar datos     |
-| `pnpm db:check` | Verificar estado de la base de datos |
-| `pnpm db:test`  | Simular votos de prueba              |
+| Comando            | Descripción                          |
+| ------------------ | ------------------------------------ |
+| `bun run db:init`  | Crear tablas e inicializar datos     |
+| `bun run db:check` | Verificar estado de la base de datos |
+| `bun run db:test`  | Simular votos de prueba              |
 
 ## 📊 Estructura de la Base de Datos
 
@@ -154,14 +154,14 @@ LIMIT 10;
 ### Error: "Tabla no existe"
 
 ```bash
-pnpm db:init
+bun run db:init
 ```
 
 ## 📞 Soporte
 
 Si encuentras algún problema:
 
-1. Ejecuta `pnpm db:check` para diagnosticar
+1. Ejecuta `bun run db:check` para diagnosticar
 2. Revisa los logs del servidor
 3. Verifica las variables de entorno
 4. Consulta la documentación completa en `DATABASE_PREDICTIONS.md`

@@ -94,10 +94,10 @@ La Velada VI es una competición de boxeo que enfrenta a streamers, creadores de
 
   </details>
 
-  - PNPM (es nuestra recomendación por su eficiencia y rapidez)
+  - Bun (es nuestra recomendación por su eficiencia y rapidez)
 
   ```sh
-  npm install -g pnpm
+  npm install -g bun
   ```
 
   - o NPM
@@ -117,7 +117,7 @@ La Velada VI es una competición de boxeo que enfrenta a streamers, creadores de
 2. Instala los paquetes de NPM
 
    ```sh
-   pnpm install
+   bun install
    ```
 
 3. Ejecuta el proyecto
@@ -125,13 +125,13 @@ La Velada VI es una competición de boxeo que enfrenta a streamers, creadores de
    - Base de datos remota (necesario linkear con proyecto de Astro Studio)
 
    ```sh
-   pnpm run dev
+   bun run dev
    ```
 
    - Base de datos local
 
    ```sh
-   pnpm run start
+   bun run start
    ```
 
 4. Autenticación mediante twitch (opcional)

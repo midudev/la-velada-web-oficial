@@ -70,7 +70,7 @@ CREATE TABLE user_votes (
 Para crear las tablas e inicializar los registros por primera vez:
 
 ```bash
-pnpm db:init
+bun run db:init
 ```
 
 Este comando:
@@ -84,7 +84,7 @@ Este comando:
 Para verificar el estado actual de la base de datos:
 
 ```bash
-pnpm db:check
+bun run db:check
 ```
 
 Este comando muestra:
@@ -170,7 +170,7 @@ LIMIT 10;
 ### Error: "Tabla no existe"
 
 ```bash
-pnpm db:init
+bun run db:init
 ```
 
 ## Desarrollo
@@ -178,10 +178,10 @@ pnpm db:init
 ### Agregar un nuevo combate
 
 1. Agregar el combate en `src/consts/combats.ts`
-2. Ejecutar `pnpm db:init` para crear los registros iniciales
+2. Ejecutar `bun run db:init` para crear los registros iniciales
 
 ### Agregar un nuevo luchador
 
 1. Agregar el luchador en `src/consts/fighters.ts`
 2. Actualizar los combates que lo incluyan
-3. Ejecutar `pnpm db:init` para crear los registros iniciales
+3. Ejecutar `bun run db:init` para crear los registros iniciales

@@ -8,7 +8,7 @@
 
 1. **Familiarízate con Astro JS**: Si aún no lo has hecho, asegúrate de entender cómo funciona Astro JS. Puedes encontrar mucha información útil en [la documentación oficial de Astro](https://docs.astro.build).
 
-2. **Configura tu entorno de desarrollo**: Recomendamos utilizar `pnpm` como gestor de paquetes por su eficiencia y rapidez. Si no tienes `pnpm` instalado, puedes hacerlo ejecutando `npm install -g pnpm`.
+2. **Configura tu entorno de desarrollo**: Recomendamos utilizar `bun` como gestor de paquetes por su eficiencia y rapidez. Si no tienes `bun` instalado, puedes hacerlo ejecutando `npm install -g bun`.
 
 ### Cómo contribuir 🛠
 
@@ -22,14 +22,14 @@
 
 - **Asegúrate de usar la versión de Node correcta**: Para ello, `nvm use` o `nvm use <version>`, si no usas `nvm`, asegúrate de descargar la versión detallada en `.node-version` o `.nvmrc`.
 
-- **Instala las dependencias**: Navega hasta el directorio del proyecto clonado y ejecuta `pnpm install` para instalar todas las dependencias necesarias.
+- **Instala las dependencias**: Navega hasta el directorio del proyecto clonado y ejecuta `bun install` para instalar todas las dependencias necesarias.
 
 #### 2. Trabaja en tus cambios
 
 - **Sincroniza el fork**: Puedes hacerlo desde `github.com/tu-usuario/tu-repositorio-de-la-velada` y haciendo click en `Sync fork`. También puedes hacerlo desde la terminal `gh repo sync -b main` o `git switch main && git fetch upstream && git merge upstream/main`. Más información en la [documentación oficial de Github](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)
 - **Crea una nueva rama**: Antes de empezar a trabajar en tus cambios, crea una nueva rama utilizando `git switch -c nombre-de-tu-rama`.
 - **Desarrolla tus cambios**: Implementa tus cambios o mejoras en tu rama local. Asegúrate de seguir las prácticas y estándares de código del proyecto.
-- **Prueba tus cambios**: Ejecuta `pnpm run dev` para iniciar el servidor de desarrollo de Astro y revisa tus cambios en el navegador.
+- **Prueba tus cambios**: Ejecuta `bun run dev` para iniciar el servidor de desarrollo de Astro y revisa tus cambios en el navegador.
 
 #### 3. Envía tus cambios
 

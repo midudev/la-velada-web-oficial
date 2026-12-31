@@ -11,7 +11,7 @@ import {
 // A partir de aquí, los triggers `user_votes_after_*` mantienen el contador de
 // forma incremental, así que esto NO debe ejecutarse por voto: úsalo solo tras
 // desplegar los triggers o como corrección puntual si detectas desviaciones
-// (pnpm db:check lista los mismatches).
+// (bun run db:check lista los mismatches).
 async function recountPredictions() {
   console.log('Recounting predictions from user_votes...')
 
