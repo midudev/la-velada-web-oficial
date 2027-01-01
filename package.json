@@ -19,7 +19,8 @@
     "db:init": "node scripts/init-predictions-db.mjs",
     "db:check": "node scripts/check-predictions-db.mjs",
     "db:recount": "node scripts/recount-predictions.mjs",
-    "db:test": "node scripts/test-predictions.mjs"
+    "db:test": "node scripts/test-predictions.mjs",
+    "db:test:local": "TURSO_DATABASE_URL=file::memory: TURSO_AUTH_TOKEN=local bun --no-env-file scripts/test-predictions.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",

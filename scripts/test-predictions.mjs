@@ -31,24 +31,22 @@ async function testPredictions() {
       recalculateBattleStatement(battle.id),
     ])
 
-    const result = await turso.execute({
-      sql: `
-        SELECT fighter_id, votes
-        FROM predictions
-        WHERE combat_id = ?
-        ORDER BY fighter_id
-      `,
-      args: [battle.id],
-    })
-
-    const activeVote = await turso.execute({
-      sql: `
-        SELECT fighter_id
-        FROM user_votes
-        WHERE combat_id = ? AND user_id = ?
-      `,
-      args: [battle.id, testUserId],
-    })
+    const [result, activeVote] = await turso.batch(
+      [
+        {
+          sql: 'SELECT fighter_id, votes FROM predictions WHERE combat_id = ? ORDER BY fighter_id',
+          args: [battle.id],
+        },
+        {
+          sql: 'SELECT fighter_id FROM user_votes WHERE combat_id = ? AND user_id = ?',
+          args: [battle.id, testUserId],
+        },
+      ],
+      'read'
+    )
+    if (activeVote.rows.length !== 1 || activeVote.rows[0].fighter_id !== secondChoice) {
+      throw new Error(`The second vote did not replace the first for ${battle.title}`)
+    }
 
     const summary = result.rows
       .map((row) => `${getBoxerName(row.fighter_id)}: ${row.votes}`)

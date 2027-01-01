@@ -2,7 +2,7 @@ import { createClient } from '@libsql/client'
 import { battlePairs } from '../src/consts/battle-pairs.ts'
 import { BOXERS_BY_ID } from '../src/consts/boxers.ts'
 
-process.loadEnvFile?.('.env')
+if (process.env.TURSO_DATABASE_URL !== 'file::memory:') process.loadEnvFile?.('.env')
 
 const requiredEnv = ['TURSO_DATABASE_URL', 'TURSO_AUTH_TOKEN']
 const missingEnv = requiredEnv.filter((key) => !process.env[key])
