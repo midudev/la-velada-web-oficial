@@ -20,6 +20,7 @@ import {
   COUNTRY_NAMES,
   GENDER_LABELS,
   getBoxerHeroImages,
+  getBoxerHeroSrcset,
   getBoxerSelectImages,
 } from '@/consts/boxers'
 import { getBoxerMainPhotoUrl } from '@/consts/boxer-gallery'
@@ -85,6 +86,8 @@ const boxer = BOXERS_BY_ID[boxerId]
 if (!boxer) return Astro.redirect('/404')
 
 const heroImages = getBoxerHeroImages(boxer)
+const heroSrcset = getBoxerHeroSrcset(boxer)
+const HERO_PORTRAIT_SIZES = '(min-width: 768px) 40vw, 90vw'
 const countryName = COUNTRY_NAMES[boxer.country] ?? boxer.country
 const genderLabel = GENDER_LABELS[boxer.gender]
 
@@ -208,6 +211,15 @@ const breadcrumbJsonLd = {
   ogUrl={canonical}
   ogType="profile"
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset={heroSrcset.avif}
+    imagesizes={HERO_PORTRAIT_SIZES}
+    fetchpriority="high"
+  />
   <script
     type="application/ld+json"
     is:inline
@@ -241,10 +253,13 @@ const breadcrumbJsonLd = {
       />
       <img
         src="https://cdn.infolavelada.com/hero-bg/background.webp"
+        srcset="https://cdn.infolavelada.com/hero-bg/background-1280.webp 1280w, https://cdn.infolavelada.com/hero-bg/background-2048.webp 2048w, https://cdn.infolavelada.com/hero-bg/background.webp 3840w"
+        sizes="100vw"
         alt=""
         role="presentation"
+        width="3840"
+        height="2160"
         class="h-full w-full object-cover object-center"
-        fetchpriority="high"
         decoding="async"
       />
     </picture>
@@ -273,10 +288,12 @@ const breadcrumbJsonLd = {
           />
 
           <picture class="boxer-detail-portrait-picture relative z-10 flex w-full items-start justify-center">
-            <source type="image/avif" srcset={heroImages.avif} />
-            <source type="image/webp" srcset={heroImages.webp} />
+            <source type="image/avif" srcset={heroSrcset.avif} sizes={HERO_PORTRAIT_SIZES} />
+            <source type="image/webp" srcset={heroSrcset.webp} sizes={HERO_PORTRAIT_SIZES} />
             <img
               src={heroImages.webp}
+              srcset={heroSrcset.webp}
+              sizes={HERO_PORTRAIT_SIZES}
               alt={`Foto principal de ${boxer.name}`}
               transition:name={`boxer-hero-${boxer.id}`}
               class="boxer-detail-portrait relative z-10 h-auto w-auto max-w-full object-contain object-top"
@@ -295,7 +312,7 @@ const breadcrumbJsonLd = {
         <div class="boxer-info relative flex flex-col items-start md:order-2 md:mt-8 lg:mt-12">
           <h1
             id="boxer-name"
-            class="boxer-detail-name animate-fade-in-up font-cinzel leading-[0.92] font-black tracking-[0.02em] text-balance hyphens-auto uppercase sm:text-6xl md:text-[clamp(2.5rem,5.6vw,4.5rem)]"
+            class="boxer-detail-name font-cinzel leading-[0.92] font-black tracking-[0.02em] text-balance hyphens-auto uppercase sm:text-6xl md:text-[clamp(2.5rem,5.6vw,4.5rem)]"
             class:list={[boxer.name === 'Fernanfloo' ? 'text-[2.688rem]' : 'text-5xl']}
           >
             {boxer.name}

@@ -1,17 +1,23 @@
 ---
-// Preload del fondo del hero: es el LCP de la home, por eso vive aquí y no
-// en el Layout (donde se descargaría en rutas que no tienen hero).
+// Preload del póster del directo (LiveStream): abre la home encima del hero
+// y es el LCP real en móvil y escritorio.
 //
-// Usamos imagesrcset/imagesizes (mismo criterio que el <picture> del Hero)
-// para que el navegador precargue exactamente la variante que luego usa,
-// y no dispare el warning de "preloaded but not used".
+// Usamos imagesrcset/imagesizes idénticos a los de `LiveStream.astro` para que
+// el navegador precargue exactamente la variante que luego pinta.
+import poster640Avif from '@/assets/live/poster-640.avif?url'
+import poster960Avif from '@/assets/live/poster-960.avif?url'
+import poster1280Avif from '@/assets/live/poster-1280.avif?url'
+
+const posterAvifSrcset = `${poster640Avif} 640w, ${poster960Avif} 960w, ${poster1280Avif} 1280w`
+const posterSizes =
+  '(min-width: 1024px) min(calc(100vw - 3rem), 1104px), (min-width: 640px) min(calc(100vw - 3rem), 976px), calc(100vw - 2rem)'
 ---
 
 <link
   rel="preload"
   as="image"
   type="image/avif"
-  imagesrcset="https://cdn.infolavelada.com/hero-bg/background-1280.avif 1280w, https://cdn.infolavelada.com/hero-bg/background-2048.avif 2048w, https://cdn.infolavelada.com/hero-bg/background.avif 3840w"
-  imagesizes="100vw"
+  imagesrcset={posterAvifSrcset}
+  imagesizes={posterSizes}
   fetchpriority="high"
 />

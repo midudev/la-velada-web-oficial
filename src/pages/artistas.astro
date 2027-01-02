@@ -5,7 +5,7 @@ import Layout from '@/layouts/Layout.astro'
 import Footer from '@/sections/Footer.astro'
 import Sponsors from '@/sections/Sponsors.astro'
 import { ARTISTS } from '@/consts/artists'
-import { EVENT_END_ISO, EVENT_ISO } from '@/consts/event'
+import { EVENT_END_ISO, EVENT_ISO, MAIN_EVENT_JSON_LD } from '@/consts/event'
 import { serializeJsonLd } from '@/utils/serialize-json-ld'
 
 const SITE_URL = 'https://www.infolavelada.com'
@@ -41,14 +41,10 @@ const musicEventJsonLd = {
   url: canonical,
   startDate: EVENT_ISO,
   endDate: EVENT_END_ISO,
-  eventStatus: 'https://schema.org/EventScheduled',
+  eventStatus: 'https://schema.org/EventCompleted',
   eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
   inLanguage: 'es-ES',
-  superEvent: {
-    '@type': 'SportsEvent',
-    '@id': `${SITE_URL}/#event`,
-    name: 'La Velada del Año VI',
-  },
+  superEvent: MAIN_EVENT_JSON_LD,
   location: [
     {
       '@type': 'Place',
@@ -108,7 +104,7 @@ const musicEventJsonLd = {
       <header class="flex flex-col items-center text-center">
         <SectionDivider class="mb-7 w-full sm:mb-10" />
 
-        <h1 class="mb-3 animate-fade-in-up font-cinzel text-3xl font-bold tracking-[0.12em] text-theme-cream sm:text-4xl sm:tracking-[0.18em] md:text-6xl">
+        <h1 class="mb-3 font-cinzel text-3xl font-bold tracking-[0.12em] text-theme-cream sm:text-4xl sm:tracking-[0.18em] md:text-6xl">
           ARTISTAS
         </h1>
         <p class="relative mb-5 animate-fade-in-up rounded-full border border-theme-gold/45 bg-theme-gold/8 px-[1.1rem] py-[0.4rem] font-cinzel text-xs font-bold tracking-[0.3em] text-theme-gold uppercase shadow-[0_0_24px_color-mix(in_srgb,var(--color-theme-gold)_18%,transparent)] animate-delay-200 sm:text-sm">

@@ -10,3 +10,42 @@ export const EVENT_END_ISO = new Date(
 export const EVENT_HOUR = '19:00'
 export const EVENT_DISPLAY_TIME = `${EVENT_HOUR}H (españa peninsular)`
 export const EVENT_DISPLAY_TIME_SHORT = `${EVENT_HOUR}H CEST`
+
+/**
+ * Representación completa del evento principal para referencias JSON-LD
+ * (`superEvent`, `about`, `performerIn`). Google exige `startDate` y
+ * `location` en cualquier nodo con `@type: "SportsEvent"`; sin ellos los
+ * marca como eventos no válidos en Search Console.
+ */
+export const MAIN_EVENT_JSON_LD = {
+  '@type': 'SportsEvent',
+  '@id': 'https://www.infolavelada.com/#event',
+  name: 'La Velada del Año VI',
+  url: 'https://www.infolavelada.com/',
+  sport: 'Boxing',
+  startDate: EVENT_ISO,
+  endDate: EVENT_END_ISO,
+  eventStatus: 'https://schema.org/EventCompleted',
+  eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+  location: [
+    {
+      '@type': 'Place',
+      name: 'Estadio La Cartuja',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Sevilla',
+        addressRegion: 'Andalucía',
+        addressCountry: 'ES',
+      },
+    },
+    {
+      '@type': 'VirtualLocation',
+      url: 'https://www.twitch.tv/ibai',
+    },
+  ],
+  organizer: {
+    '@type': 'Person',
+    name: 'Ibai Llanos',
+    url: 'https://www.twitch.tv/ibai',
+  },
+} as const

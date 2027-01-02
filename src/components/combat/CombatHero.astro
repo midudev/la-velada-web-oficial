@@ -1,7 +1,7 @@
 ---
 import CombatHeroVideo from '@/components/combat/CombatHeroVideo.astro'
 import EventLogo from '@/components/EventLogo.astro'
-import type { Boxer, BoxerImageVariants } from '@/consts/boxers'
+import { getBoxerHeroSrcset, type Boxer, type BoxerImageVariants } from '@/consts/boxers'
 import type { BattleVideoSources } from '@/consts/battle-videos'
 
 interface Props {
@@ -13,6 +13,9 @@ interface Props {
 }
 
 const { boxer1, boxer2, boxer1Hero, boxer2Hero, video } = Astro.props
+const boxer1HeroSrcset = getBoxerHeroSrcset(boxer1)
+const boxer2HeroSrcset = getBoxerHeroSrcset(boxer2)
+const boxerHeroSizes = '(min-width: 1024px) 45vw, 55vw'
 ---
 
 <section class="combat-hero" aria-labelledby="battle-title">
@@ -26,11 +29,15 @@ const { boxer1, boxer2, boxer1Hero, boxer2Hero, video } = Astro.props
   >
     <span aria-hidden="true" class="hero-boxer-glow"></span>
     <picture>
-      <source type="image/avif" srcset={boxer1Hero.avif} />
-      <source type="image/webp" srcset={boxer1Hero.webp} />
+      <source type="image/avif" srcset={boxer1HeroSrcset.avif} sizes={boxerHeroSizes} />
+      <source type="image/webp" srcset={boxer1HeroSrcset.webp} sizes={boxerHeroSizes} />
       <img
         src={boxer1Hero.webp}
+        srcset={boxer1HeroSrcset.webp}
+        sizes={boxerHeroSizes}
         alt=""
+        width="640"
+        height="800"
         fetchpriority="high"
         decoding="async"
         class="boxer-img"
@@ -46,11 +53,15 @@ const { boxer1, boxer2, boxer1Hero, boxer2Hero, video } = Astro.props
   >
     <span aria-hidden="true" class="hero-boxer-glow"></span>
     <picture>
-      <source type="image/avif" srcset={boxer2Hero.avif} />
-      <source type="image/webp" srcset={boxer2Hero.webp} />
+      <source type="image/avif" srcset={boxer2HeroSrcset.avif} sizes={boxerHeroSizes} />
+      <source type="image/webp" srcset={boxer2HeroSrcset.webp} sizes={boxerHeroSizes} />
       <img
         src={boxer2Hero.webp}
+        srcset={boxer2HeroSrcset.webp}
+        sizes={boxerHeroSizes}
         alt=""
+        width="640"
+        height="800"
         fetchpriority="high"
         decoding="async"
         class="boxer-img"
@@ -64,7 +75,6 @@ const { boxer1, boxer2, boxer1Hero, boxer2Hero, video } = Astro.props
       <EventLogo
         class="boxer-default-logo relative block h-auto w-[58vw] max-w-[300px] sm:w-[40vw] md:w-[30vw] lg:w-[23vw]"
         sizes="(min-width: 1024px) min(23vw, 300px), (min-width: 768px) min(30vw, 300px), (min-width: 640px) min(40vw, 300px), min(58vw, 300px)"
-        fetchpriority="high"
       />
     </div>
 

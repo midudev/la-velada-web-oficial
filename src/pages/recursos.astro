@@ -2,6 +2,7 @@
 import GithubIcon from '@/assets/svg/github.svg'
 import EventLogo from '@/components/EventLogo.astro'
 import SectionDivider from '@/components/SectionDivider.astro'
+import { MAIN_EVENT_JSON_LD } from '@/consts/event'
 import Layout from '@/layouts/Layout.astro'
 import Footer from '@/sections/Footer.astro'
 import Sponsors from '@/sections/Sponsors.astro'
@@ -31,10 +32,7 @@ const webPageJsonLd = {
   description,
   url: canonical,
   isPartOf: { '@id': `${SITE_URL}/#website` },
-  about: {
-    '@type': 'SportsEvent',
-    name: 'La Velada del Año VI',
-  },
+  about: MAIN_EVENT_JSON_LD,
 }
 
 const QUICK_LINKS = [

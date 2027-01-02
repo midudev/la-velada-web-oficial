@@ -6,11 +6,12 @@ import CombatVideoSection from '@/components/combat/CombatVideoSection.astro'
 import LivePrediction from '@/components/LivePrediction.astro'
 import { battles, battlesById } from '@/consts/battles'
 import { getBattleResult, getDecisionLabel, getWinnerWord } from '@/consts/battle-results'
-import { EVENT_DATE_TIME } from '@/consts/event'
+import { EVENT_DATE_TIME, MAIN_EVENT_JSON_LD } from '@/consts/event'
 import {
   BOXERS_BY_ID,
   COUNTRY_NAMES,
   getBoxerHeroImages,
+  getBoxerHeroSrcset,
   getBoxerSelectImages,
 } from '@/consts/boxers'
 import { getBoxerMainPhotoUrl } from '@/consts/boxer-gallery'
@@ -43,6 +44,9 @@ const combatPrediction = (await loadBuildTimePredictions()).find(
 )
 const boxer1Hero = getBoxerHeroImages(boxer1)
 const boxer2Hero = getBoxerHeroImages(boxer2)
+const boxer1HeroSrcset = getBoxerHeroSrcset(boxer1)
+const boxer2HeroSrcset = getBoxerHeroSrcset(boxer2)
+const COMBAT_HERO_BOXER_SIZES = '(min-width: 1024px) 45vw, 55vw'
 const boxer1Select = getBoxerSelectImages(boxer1)
 const boxer2Select = getBoxerSelectImages(boxer2)
 const battleResult = getBattleResult(battle.id)
@@ -97,7 +101,7 @@ const sportsEventJsonLd = {
   startDate: EVENT_DATE_TIME,
   eventStatus: 'https://schema.org/EventCompleted',
   eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
-  superEvent: { '@type': 'SportsEvent', name: 'La Velada del Año VI', url: `${SITE_URL}/` },
+  superEvent: MAIN_EVENT_JSON_LD,
   location: {
     '@type': 'Place',
     name: 'Estadio La Cartuja',
@@ -146,6 +150,24 @@ const breadcrumbJsonLd = {
 ---
 
 <Layout title={title} description={description} canonical={canonical} showHeader={true}>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset={boxer1HeroSrcset.avif}
+    imagesizes={COMBAT_HERO_BOXER_SIZES}
+    fetchpriority="high"
+  />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset={boxer2HeroSrcset.avif}
+    imagesizes={COMBAT_HERO_BOXER_SIZES}
+    fetchpriority="high"
+  />
   <script
     type="application/ld+json"
     is:inline
